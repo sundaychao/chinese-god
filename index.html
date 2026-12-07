@@ -897,6 +897,63 @@
         font-size: 12px;
       }
     }
+
+    /* ─────────────────────────────────────────────────────────────
+       Mobile: master table becomes a full-screen sheet, so it never
+       overlaps the page header / search bar on small screens.
+       ───────────────────────────────────────────────────────────── */
+    body.modal-open { overflow: hidden; }
+    @media (max-width: 768px) {
+      .modal-backdrop {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+        overscroll-behavior: contain;
+      }
+      .modal-backdrop .modal {
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: none;
+        border-radius: 0;
+      }
+      .modal-head {
+        padding-top: calc(10px + env(safe-area-inset-top));
+        padding-bottom: 10px;
+        background: var(--card);
+      }
+      .table-scroll {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+
+    /* Very narrow phones (≤370px): wrap the search to its own row and tighten controls */
+    @media (max-width: 370px) {
+      .actions {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+      .actions .search-wrap {
+        flex: 1 1 100%;
+        order: -1;
+      }
+      .actions > .btn {
+        padding: 4px 7px;
+        font-size: 11px;
+      }
+      .actions .seg-btn {
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      .lang-select {
+        max-width: 74px;
+        padding: 2px 4px;
+        font-size: 11px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3285,10 +3342,22 @@
       `;
       }).join("");
     }
-    window._jumpFromTable = id => { tableModal.classList.remove("open"); flyToNode(id); };
-    document.getElementById("btn-table-modal").addEventListener("click", () => { renderTableModal(); tableModal.classList.add("open"); });
-    document.getElementById("tbl-close").addEventListener("click", () => tableModal.classList.remove("open"));
-    tableModal.addEventListener("click", e => { if (e.target === tableModal) tableModal.classList.remove("open"); });
+    function openTableModal() {
+      renderTableModal();
+      tableModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+    function closeTableModal() {
+      tableModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+    window._jumpFromTable = id => { closeTableModal(); flyToNode(id); };
+    document.getElementById("btn-table-modal").addEventListener("click", openTableModal);
+    document.getElementById("tbl-close").addEventListener("click", closeTableModal);
+    tableModal.addEventListener("click", e => { if (e.target === tableModal) closeTableModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && tableModal.classList.contains("open")) closeTableModal();
+    });
     [tblSearch, tblRealm, tblRank].forEach(el => el.addEventListener("input", renderTableModal));
 
     // Export High-Res Vector SVG
