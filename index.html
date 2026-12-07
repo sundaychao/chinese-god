@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国神话完整神仙体系图 · 三界职级与部门全景</title>
+  <meta name="description" content="完整收录 334 位中国神话神仙的交互式体系图：盘古女娲、三清四御、天庭八部、二十八宿、酆都十殿阎罗、西天诸佛与西游全员，标注每位神仙的名字、职级品阶、管理部门、直属上级、道场法宝与人物典故。" />
+  <meta name="keywords" content="中国神话,神仙体系,神仙谱系,神谱,三清四御,天庭八部,二十八宿,十殿阎罗,封神演义,西游记,道教神系,品阶,职级" />
+  <link rel="canonical" href="https://gods.sundaychaos.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="中国神话完整神仙体系图 · 三界职级与部门全景" />
+  <meta property="og:description" content="334 位具名神仙 · 8 大界域 · 18 列全展开结构 · 10 级品阶，悬浮即可查看职掌、道场法宝与人物典故。" />
+  <meta property="og:url" content="https://gods.sundaychaos.com/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fde68a' font-family='serif'%3E%E7%A5%9E%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+       Standalone Self-Contained Theme System (Works 100% Offline in Any Browser)
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg: #f3f5f9;
+      --bg-dot: rgba(100, 116, 139, 0.22);
+      --surface: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --link-line: #94a3b8;
+      --fg: #0f172a;
+      --muted: #475569;
+      --placeholder: #64748b;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+
+      /* High-Contrast 10-Tier Rank Palette (Light Theme) */
+      --rank-0: #9333ea; /* 超品 · 创世祖神 */
+      --rank-1: #b45309; /* 一品 · 三清道祖 */
+      --rank-2: #1d4ed8; /* 二品 · 四御五老佛祖 */
+      --rank-3: #c2410c; /* 三品 · 部司主官菩萨 */
+      --rank-4: #047857; /* 四品 · 元帅真君五岳 */
+      --rank-5: #0369a1; /* 五品 · 星君龙王阎罗 */
+      --rank-6: #6d28d9; /* 六品 · 二十八宿雷将 */
+      --rank-7: #be123c; /* 七品 · 判官阴帅城隍 */
+      --rank-8: #475569; /* 八品 · 土地家宅俗神 */
+      --rank-9: #0f766e; /* 散阶 · 洞天散仙英雄 */
+      /* 4 Cross-Department Relation Colors */
+      --rel-master: #059669;
+      --rel-kin: #e11d48;
+      --rel-rival: #dc2626;
+      --rel-bond: #7c3aed;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1218;
+      --bg-dot: rgba(148, 163, 184, 0.16);
+      --surface: #171c26;
+      --card: #1d2432;
+      --card-hover: #252e40;
+      --border: #2e384d;
+      --border-soft: #242d3e;
+      --link-line: #3b4761;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #d4a64a;
+      --primary-fg: #14110a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+
+      /* 10-Tier Rank Palette (Dark Theme) */
+      --rank-0: #e879f9;
+      --rank-1: #fbbf24;
+      --rank-2: #60a5fa;
+      --rank-3: #f97316;
+      --rank-4: #34d399;
+      --rank-5: #38bdf8;
+      --rank-6: #a78bfa;
+      --rank-7: #fb7185;
+      --rank-8: #94a3b8;
+      --rank-9: #2dd4bf;
+
+      --rel-master: #34d399;
+      --rel-kin: #fb7185;
+      --rel-rival: #f87171;
+      --rel-bond: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Top Header */
+    .header {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 20;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented Mode Switch */
+    .seg-group {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--fg); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    /* Toolbar Buttons & Inputs */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+    .btn-sm {
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+    .search-input {
+      width: 210px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 5px 26px 5px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--placeholder); }
+    .search-input:focus { border-color: var(--primary); }
+    .search-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 5px);
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      max-height: 320px;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 50;
+    }
+    .search-dropdown.open { display: block; }
+    .search-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--fg);
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--card-hover); }
+    .search-sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Quick Jump Bar */
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+    .jump-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .zoom-readout {
+      width: 44px;
+      text-align: center;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Diagram Stage */
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    #diagram-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    #diagram-svg.dragging { cursor: grabbing; }
+
+    .svg-link {
+      fill: none;
+      stroke: var(--link-line);
+      stroke-width: 1.5;
+      transition: stroke 0.14s ease, stroke-width 0.14s ease;
+    }
+    .svg-node {
+      cursor: pointer;
+    }
+    .svg-node rect.node-box {
+      transition: stroke 0.12s ease, stroke-width 0.12s ease;
+    }
+    .svg-node:hover rect.node-box,
+    .svg-node.selected rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-node.root-node rect.node-box {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .svg-node.realm-node rect.node-box {
+      stroke-width: 1.8;
+    }
+    .svg-node.dept-node rect.node-box {
+      fill: color-mix(in srgb, var(--surface) 78%, transparent);
+      stroke-dasharray: 4 3;
+      stroke-width: 1.25;
+    }
+    .svg-node.branch-node rect.node-box {
+      fill: color-mix(in srgb, var(--surface) 60%, transparent);
+      stroke-dasharray: 5 3;
+      stroke-width: 1.15;
+    }
+    .svg-node.group-node rect.node-box {
+      fill: transparent;
+      stroke: transparent;
+    }
+    .svg-node.group-node:hover rect.node-box,
+    .svg-node.group-node.selected rect.node-box {
+      fill: color-mix(in srgb, var(--surface) 75%, transparent);
+      stroke: var(--primary);
+      stroke-width: 1.2;
+    }
+    .svg-node.group-node.highlighted rect.node-box {
+      stroke: transparent;
+    }
+    .svg-node.group-node line.group-rule {
+      stroke: var(--border);
+      stroke-width: 1.25;
+      stroke-dasharray: 2 2;
+    }
+    .svg-node.deity-node rect.node-box {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.25;
+    }
+    .svg-node.selected rect.node-box {
+      fill: #fef08a !important;
+      stroke: #dc2626 !important;
+      stroke-width: 3 !important;
+    }
+    [data-theme="dark"] .svg-node.selected rect.node-box {
+      fill: #78350f !important;
+      stroke: #fbbf24 !important;
+      stroke-width: 3 !important;
+    }
+    .svg-node.rel-peer rect.node-box {
+      stroke-width: 2.4;
+    }
+    #layer-relations,
+    #layer-spotlight {
+      pointer-events: none;
+    }
+    @keyframes spotlightPulse {
+      0% { stroke-opacity: 0.95; stroke-width: 3.5; transform: scale(1); }
+      70% { stroke-opacity: 0; stroke-width: 10; transform: scale(1.06, 1.25); }
+      100% { stroke-opacity: 0; stroke-width: 10; transform: scale(1.06, 1.25); }
+    }
+    @keyframes pinBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+    .spot-halo {
+      fill: none;
+      stroke: #ef4444;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spotlightPulse 1.4s ease-out infinite;
+    }
+    .spot-pin {
+      animation: pinBounce 0.9s ease-in-out infinite;
+    }
+    .rel-arc {
+      fill: none;
+      stroke-width: 2.4;
+      opacity: 0.94;
+    }
+    .rel-arc.rel-dashed { stroke-dasharray: 6 4; }
+    .rel-arc.rel-dotted { stroke-dasharray: 3 3; }
+    .rel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    /* Floating Legend */
+    .legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 10;
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 24px);
+    }
+    .legend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .legend-toggle {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .legend-toggle:hover { color: var(--fg); }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items.hidden { display: none; }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Centered Hover Detail Popup (Non-blocking, disappears on mouseleave) */
+    .hover-popup {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 470px;
+      max-width: calc(100vw - 28px);
+      max-height: calc(100vh - 130px);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.25);
+      z-index: 40;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hover-popup.visible { display: block; }
+    .hp-bar { height: 5px; width: 100%; }
+    .hp-content {
+      padding: 14px 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+    }
+    .hp-name {
+      margin: 4px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+    .hp-title {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .hp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .lore-box {
+      background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border-soft));
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .lore-text {
+      margin-top: 4px;
+      color: var(--fg);
+      line-height: 1.58;
+      font-weight: 400;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .info-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .info-val {
+      margin-top: 3px;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* Master Table Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1140px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h2 { margin: 0; font-size: 16px; }
+    .modal-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+    .table-scroll {
+      overflow: auto;
+      flex: 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: var(--card-hover); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    @media (max-width: 640px) {
+      .search-input { width: 155px; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>中国神话完整神仙体系图</h1>
+          <span id="badge-count" class="badge"></span>
+
+          <div class="seg-group">
+            <button id="mode-org" class="seg-btn active">纵向全景结构图</button>
+            <button id="mode-mind" class="seg-btn">横向树状体系图</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="search-wrap">
+            <input id="search-input" class="search-input" type="search" placeholder="搜索飞跃定位神仙/部门..." autocomplete="off" />
+            <span class="search-icon">⌕</span>
+            <div id="search-dropdown" class="search-dropdown"></div>
+          </div>
+
+          <button id="btn-table-modal" class="btn">名录总表</button>
+          <button id="btn-export-svg" class="btn">导出SVG全图</button>
+          <button id="btn-export-csv" class="btn">导出CSV</button>
+          <div class="seg-group" title="切换浅色/深色显示模式">
+            <button id="theme-light" class="seg-btn active">☀ 浅色</button>
+            <button id="theme-dark" class="seg-btn">☾ 深色</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-row">
+        <div class="jump-bar">
+          <span class="jump-label">全展开界域直达:</span>
+          <div id="realm-jump-bar" style="display:inline-flex;gap:5px;"></div>
+        </div>
+
+        <div class="zoom-group">
+          <button id="btn-zoom-out" class="btn btn-icon" title="缩小">−</button>
+          <span id="zoom-readout" class="zoom-readout">100%</span>
+          <button id="btn-zoom-in" class="btn btn-icon" title="放大">+</button>
+          <button id="btn-zoom-100" class="btn btn-sm" title="100%清晰视图">1:1清晰</button>
+          <button id="btn-fit" class="btn btn-sm" title="全景适应画布">全景总览</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <svg id="diagram-svg">
+        <defs>
+          <marker id="arr-master" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--rel-master)" />
+          </marker>
+          <marker id="arr-kin" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--rel-kin)" />
+          </marker>
+          <marker id="arr-rival" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--rel-rival)" />
+          </marker>
+          <marker id="arr-bond" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--rel-bond)" />
+          </marker>
+        </defs>
+        <g id="viewport">
+          <g id="layer-links"></g>
+          <g id="layer-nodes"></g>
+          <g id="layer-relations"></g>
+          <g id="layer-spotlight"></g>
+        </g>
+      </svg>
+
+      <!-- Rank Color Legend -->
+      <div class="legend">
+        <div class="legend-head">
+          <span>图例：◆ 界域 ｜ ⬭ 虚线胶囊=部门 ｜ ▸ 细线=子分组 ｜ ▮ 实框=神仙（悬浮显示详情与关系线）</span>
+          <button id="btn-toggle-legend" class="legend-toggle">收起</button>
+        </div>
+        <div id="legend-items" class="legend-items"></div>
+      </div>
+
+      <!-- Centered Hover Detail Popup -->
+      <div id="hover-popup" class="hover-popup" role="tooltip">
+        <div id="hp-bar" class="hp-bar"></div>
+        <div id="hp-content" class="hp-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Complete Master Table Modal -->
+  <div id="table-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2>中国神话完整神仙名录总表</h2>
+          <span id="table-count" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <div class="modal-filters">
+          <input id="tbl-search" class="search-input" style="width:180px;" type="search" placeholder="筛选名字/部门/职责..." />
+          <select id="tbl-realm" class="select"><option value="">全部界域</option></select>
+          <select id="tbl-rank" class="select"><option value="">全部职级</option></select>
+          <button id="tbl-close" class="btn btn-sm">关闭 ✕</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>神仙名称</th>
+              <th>职级品阶</th>
+              <th>管理部门</th>
+              <th>直属上级</th>
+              <th style="min-width:240px;">尊号与核心职掌</th>
+              <th>典籍出处</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. RANK METADATA
+    // =========================================================================
+    const RANKS = [
+      { level: 0, code: "超品", label: "超品 · 创世祖神/人文始祖", colorVar: "--rank-0" },
+      { level: 1, code: "一品", label: "一品 · 先天尊神（三清）", colorVar: "--rank-1" },
+      { level: 2, code: "二品", label: "二品 · 天界大帝/佛祖/五老", colorVar: "--rank-2" },
+      { level: 3, code: "三品", label: "三品 · 部司主官/大菩萨/冥王", colorVar: "--rank-3" },
+      { level: 4, code: "四品", label: "四品 · 护法元帅/五岳/鬼帝", colorVar: "--rank-4" },
+      { level: 5, code: "五品", label: "五品 · 星君/龙王/十殿阎罗", colorVar: "--rank-5" },
+      { level: 6, code: "六品", label: "六品 · 二十八宿/雷将/专官", colorVar: "--rank-6" },
+      { level: 7, code: "七品", label: "七品 · 判官/阴帅/功曹/城隍", colorVar: "--rank-7" },
+      { level: 8, code: "八品", label: "八品 · 土地/家宅/行业俗神", colorVar: "--rank-8" },
+      { level: 9, code: "散阶", label: "散阶 · 洞天散仙/上古英雄", colorVar: "--rank-9" }
+    ];
+
+    function rankColor(level) {
+      const r = RANKS[level] || RANKS[8];
+      return `var(${r.colorVar})`;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE DEITY DATASET (289 Named Deities)
+    // =========================================================================
+    const RAW_DEITIES = [
+      // 一、上古创世与先秦神话
+      ["盘古", "开天辟地盘古氏 / 元始天王", 0, "上古神话", "上古创世神域", "宇宙混沌本源", "开天辟地，身化日月星辰、山川河流与万物。", "《三五历记》"],
+      ["女娲", "娲皇 / 大地之母 / 补天圣母", 0, "上古神话", "上古创世神域", "先天创世尊神", "抟土造人、炼五色石补天、制笙簧、立婚姻之制。", "《山海经》《淮南子》"],
+      ["昊天上帝", "皇天上帝 / 至高天神", 0, "上古神话", "上古创世神域", "天道人格化至高神", "儒家与先秦国家祭祀最高天神，主宰天命与四季秩序。", "《尚书》《周礼》"],
+      ["东皇太一", "太一至高天神", 0, "上古神话", "上古创世神域", "楚地至高天神", "《楚辞·九歌》中居于天宫中央的至高主神，统御诸神。", "《楚辞·九歌》"],
+      ["帝俊", "上古天帝", 0, "上古神话", "上古创世神域", "上古天界之主", "《山海经》体系中的上古天帝，十日与十二月之父。", "《山海经》"],
+
+      ["伏羲", "太昊伏羲氏 / 人皇 / 青帝", 0, "上古神话", "三皇五帝（人文始祖）", "三皇之首", "画八卦、结网罟、教渔猎、定嫁娶、创历法。", "《易经》《山海经》"],
+      ["有巢氏", "大巢氏", 0, "上古神话", "三皇五帝（人文始祖）", "古三皇之一", "教民构木为巢以避猛兽，开创居室文明。", "《韩非子》《礼记》"],
+      ["燧人氏", "燧皇", 0, "上古神话", "三皇五帝（人文始祖）", "古三皇之一", "钻木取火，教民熟食，开启光明火纪。", "《韩非子》《尸子》"],
+      ["炎帝神农氏", "烈山氏 / 药祖 / 五谷先帝", 0, "上古神话", "三皇五帝（人文始祖）", "三皇之一", "亲尝百草开创医药，制耒耜教民农耕与日中为市。", "《淮南子》《史记》"],
+      ["轩辕黄帝", "有熊氏 / 中央天帝 / 华夏共主", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之首", "统一华夏部落，战蚩尤于涿鹿，造舟车、衣冠、文字与医经。", "《史记》《山海经》"],
+      ["少昊", "金天氏 / 白帝 / 西方天帝", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之一", "黄帝之子，主西方金德，以百鸟为百官，司秋季收成。", "《山海经》《左传》"],
+      ["颛顼", "高阳氏 / 黑帝 / 北方天帝", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之一", "命重、黎“绝地天通”，确立人神分治秩序，司北方与律历。", "《国语》《山海经》"],
+      ["帝喾", "高辛氏", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之一", "施惠天下、明察星象、制定节气与礼乐制度。", "《史记》《山海经》"],
+      ["帝尧", "陶唐氏 / 唐尧", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之一", "仁圣之君，命羲和定四时历法，开创禅让之制。", "《尚书》《史记》"],
+      ["帝舜", "有虞氏 / 虞舜", 0, "上古神话", "三皇五帝（人文始祖）", "五帝之一", "大孝至圣，举用贤能、流放四凶、巡狩四方。", "《尚书》《史记》"],
+      ["大禹", "夏禹 / 治水圣王", 0, "上古神话", "三皇五帝（人文始祖）", "三皇五帝承继", "疏导九州洪水、划定九州、铸造九鼎，开创夏代。", "《尚书》《山海经》"],
+
+      ["烛龙", "烛九阴 / 钟山之神", 0, "上古神话", "上古自然与英雄神", "独立先天古神", "睁眼为昼、闭眼为夜，吹气为冬、呼气为夏。", "《山海经》"],
+      ["羲和", "日母 / 太阳御者", 4, "上古神话", "上古自然与英雄神", "帝俊", "生十日，每日驾六龙之车御日巡天，司光明与历法。", "《山海经》《楚辞》"],
+      ["常羲", "月母", 4, "上古神话", "上古自然与英雄神", "帝俊", "生十二月，于西荒甘渊浴月，主掌太阴历度。", "《山海经》"],
+      ["望舒", "月御之神", 5, "上古神话", "上古自然与英雄神", "太阴月神系", "为月亮驾车的神祇，后成为月亮的雅称。", "《楚辞·离骚》"],
+      ["句芒", "东方木神 / 春神", 4, "上古神话", "上古自然与英雄神", "太昊伏羲", "主管草木发芽、春季生机与赐寿。", "《山海经》《礼记》"],
+      ["祝融", "南方火神 / 夏神", 4, "上古神话", "上古自然与英雄神", "炎帝", "主管火德与夏季，曾大战共工。", "《山海经》《左传》"],
+      ["蓐收", "西方金神 / 秋神 / 天之刑神", 4, "上古神话", "上古自然与英雄神", "少昊", "主管秋收、金德与天界刑罚。", "《山海经》《国语》"],
+      ["玄冥", "禺强 / 北方水神 / 冬神", 4, "上古神话", "上古自然与英雄神", "颛顼", "兼掌北方玄冥水德、冬季严寒及北海海风。", "《山海经》《礼记》"],
+      ["共工", "上古水神", 4, "上古神话", "上古自然与英雄神", "古水神系", "怒触不周山导致天倾西北、地陷东南。", "《淮南子》《山海经》"],
+      ["蚩尤", "兵主 / 战神", 4, "上古神话", "上古自然与英雄神", "九黎联盟", "善造五兵、呼风唤雨，与黄帝战于涿鹿，后世尊为兵主。", "《史记》《述异记》"],
+      ["河伯", "冯夷 / 黄河水神", 5, "上古神话", "上古自然与英雄神", "上古水神系", "掌管黄河水系，曾授大禹《河图》助其治水。", "《楚辞·九歌》"],
+      ["洛神", "宓妃 / 洛水女神", 6, "上古神话", "上古自然与英雄神", "伏羲之女", "洛水之神，姿容绝世，为诗赋美神代表。", "《洛神赋》"],
+      ["巫山神女", "瑶姬 / 妙用真人", 6, "上古神话", "上古自然与英雄神", "炎帝 / 西王母", "朝为行云、暮为行雨，相传曾助大禹疏通三峡。", "《高唐赋》"],
+      ["后羿", "大羿 / 射日英雄", 9, "上古神话", "上古自然与英雄神", "帝俊 / 帝尧时期", "射落九日、斩杀六大凶兽，救民于水火。", "《淮南子》"],
+      ["夸父", "逐日巨人", 9, "上古神话", "上古自然与英雄神", "后土后裔", "追逐太阳，渴饮河渭，手杖化作邓林桃林。", "《山海经》"],
+      ["精卫", "女娃 / 填海神鸟", 9, "上古神话", "上古自然与英雄神", "炎帝之女", "溺亡东海化为精卫鸟，衔西山木石填海。", "《山海经》"],
+      ["刑天", "无头战神", 9, "上古神话", "上古自然与英雄神", "炎帝部将", "断首仍以乳为目、以脐为口，操干戚以舞。", "《山海经》"],
+      ["应龙", "有翼神龙", 5, "上古神话", "上古自然与英雄神", "轩辕黄帝", "蓄水行雨，助黄帝斩蚩尤，以尾画地助大禹治水。", "《山海经》"],
+      ["女魃", "旱魃 / 旱神", 6, "上古神话", "上古自然与英雄神", "轩辕黄帝之女", "涿鹿之战止风雨助黄帝克蚩尤，所居之地天旱不雨。", "《山海经》"],
+      ["大司命", "掌寿夭之神（楚辞九歌）", 4, "上古神话", "上古自然与英雄神", "东皇太一", "主宰人类寿命长短与生死之大权。", "《楚辞·九歌》"],
+      ["少司命", "掌子嗣与命运女神（楚辞九歌）", 4, "上古神话", "上古自然与英雄神", "东皇太一", "主管人间子嗣诞育与守护儿童、良缘。", "《楚辞·九歌》"],
+      ["云中君", "上古云神（楚辞九歌）", 5, "上古神话", "上古自然与英雄神", "东皇太一", "主掌天际云气、日月光华与润泽万物。", "《楚辞·九歌》"],
+      ["湘君与湘夫人", "湘水男女水神（娥皇、女英）", 5, "上古神话", "上古自然与英雄神", "楚地水神系", "守护湘江流域的配偶水神，后世附会为帝舜二妃。", "《楚辞·九歌》"],
+      ["山鬼", "巫山草木灵神（楚辞九歌）", 9, "上古神话", "上古自然与英雄神", "自然山林神系", "披薜荔带女萝、乘赤豹从文狸的浪漫山林女神。", "《楚辞·九歌》"],
+
+      // 二、道教最高本源：三清境与天界中枢
+      ["鸿钧老祖", "鸿钧道人 / 三清之师（封神演义至高道祖）", 0, "天界中枢", "三清境（最高道祖）", "宇宙大道化身（无上）", "演义神话中“先有鸿钧后有天”，传道元始、灵宝、道德三清之至高道祖。", "《封神演义》"],
+      ["元始天尊", "玉清元始天尊 / 阐教教主", 1, "天界中枢", "三清境（最高道祖）", "宇宙大道本源 / 鸿钧", "三清之首，居玉清境清微天，象征混元宇宙本源，阐教教主。", "《真灵位业图》/ 封神"],
+      ["灵宝天尊（通天教主）", "上清灵宝天尊 / 截教教主通天教主", 1, "天界中枢", "三清境（最高道祖）", "宇宙大道本源 / 鸿钧", "三清第二位，居上清境禹余天，封神演义中为截教教主通天教主。", "道教 / 《封神演义》"],
+      ["道德天尊（太上老君）", "太清道德天尊 / 太上老君 / 人教教主", 1, "天界中枢", "三清境（最高道祖）", "宇宙大道本源 / 鸿钧", "三清第三位，居太清境兜率宫，化身老子传道，丹道炼器之祖。", "道教 / 《西游记》"],
+
+      ["玉皇大帝", "昊天金阙无上至尊玉皇上帝", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清尊神", "天庭最高行政首脑（三界一把手），居凌霄宝殿，统御三界十方。", "道教 / 《西游记》"],
+      ["紫微大帝", "中天紫微北极大帝", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清 / 玉皇大帝", "四御之一，协助玉帝执掌天经地纬、日月星辰与四时气候。", "道教正统"],
+      ["南极长生大帝", "高上神霄玉清真王长生大帝", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清 / 玉皇大帝", "四御之一，统御万灵，主掌雷霆、神霄法度与福寿。", "道教神霄派"],
+      ["勾陈天皇大帝", "勾陈上宫天皇大帝", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清 / 玉皇大帝", "四御之一，统御南北两极与万神，主掌人间兵革战争。", "道教正统"],
+      ["后土皇地祇", "承天效法厚德光大后土皇地祇", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清 / 玉皇大帝", "四御唯一女神，主掌大地山岳、阴阳生育与社稷万灵。", "道教 / 国家祀典"],
+      ["太乙救苦天尊", "东极青华大帝 / 寻声救苦天尊", 2, "天界中枢", "天庭行政中枢（四御/六御）", "三清 / 玉皇大帝", "六御之一，居妙严宫，专司寻声救苦、超度幽冥亡魂。", "道教正统"],
+
+      ["青灵始老天君", "东方青灵始老九炁天君（青帝）", 2, "天界中枢", "五方五老与仙界宗主", "三清尊神", "五方五老之一，先天东方木炁之祖，主春季生发。", "《灵宝度人经》"],
+      ["丹灵真老天君", "南方丹灵真老三炁天君（赤帝）", 2, "天界中枢", "五方五老与仙界宗主", "三清尊神", "五方五老之一，先天南方火炁之祖，主夏季长养。", "《灵宝度人经》"],
+      ["玄灵黄老天君", "中央玄灵黄老一炁天君（黄帝）", 2, "天界中枢", "五方五老与仙界宗主", "三清尊神", "五方五老之一，先天中央土炁之祖，镇守中极。", "《灵宝度人经》"],
+      ["皓灵皇老天君", "西方皓灵皇老七炁天君（白帝）", 2, "天界中枢", "五方五老与仙界宗主", "三清尊神", "五方五老之一，先天西方金炁之祖，主秋季肃杀。", "《灵宝度人经》"],
+      ["五灵玄老天君", "北方五灵玄老五炁天君（黑帝）", 2, "天界中枢", "五方五老与仙界宗主", "三清尊神", "五方五老之一，先天北方水炁之祖，主冬季收藏。", "《灵宝度人经》"],
+      ["东华帝君", "东王公 / 扶桑大帝 / 木公", 2, "天界中枢", "五方五老与仙界宗主", "三清 / 玉皇大帝", "天下男仙之宗，掌管三界男仙仙籍考核与升迁。", "《枕中书》"],
+      ["西王母", "王母娘娘 / 瑶池金母", 2, "天界中枢", "五方五老与仙界宗主", "三清 / 玉皇大帝", "天下女仙之宗，居昆仑瑶池，掌女仙名籍、蟠桃园与不死药。", "《山海经》/ 道教"],
+
+      // 三、天庭核心部门
+      ["天官大帝", "上元一品赐福天官紫微大帝", 3, "天庭诸部", "三官考校司", "玉皇大帝", "三官之首，上元节巡察天界与人间善恶，赐予福禄。", "道教正统"],
+      ["地官大帝", "中元二品赦罪地官清虚大帝", 3, "天庭诸部", "三官考校司", "玉皇大帝", "三官第二，中元节考校人鬼功过，赦免生灵罪愆。", "道教正统"],
+      ["水官大帝", "下元三品解厄水官洞阴大帝", 3, "天庭诸部", "三官考校司", "玉皇大帝", "三官第三，下元节统领水域万灵，为人解除水火灾厄。", "道教正统"],
+
+      // 斗部
+      ["斗姆元君", "紫光金尊斗姆元君（金灵圣母）", 3, "天庭诸部", "斗部 · 北斗南斗九曜", "玉皇大帝 / 紫微大帝", "斗部最高长官，诸星之母，统领南北斗、九曜及二十八宿。", "道教 / 《封神演义》"],
+      ["贪狼星君", "北斗第一阳明贪狼星君（天枢宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗之首，主生机、禄命、事业兴旺。", "《北斗经》", "北斗七星君"],
+      ["巨门星君", "北斗第二阴精巨门星君（天璇宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第二，主阴阳调和、智慧辩才与明断是非。", "《北斗经》", "北斗七星君"],
+      ["禄存星君", "北斗第三真人禄存星君（天玑宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第三，主财帛禄位、消解疾厄。", "《北斗经》", "北斗七星君"],
+      ["文曲星君", "北斗第四玄冥文曲星君（天权宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第四，主人间文运、科举功名与才华。", "《北斗经》", "北斗七星君"],
+      ["廉贞星君", "北斗第五丹元廉贞星君（玉衡宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第五，主清正廉明、执掌权柄与纠察。", "《北斗经》", "北斗七星君"],
+      ["武曲星君", "北斗第六北极武曲星君（开阳宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第六，主武勇军功、名位与财富。", "《北斗经》", "北斗七星君"],
+      ["破军星君", "北斗第七天关破军星君（摇光宫）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "北斗第七，主刑克肃杀、变革与军阵冲锋。", "《北斗经》", "北斗七星君"],
+
+      ["南斗司命星君", "南斗第一天府宫司命星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗注生六司之首，主管子嗣诞育与寿命长短。", "《南斗经》", "南斗六星君"],
+      ["南斗司禄星君", "南斗第二天相宫司禄星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗第二，主管人间官爵、俸禄与仕途。", "《南斗经》", "南斗六星君"],
+      ["南斗延寿星君", "南斗第三天梁宫延寿星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗第三，主管延长福寿、扶正祛病。", "《南斗经》", "南斗六星君"],
+      ["南斗益算星君", "南斗第四天同宫益算星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗第四，主管核算善恶功过、增益寿算。", "《南斗经》", "南斗六星君"],
+      ["南斗度厄星君", "南斗第五天枢宫度厄星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗第五，主管化解灾祸、度脱厄运。", "《南斗经》", "南斗六星君"],
+      ["南斗上生星君", "南斗第六天机宫上生星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "南斗第六，主管超升仙阶与托生转世。", "《南斗经》", "南斗六星君"],
+
+      ["太阳星君", "日宫太阳帝君（日曜）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "玉皇大帝 / 斗姆元君", "九曜之首，主太阳光明、阳气生发与昼夜运行。", "道教星宿", "九曜星君"],
+      ["太阴星君", "月宫太阴元君（月曜）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "玉皇大帝 / 斗姆元君", "九曜第二，主月亮阴精、潮汐消长与家宅安宁。", "道教星宿", "九曜星君"],
+      ["木德星君", "东方岁星真皇君（木曜）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "五星之一，掌木星与东方青龙仁德之气。", "道教星宿", "九曜星君"],
+      ["金德星君", "西方太白真皇君（金曜）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "五星之一，掌金星与西方白虎金锐之气。", "道教星宿", "九曜星君"],
+      ["土德星君", "中央镇星真皇君（土曜）", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "五星之一，掌土星与中央厚土稳固之气。", "道教星宿", "九曜星君"],
+      ["罗睺星君", "交初神首罗睺星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "九曜隐星，火之余气，主日月食与流年关煞。", "道教星宿", "九曜星君"],
+      ["计都星君", "交终神尾计都星君", 5, "天庭诸部", "斗部 · 北斗南斗九曜", "斗姆元君", "九曜隐星，土之余气，主星象变动与厄运考校。", "道教星宿", "九曜星君"],
+
+      // 二十八宿
+      ["角木蛟", "东方青龙第一宿 · 角宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙之角，主春季生发、农耕时令。", "二十八宿", "东方青龙七宿"],
+      ["亢金龙", "东方青龙第二宿 · 亢宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙之颈，司东方风雷雨水与朝堂礼法。", "二十八宿", "东方青龙七宿"],
+      ["氐土貉", "东方青龙第三宿 · 氐宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙之胸，主阴阳平衡与行宫宿卫。", "二十八宿", "东方青龙七宿"],
+      ["房日兔", "东方青龙第四宿 · 房宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙之腹，主天驷星象与宫室营造。", "二十八宿", "东方青龙七宿"],
+      ["心月狐", "东方青龙第五宿 · 心宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙之心，主明察秋毫与帝王明堂。", "二十八宿", "东方青龙七宿"],
+      ["尾火虎", "东方青龙第六宿 · 尾宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君 / 火德星君", "青龙之尾，兼火部正神司烟火。", "二十八宿", "东方青龙七宿"],
+      ["箕水豹", "东方青龙第七宿 · 箕宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "青龙尾末，司风伯扬谷、聚散财帛。", "二十八宿", "东方青龙七宿"],
+
+      ["井木犴", "南方朱雀第一宿 · 井宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之首，主水利泉眼与防洪法令。", "二十八宿", "南方朱雀七宿"],
+      ["鬼金羊", "南方朱雀第二宿 · 鬼宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之目，主祭祀、幽冥积尸气与斩邪。", "二十八宿", "南方朱雀七宿"],
+      ["柳土獐", "南方朱雀第三宿 · 柳宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之喙，主草木丰茂、医药庖厨。", "二十八宿", "南方朱雀七宿"],
+      ["星日马", "南方朱雀第四宿 · 星宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之颈，主衣裳文采与急务远行。", "二十八宿", "南方朱雀七宿"],
+      ["张月鹿", "南方朱雀第五宿 · 张宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之嗉，主宗庙宴飨与礼仪赏赐。", "二十八宿", "南方朱雀七宿"],
+      ["翼火蛇", "南方朱雀第六宿 · 翼宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君 / 火德星君", "朱雀之翼，主礼乐歌舞，兼火部正神。", "二十八宿", "南方朱雀七宿"],
+      ["轸水蚓", "南方朱雀第七宿 · 轸宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "朱雀之尾，主车骑舟楫与风雨交通。", "二十八宿", "南方朱雀七宿"],
+
+      ["奎木狼", "西方白虎第一宿 · 奎宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎之尾，主天府武库、文章与沟渎。", "二十八宿", "西方白虎七宿"],
+      ["娄金狗", "西方白虎第二宿 · 娄宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎之身，主聚众祭祀、兴兵与仓储。", "二十八宿", "西方白虎七宿"],
+      ["胃土雉", "西方白虎第三宿 · 胃宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎之腹，主天仓五谷与饮食积聚。", "二十八宿", "西方白虎七宿"],
+      ["昴日鸡", "西方白虎第四宿 · 昴宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎之首，居光明宫，司晨报晓、克制毒虫。", "二十八宿", "西方白虎七宿"],
+      ["毕月乌", "西方白虎第五宿 · 毕宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎之口，主边兵弋猎、兼司雨师。", "二十八宿", "西方白虎七宿"],
+      ["觜火猴", "西方白虎第六宿 · 觜宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君 / 火德星君", "白虎须首，主军旅辎重，兼火部正神。", "二十八宿", "西方白虎七宿"],
+      ["参水猿", "西方白虎第七宿 · 参宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "白虎前足，主白虎肃杀、斩伐权度。", "二十八宿", "西方白虎七宿"],
+
+      ["斗木獬", "北方玄武第一宿 · 斗宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之首，主天庙爵禄与延年度量。", "二十八宿", "北方玄武七宿"],
+      ["牛金牛", "北方玄武第二宿 · 牛宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之颈，主耕农关梁与道路桥梁。", "二十八宿", "北方玄武七宿"],
+      ["女土蝠", "北方玄武第三宿 · 女宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之身，主织布裁衣与婚嫁妇功。", "二十八宿", "北方玄武七宿"],
+      ["虚日鼠", "北方玄武第四宿 · 虚宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之腹，主宗庙祷祝与冬藏静养。", "二十八宿", "北方玄武七宿"],
+      ["危月燕", "北方玄武第五宿 · 危宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之背，主盖屋营造与防微杜渐。", "二十八宿", "北方玄武七宿"],
+      ["室火猪", "北方玄武第六宿 · 室宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君 / 火德星君", "玄武之足，主宫室营建，兼火部正神。", "二十八宿", "北方玄武七宿"],
+      ["壁水獝", "北方玄武第七宿 · 壁宿星君", 6, "天庭诸部", "斗部 · 二十八宿", "斗姆元君", "玄武之尾，主天下图书秘府与典籍。", "二十八宿", "北方玄武七宿"],
+
+      ["值年太岁殷郊", "执年岁君太岁之神（殷郊）", 4, "天庭诸部", "斗部 · 太岁岁时司", "玉皇大帝 / 斗姆元君", "太岁部统领，掌管当年岁时祸福与六十甲子太岁。", "《封神演义》"],
+      ["甲子太岁金辨", "甲子太岁金辨大将军（六十太岁首）", 6, "天庭诸部", "斗部 · 太岁岁时司", "值年太岁 / 斗姆元君", "六十甲子太岁之首，轮流值年司一年人间吉凶。", "道教太岁信仰"],
+      ["杨任", "甲子太岁之神（封神）", 6, "天庭诸部", "斗部 · 太岁岁时司", "值年太岁殷郊", "眼长手心、观天察地，掌太岁部监察调遣。", "《封神演义》"],
+      ["敖丙", "华盖星君（东海龙王三太子）", 6, "天庭诸部", "斗部 · 太岁岁时司", "斗姆元君 / 玉皇大帝", "东海龙王三太子，死后封神榜册封为华盖星君，司护佑与孤高艺才。", "《封神演义》"],
+      ["扫帚星（马氏）", "扫帚星君（姜子牙前妻马氏）", 6, "天庭诸部", "斗部 · 太岁岁时司", "斗姆元君", "封神榜册封为扫帚星君，主扫除晦气与星象异变。", "《封神演义》"],
+
+      // 雷部
+      ["雷祖", "九天应元雷声普化天尊（闻仲）", 3, "天庭诸部", "雷部（刑罚与气象）", "玉皇大帝 / 长生大帝", "雷部最高长官，统辖雷城与三十六雷将，掌天罚雷击、兴云布雨。", "道教雷法 / 封神"],
+      ["雷震子", "风雷双翼战神（肉身成圣）", 4, "天庭诸部", "雷部（刑罚与气象）", "玉皇大帝 / 云中子", "文王百子，食仙杏生风雷双翅，辅周伐纣肉身成圣，司风雷护法。", "《封神演义》"],
+      ["土行孙", "土府星君（惧留孙徒弟）", 6, "天庭诸部", "雷部（刑罚与气象）", "玉皇大帝", "精通地行术与捆仙绳，封神榜册封土府星君，掌管大地土脉。", "《封神演义》"],
+      ["雷公", "九天雷公将军（辛环/邓伯温）", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "司掌轰雷击恶，手持雷公凿与雷鼓代天行罚。", "民间 / 封神"],
+      ["电母", "闪电娘娘 / 金光圣母（朱佩娘）", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "持明镜放闪电照辨善恶曲直，防雷公误击好人。", "道教 / 民间"],
+      ["风伯", "风师 / 方天君（飞廉）", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "司掌八方风候、吹散瘟瘴、助云行雨。", "先秦 / 雷部"],
+      ["雨师", "雨师陈天君 / 赤松子", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "司掌降雨润物、配合龙王调节雨量。", "先秦 / 雷部"],
+      ["推云童子", "云童 / 兴云神将", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "汇聚云层、铺布天幕，与风雷电雨协同。", "《西游记》"],
+      ["邓忠", "雷部二十四护法天君之首", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "统率雷部诸将布云行雷。", "《封神演义》"],
+      ["毕环", "雷部催云助雨护法天君", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "协助雷祖执行雷霆天罚。", "《封神演义》"],
+      ["张节", "雷部催云助雨护法天君", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "司雷电巡查与伏魔。", "《封神演义》"],
+      ["陶荣", "雷部催云助雨护法天君", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "聚风雷助阵执法。", "《封神演义》"],
+      ["庞洪", "雷部催云助雨护法天君", 6, "天庭诸部", "雷部（刑罚与气象）", "雷祖", "镇守雷府、惩治妖邪。", "《封神演义》"],
+
+      // 火部、瘟部、痘部
+      ["火德星君", "南方三炁火德荧惑星君（罗宣）", 3, "天庭诸部", "火部（烟火管理）", "玉皇大帝", "火部最高长官，统辖天界与人间一切烟火与防火。", "道教 / 封神"],
+      ["接火天君刘环", "火府接火天君", 6, "天庭诸部", "火部（烟火管理）", "火德星君", "火部副主官，协助火德星君管理火源火煞。", "《封神演义》"],
+
+      ["瘟癀昊天大帝", "主掌瘟癀昊天大帝（吕岳）", 3, "天庭诸部", "瘟部与痘部（疾厄防控）", "玉皇大帝", "瘟部最高长官，执掌凡间瘟疫流行与惩戒调控。", "《封神演义》"],
+      ["东方行瘟使者", "东方行瘟使者周信", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "主管东方区域疫气巡察与行瘟收瘟。", "《封神演义》"],
+      ["南方行瘟使者", "南方行瘟使者李奇", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "主管南方区域疫气巡察与行瘟收瘟。", "《封神演义》"],
+      ["西方行瘟使者", "西方行瘟使者朱天麟", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "主管西方区域疫气巡察与行瘟收瘟。", "《封神演义》"],
+      ["北方行瘟使者", "北方行瘟使者杨文辉", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "主管北方区域疫气巡察与行瘟收瘟。", "《封神演义》"],
+      ["劝善大师陈庚", "瘟部劝善大师", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "疫病降临前劝化世人行善积德以避瘟灾。", "《封神演义》"],
+      ["和瘟道士李平", "瘟部和瘟道士", 6, "天庭诸部", "瘟部与痘部（疾厄防控）", "瘟癀昊天大帝", "专门负责调和、消解瘟疫，救治善良百姓。", "《封神演义》"],
+      ["主痘碧霞元君", "痘部主神余化龙（及五方痘神）", 4, "天庭诸部", "瘟部与痘部（疾厄防控）", "玉皇大帝", "统领余氏五子五方痘神，司人间痘疹疾病防控。", "《封神演义》"],
+
+      // 财部
+      ["赵公明", "玄坛真君（中路武财神）", 3, "天庭诸部", "财部（财富与商贸）", "玉皇大帝", "财部最高长官，亦为四大护法元帅之一，统帅五路财神。", "道教 / 封神"],
+      ["招宝天尊萧升", "东路财神 · 招宝天尊", 6, "天庭诸部", "财部（财富与商贸）", "赵公明", "五路财神之东路，主管珍宝汇聚与商业进财。", "《封神演义》"],
+      ["纳珍天尊曹宝", "西路财神 · 纳珍天尊", 6, "天庭诸部", "财部（财富与商贸）", "赵公明", "五路财神之西路，主管收纳珍奇与财富保值。", "《封神演义》"],
+      ["招财使者陈九公", "南路财神 · 招财使者", 6, "天庭诸部", "财部（财富与商贸）", "赵公明", "五路财神之南路，主管广开财源、招徕客商。", "《封神演义》"],
+      ["利市仙官姚少司", "北路财神 · 利市仙官", 6, "天庭诸部", "财部（财富与商贸）", "赵公明", "五路财神之北路，主管市集交易顺遂、买卖获利。", "《封神演义》"],
+      ["比干", "公正文财神", 5, "天庭诸部", "财部（财富与商贸）", "玉皇大帝（民间敕封）", "因无心而不偏不倚，民间奉为公平分配财富之文财神。", "民间财神"],
+      ["范蠡", "陶朱公 / 商圣文财神", 5, "天庭诸部", "财部（财富与商贸）", "玉皇大帝（民间敕封）", "三散千金济世，商界尊为经商致富之文财神。", "民间财神"],
+      ["财帛星君", "都天致富财帛星君（李诡祖）", 5, "天庭诸部", "财部（财富与商贸）", "玉皇大帝", "专管天下金银财帛库藏，掌增福赐禄。", "道教 / 民间"],
+      ["和合二仙", "寒山、拾得（和气生财与婚姻和合神）", 6, "天庭诸部", "财部（财富与商贸）", "民间敕封（跨佛道）", "一手持荷花、一手捧圆盒，主婚姻美满、家庭和睦与商贾和气生财。", "唐代以来民间"],
+
+      // 兵马与护法司
+      ["真武大帝", "北极镇天真武玄天上帝 / 荡魔天尊", 3, "天庭诸部", "兵马与护法司", "玉皇大帝 / 紫微大帝", "原北极四圣升格大帝，坐镇武当山，统领天下荡魔大权。", "道教正统", "北极四圣与护法元帅"],
+      ["天蓬元帅（猪八戒）", "北极天蓬都元帅 / 后封净坛使者", 4, "天庭诸部", "兵马与护法司", "紫微大帝 / 如来佛祖", "北极四圣之首，原统领天河水军，西行取经功成后封净坛使者菩萨。", "道教 / 《西游记》", "北极四圣与护法元帅"],
+      ["天猷副元帅", "北极天猷副元帅真君", 4, "天庭诸部", "兵马与护法司", "紫微大帝", "北极四圣第二，辅佐天蓬镇守北极、驱邪伏妖。", "道教正统", "北极四圣与护法元帅"],
+      ["翊圣保德真君", "北极黑煞将军", 4, "天庭诸部", "兵马与护法司", "紫微大帝", "北极四圣第三，执掌伏魔降妖与护佑道坛。", "道教正统", "北极四圣与护法元帅"],
+      ["关圣帝君", "三界伏魔大帝 / 伽蓝菩萨（关羽）", 4, "天庭诸部", "兵马与护法司", "玉皇大帝（跨佛道儒）", "四大护法元帅、武财神与佛教伽蓝神，司伏魔与忠义。", "三教合流", "北极四圣与护法元帅"],
+      ["马元帅", "华光天王 / 三眼灵官（马灵耀）", 4, "天庭诸部", "兵马与护法司", "玉皇大帝", "四大护法元帅之一，额生天眼，巡察火患与降魔。", "道教正统", "北极四圣与护法元帅"],
+      ["温元帅", "东岳统兵元帅（温琼）", 4, "天庭诸部", "兵马与护法司", "东岳大帝 / 玉皇大帝", "四大护法元帅之一，掌驱瘟捉鬼、保境安民。", "道教正统", "北极四圣与护法元帅"],
+      ["王灵官", "豁落灵官 / 道教第一护法（王善）", 4, "天庭诸部", "兵马与护法司", "玉皇大帝", "三眼金鞭镇守南天门与道观山门，纠察三界善恶。", "道教 / 西游", "北极四圣与护法元帅"],
+      ["九天玄女", "玄女娘娘 / 兵法术数女神", 4, "天庭诸部", "兵马与护法司", "西王母 / 玉皇大帝", "深通兵法奇门遁甲，曾授黄帝兵书破蚩尤。", "《云笈七签》", "北极四圣与护法元帅"],
+
+      ["托塔李天王", "降魔大元帅李靖", 4, "天庭诸部", "兵马与护法司", "玉皇大帝", "天庭兵马总元帅，手持玲珑宝塔统领十万天兵。", "《西游记》/ 封神", "天庭统兵名将与四圣"],
+      ["哪吒", "三坛海会大神 / 中坛元帅", 4, "天庭诸部", "兵马与护法司", "托塔李天王", "天庭精锐先锋统帅，莲花化身、三头六臂斩妖除魔。", "《封神演义》/ 西游", "天庭统兵名将与四圣"],
+      ["二郎神杨戬", "清源妙道真君 / 灌江口显圣", 4, "天庭诸部", "兵马与护法司", "玉皇大帝（听调不听宣）", "镇守灌江口，三眼哮天犬，执掌司法斩妖、治水安民。", "《西游记》/ 封神", "天庭统兵名将与四圣"],
+      ["王魔", "凌霄宝殿四圣大元帅之一", 5, "天庭诸部", "兵马与护法司", "玉皇大帝", "九龙岛四圣之首，镇守凌霄宝殿护法元帅。", "《封神演义》", "天庭统兵名将与四圣"],
+      ["杨森", "凌霄宝殿四圣大元帅之一", 5, "天庭诸部", "兵马与护法司", "玉皇大帝", "九龙岛四圣之一，镇守凌霄宝殿护法元帅。", "《封神演义》", "天庭统兵名将与四圣"],
+      ["高友乾", "凌霄宝殿四圣大元帅之一", 5, "天庭诸部", "兵马与护法司", "玉皇大帝", "九龙岛四圣之一，镇守凌霄宝殿护法元帅。", "《封神演义》", "天庭统兵名将与四圣"],
+      ["李兴霸", "凌霄宝殿四圣大元帅之一", 5, "天庭诸部", "兵马与护法司", "玉皇大帝", "九龙岛四圣之一，镇守凌霄宝殿护法元帅。", "《封神演义》", "天庭统兵名将与四圣"],
+      ["巨灵神", "天庭先锋大将", 6, "天庭诸部", "兵马与护法司", "托塔李天王", "力大无穷、持宣花斧，天庭出征先锋大将。", "《西游记》", "天庭统兵名将与四圣"],
+      ["金吒", "前部护法大元帅", 6, "天庭诸部", "兵马与护法司", "托塔李天王 / 如来", "李靖长子，司前部护法。", "《封神演义》", "天庭统兵名将与四圣"],
+      ["木吒", "惠岸行者（观音护法）", 6, "天庭诸部", "兵马与护法司", "观世音菩萨", "李靖次子，随侍观音负责传令护法与降魔。", "《西游记》", "天庭统兵名将与四圣"],
+      ["千里眼", "高明（天庭侦察神将）", 6, "天庭诸部", "兵马与护法司", "玉皇大帝 / 妈祖", "能观千里细微动静，天庭侦察官兼妈祖护法。", "《西游记》", "天庭统兵名将与四圣"],
+      ["顺风耳", "高觉（天庭侦察神将）", 6, "天庭诸部", "兵马与护法司", "玉皇大帝 / 妈祖", "能听千里密语，天庭情报官兼妈祖护法。", "《西游记》", "天庭统兵名将与四圣"],
+      ["青龙孟章神君", "东方青龙护法神君（道教四灵）", 5, "天庭诸部", "兵马与护法司", "玉皇大帝 / 道教护法", "道教四象护法之一，司东方生机与镇守山门。", "道教正统", "道教四灵护法神君"],
+      ["白虎监兵神君", "西方白虎护法神君（道教四灵）", 5, "天庭诸部", "兵马与护法司", "玉皇大帝 / 道教护法", "道教四象护法之一，司西方兵戈肃杀与镇邪。", "道教正统", "道教四灵护法神君"],
+      ["朱雀陵光神君", "南方朱雀护法神君（道教四灵）", 5, "天庭诸部", "兵马与护法司", "玉皇大帝 / 道教护法", "道教四象护法之一，司南方离火光明与驱暗。", "道教正统", "道教四灵护法神君"],
+      ["玄武执明神君", "北方玄武护法神君（道教四灵）", 5, "天庭诸部", "兵马与护法司", "玉皇大帝 / 道教护法", "道教四象护法之一，司北方坎水镇魔与长寿。", "道教正统", "道教四灵护法神君"],
+
+      ["丁卯神司马卿", "六丁阴神玉女 · 丁卯神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，听道法差遣护道驱邪。", "道教符箓", "六丁阴神"],
+      ["丁丑神赵子玉", "六丁阴神玉女 · 丁丑神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，主司延寿护身。", "道教符箓", "六丁阴神"],
+      ["丁亥神张文通", "六丁阴神玉女 · 丁亥神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，主司安魂拘邪。", "道教符箓", "六丁阴神"],
+      ["丁酉神臧文公", "六丁阴神玉女 · 丁酉神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，主司固魄镇邪。", "道教符箓", "六丁阴神"],
+      ["丁未神石叔通", "六丁阴神玉女 · 丁未神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，主司却灾解难。", "道教符箓", "六丁阴神"],
+      ["丁巳神崔巨卿", "六丁阴神玉女 · 丁巳神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六丁阴神之一，主司度危救急。", "道教符箓", "六丁阴神"],
+      ["甲子神王文卿", "六甲阳神玉男 · 甲子神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之首，主司护身防邪。", "道教符箓", "六甲阳神"],
+      ["甲戌神展子江", "六甲阳神玉男 · 甲戌神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之一，主司保形伏魔。", "道教符箓", "六甲阳神"],
+      ["甲申神扈文长", "六甲阳神玉男 · 甲申神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之一，主司固命驱鬼。", "道教符箓", "六甲阳神"],
+      ["甲午神卫玉卿", "六甲阳神玉男 · 甲午神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之一，主司守魂安宅。", "道教符箓", "六甲阳神"],
+      ["甲辰神孟非卿", "六甲阳神玉男 · 甲辰神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之一，主司镇灵荡秽。", "道教符箓", "六甲阳神"],
+      ["甲寅神明文章", "六甲阳神玉男 · 甲寅神", 6, "天庭诸部", "六丁六甲（护法神将）", "真武大帝 / 元始天尊", "六甲阳神之一，主司育真护法。", "道教符箓", "六甲阳神"],
+
+      ["值年功曹李丙", "天庭值年功曹", 7, "天庭诸部", "四值功曹（机要信使）", "玉皇大帝", "记录当年人间善恶大事、传递天庭奏表。", "道教 / 西游"],
+      ["值月功曹黄承乙", "天庭值月功曹", 7, "天庭诸部", "四值功曹（机要信使）", "玉皇大帝", "按月巡查功过、传达仙谕。", "道教 / 西游"],
+      ["值日功曹周登", "天庭值日功曹", 7, "天庭诸部", "四值功曹（机要信使）", "玉皇大帝", "每日值班巡逻、即时呈报三界动态。", "道教 / 西游"],
+      ["值时功曹刘洪", "天庭值时功曹", 7, "天庭诸部", "四值功曹（机要信使）", "玉皇大帝", "十二时辰轮值监察与急速传信。", "道教 / 西游"],
+
+      // 文教、宫廷、姻缘与四大天师
+      ["太白金星", "西方长庚星（李长庚）", 4, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "天庭首席外交大臣与御前重臣，专司宣旨招安调停。", "道教 / 西游", "文运福禄与御前重臣"],
+      ["文昌帝君", "梓潼帝君（张亚子）", 4, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "掌管天下文运、士人禄籍与科举考试。", "道教 / 儒家", "文运福禄与御前重臣"],
+      ["魁星爷", "大魁夫子 / 魁星帝君", 5, "天庭诸部", "文教、宫廷与姻缘司", "文昌帝君", "执朱笔“魁星点斗”，专主高中状元与文章兴衰。", "民间信仰", "文运福禄与御前重臣"],
+      ["福星", "天官福星（杨成）", 5, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "福禄寿三星之首，主管降福消灾、赐予吉祥。", "民间信仰", "文运福禄与御前重臣"],
+      ["禄星", "文昌禄星（张仙）", 5, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "福禄寿三星之一，主管官禄爵位、兼司送子。", "民间信仰", "文运福禄与御前重臣"],
+      ["南极仙翁", "寿星 / 南极老人星", 4, "天庭诸部", "文教、宫廷与姻缘司", "元始天尊 / 玉皇大帝", "福禄寿三星之寿星，主管人间寿命康宁。", "道教 / 封神", "文运福禄与御前重臣"],
+      ["赤脚大仙", "天庭特巡散职大仙", 4, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "天庭资历极深的高阶仙官，不拘礼法。", "《西游记》", "文运福禄与御前重臣"],
+
+      ["月老", "月下老人 / 柴道煌", 6, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "姻缘司主官，手持红绳牵合天下男女良缘。", "《续玄怪录》", "姻缘宫廷与月宫"],
+      ["喜神", "天喜星君 / 吉庆之神", 6, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "主管婚嫁吉庆、添丁乔迁等人间喜事。", "民间信仰", "姻缘宫廷与月宫"],
+      ["卷帘大将（沙悟净）", "御前侍卫 / 后封南无八宝金身罗汉菩萨", 6, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝 / 如来佛祖", "原任凌霄宝殿贴身仪仗护卫，西天取经功成封金身罗汉。", "《西游记》", "姻缘宫廷与月宫"],
+      ["织女", "七仙女 / 天孙织女星君", 6, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝 / 西王母", "天庭织造司主神，亦为七夕乞巧与女红保护神。", "汉魏传说", "姻缘宫廷与月宫"],
+      ["牛郎", "牵牛星君 / 河鼓星", 6, "天庭诸部", "文教、宫廷与姻缘司", "玉皇大帝", "与织女隔银河相望，象征忠贞爱情与农耕。", "民间传说", "姻缘宫廷与月宫"],
+      ["嫦娥", "广寒仙子", 6, "天庭诸部", "文教、宫廷与姻缘司", "太阴星君", "奔月居广寒宫，为月宫主仙。", "《淮南子》", "姻缘宫廷与月宫"],
+      ["吴刚", "广寒宫伐桂仙人", 7, "天庭诸部", "文教、宫廷与姻缘司", "太阴星君", "被罚在月宫砍伐自愈之桂树。", "《酉阳杂俎》", "姻缘宫廷与月宫"],
+      ["玉兔", "月宫捣药仙兔", 7, "天庭诸部", "文教、宫廷与姻缘司", "嫦娥 / 太阴星君", "居广寒宫专职捣制长生仙药。", "汉乐府 / 西游", "姻缘宫廷与月宫"],
+      ["百花仙子", "众花之主 / 十二花神总领", 6, "天庭诸部", "文教、宫廷与姻缘司", "西王母 / 玉皇大帝", "统管天下百花依时令绽放与凋谢的花界女神。", "《镜花缘》/ 民间", "姻缘宫廷与月宫"],
+      ["三圣母（杨婵）", "华岳三娘 / 华山圣母", 5, "天庭诸部", "文教、宫廷与姻缘司", "女娲 / 玉皇大帝", "二郎神之妹，执宝莲灯护佑华山百姓，其子沉香劈山救母。", "《宝莲灯》传说", "姻缘宫廷与月宫"],
+
+      ["张道陵", "正一靖应真君 / 祖天师", 5, "天庭诸部", "四大天师（通明宫）", "太上老君 / 玉皇大帝", "正一派创始人，四大天师之首，掌符箓驱魔法脉。", "道教正统"],
+      ["葛玄", "太极左宫仙翁 / 葛仙翁", 5, "天庭诸部", "四大天师（通明宫）", "太上老君 / 玉皇大帝", "灵宝派祖师，精研炼丹与医药济世。", "道教正统"],
+      ["萨守坚", "崇恩真君 / 萨真人", 5, "天庭诸部", "四大天师（通明宫）", "玉皇大帝", "神霄雷法宗师，王灵官之师，司雷法祈禳。", "道教正统"],
+      ["许逊", "九州都仙太史 / 净明祖师", 5, "天庭诸部", "四大天师（通明宫）", "玉皇大帝", "净明道祖师，曾斩蛟治水、教化忠孝。", "道教正统"],
+
+      // 四、山岳水府
+      ["水德星君", "北方辰星真皇君（鲁雄）", 3, "山岳水府", "水部与四海龙宫", "玉皇大帝 / 水官大帝", "水部最高长官，统辖江河湖海、四海龙王及行雨水利。", "道教 / 封神"],
+      ["妈祖", "天上圣母 / 天后（林默娘）", 3, "山岳水府", "水部与四海龙宫", "玉皇大帝（历代敕封）", "沿海与全球华人最高航海海神，庇佑航运平安、救苦救难。", "宋明国家祀典"],
+      ["东海龙王敖广", "东海广德王（封神作敖光）", 5, "山岳水府", "水部与四海龙宫", "水德星君 / 玉皇大帝", "四海龙王之首，坐镇东海水晶宫，主管东方水脉与降雨。", "《西游记》/ 封神"],
+      ["南海龙王敖钦", "南海广利王（封神作敖明）", 5, "山岳水府", "水部与四海龙宫", "水德星君 / 玉皇大帝", "坐镇南海龙宫，主管南方炎海水域、季风与雷雨。", "《西游记》/ 封神"],
+      ["西海龙王敖闰", "西海广顺王（封神作敖顺）", 5, "山岳水府", "水部与四海龙宫", "水德星君 / 玉皇大帝", "坐镇西海龙宫，主管西方水域与西域降雨。", "《西游记》/ 封神"],
+      ["北海龙王敖顺", "北海广泽王（封神作敖吉）", 5, "山岳水府", "水部与四海龙宫", "水德星君 / 玉皇大帝", "坐镇北海龙宫，主管北方寒海与冰雪降水。", "《西游记》/ 封神"],
+      ["泾河龙王", "泾河水神", 6, "山岳水府", "水部与四海龙宫", "东海龙王 / 玉皇大帝", "掌管泾河流域降雨，因私改雨点数被魏征梦斩。", "《西游记》"],
+      ["四渎龙神", "江/河/淮/济四渎广源王", 6, "山岳水府", "水部与四海龙宫", "水德星君", "分管长江、黄河、淮河、济水四大独流入海名川。", "国家祀典"],
+      ["申公豹", "东海分水将军（封神）", 6, "山岳水府", "水部与四海龙宫", "玉皇大帝 / 东海龙王", "原阐教弟子，封神榜受封分水将军，执掌东海潮汐分水。", "《封神演义》"],
+
+      ["东岳大帝", "东岳天齐仁圣大帝（泰山府君/黄飞虎）", 3, "山岳水府", "五岳神府（名山大川）", "玉皇大帝 / 后土皇地祇", "五岳之首，总领人间生死贵贱、禄命善恶与幽冥考校。", "道教 / 封神"],
+      ["南岳大帝", "南岳司天昭圣大帝（衡山/崇黑虎）", 4, "山岳水府", "五岳神府（名山大川）", "东岳大帝", "镇守衡山，主星辰分野与南方福寿。", "道教 / 封神"],
+      ["西岳大帝", "西岳金天顺圣大帝（华山/蒋雄）", 4, "山岳水府", "五岳神府（名山大川）", "东岳大帝", "镇守华山，主金银矿藏与西方肃杀。", "道教 / 封神"],
+      ["北岳大帝", "北岳安天元圣大帝（恒山/崔英）", 4, "山岳水府", "五岳神府（名山大川）", "东岳大帝", "镇守恒山，主江河走兽与北方安宁。", "道教 / 封神"],
+      ["中岳大帝", "中岳中天崇圣大帝（嵩山/闻聘）", 4, "山岳水府", "五岳神府（名山大川）", "东岳大帝", "镇守嵩山，主土地陵谷与中原社稷。", "道教 / 封神"],
+      ["碧霞元君", "天仙玉女碧霞元君 / 泰山娘娘", 4, "山岳水府", "五岳神府（名山大川）", "东岳大帝", "坐镇泰山，庇佑众生平安、妇孺生产与农桑。", "明清道教 / 民间"],
+
+      // 五、幽冥地府
+      ["酆都大帝", "酆都北阴大帝", 3, "幽冥地府", "地府中枢与五方鬼帝", "玉皇大帝 / 后土皇地祇", "阴曹地府最高行政统治者，统率五方鬼帝、十殿阎罗与天下鬼神。", "《真灵位业图》"],
+      ["东方鬼帝神荼郁垒", "东方鬼帝蔡郁垒、神荼（桃止山）", 4, "幽冥地府", "地府中枢与五方鬼帝", "酆都大帝", "统领东方万鬼，以苇索缚恶鬼饲虎，亦为最早门神。", "《枕中书》"],
+      ["南方鬼帝杜子仁", "南方鬼帝杜子仁（罗浮山）", 4, "幽冥地府", "地府中枢与五方鬼帝", "酆都大帝", "坐镇罗浮山管辖南方幽冥亡魂。", "《元始上真众仙记》"],
+      ["西方鬼帝赵文和王真人", "西方鬼帝赵文和、王真人（嶓冢山）", 4, "幽冥地府", "地府中枢与五方鬼帝", "酆都大帝", "坐镇嶓冢山管辖西方幽冥鬼域。", "《元始上真众仙记》"],
+      ["北方鬼帝张衡杨云", "北方鬼帝张衡、杨云（罗酆山）", 4, "幽冥地府", "地府中枢与五方鬼帝", "酆都大帝", "坐镇罗酆山核心冥府，统管北方鬼众。", "《元始上真众仙记》"],
+      ["中央鬼帝周乞嵇康", "中央鬼帝周乞、嵇康（抱犊山）", 4, "幽冥地府", "地府中枢与五方鬼帝", "酆都大帝", "坐镇抱犊山镇守中土冥界。", "《元始上真众仙记》"],
+
+      ["一殿秦广王", "第一殿秦广王蒋", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "专司生死寿夭册籍，统管鬼门关与孽镜台初审。", "十殿阎罗"],
+      ["二殿楚江王", "第二殿楚江王历", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌活大地狱（寒冰血池），审理伤人害命拐骗之罪。", "十殿阎罗"],
+      ["三殿宋帝王", "第三殿宋帝王余", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌黑绳大地狱，审理忤逆忘恩教唆兴讼之罪。", "十殿阎罗"],
+      ["四殿五官王", "第四殿五官王吕", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌合大地狱，审理偷税漏税短斤缺两之罪。", "十殿阎罗"],
+      ["五殿阎罗王", "第五殿森罗王（民间附会包拯）", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌叫唤大地狱与望乡台，铁面无私专诛恶毒之心。", "十殿阎罗"],
+      ["六殿卞城王", "第六殿卞城王毕", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌大叫唤大地狱与枉死城，审理亵渎与暴殄天物之罪。", "十殿阎罗"],
+      ["七殿泰山王", "第七殿泰山王董", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌热恼大地狱，审理盗墓毁尸诬陷好人之罪。", "十殿阎罗"],
+      ["八殿都市王", "第八殿都市王黄", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌大热恼大地狱，审理不孝虐待长辈之大恶。", "十殿阎罗"],
+      ["九殿平等王", "第九殿平等王陆", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌阿鼻地狱，审理放火行凶十恶不赦之重犯。", "十殿阎罗"],
+      ["十殿转轮王", "第十殿转轮王薛", 5, "幽冥地府", "十殿阎罗（司法审判）", "酆都大帝 / 东岳大帝", "司掌转轮殿与六道轮回，核定转世发往醧忘台。", "十殿阎罗"],
+
+      ["崔判官", "阴律司判官崔珏", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "四大判官之首，执生死簿勾魂笔核查阴寿善恶。", "《西游记》", "四大判官与孟婆"],
+      ["魏征判官", "赏善司判官魏征", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "掌赏善司，核查善人功德安排福报转生。", "民间地府", "四大判官与孟婆"],
+      ["钟馗", "罚恶司判官 / 驱魔真君", 6, "幽冥地府", "地府执行司（判官阴帅）", "玉皇大帝 / 酆都大帝", "掌罚恶司，斩杀恶鬼邪魔，亦为镇宅驱邪圣君。", "唐代传说", "四大判官与孟婆"],
+      ["陆判官", "察查司判官陆之道", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "掌察查司，明察冤案使善者得报、恶者难逃。", "民间地府", "四大判官与孟婆"],
+      ["孟婆", "幽冥轮回司 · 孟婆尊神", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿转轮王", "坐镇奈何桥醧忘台，熬制孟婆汤使转世忘却前尘。", "《玉历宝钞》", "四大判官与孟婆"],
+
+      ["鬼王大帅", "十大阴帅之首 · 镇妖鬼王", 7, "幽冥地府", "地府执行司（判官阴帅）", "酆都大帝 / 十殿阎罗", "持镇妖铃统领地府诸般鬼卒与勾魂差役。", "民间地府", "十大阴帅"],
+      ["日游神", "日游巡（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗 / 东岳大帝", "白天巡逻人间，监察阳间善恶随时上报。", "道教 / 地府", "十大阴帅"],
+      ["夜游神", "夜游巡（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗 / 东岳大帝", "夜间巡逻人间，缉拿孤魂野鬼与暗夜作恶者。", "道教 / 地府", "十大阴帅"],
+      ["白无常谢必安", "七爷 / 活无常（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗 / 城隍", "帽书“一见生财”，勾摄善魂亦能赐福。", "民间地府", "十大阴帅"],
+      ["黑无常范无救", "八爷 / 死无常（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗 / 城隍", "帽书“天下太平”，持铁链缉拿恶鬼。", "民间地府", "十大阴帅"],
+      ["牛头", "阿傍（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "持钢叉押解亡魂与地狱行刑。", "佛道融合", "十大阴帅"],
+      ["马面", "马面罗刹（十大阴帅）", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "与牛头搭档勾魂缉鬼、押送黄泉路。", "佛道融合", "十大阴帅"],
+      ["豹尾阴帅", "四大动物阴帅 · 豹尾", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "专司管理地上兽类动物的亡灵轮回。", "民间地府", "十大阴帅"],
+      ["鸟嘴阴帅", "四大动物阴帅 · 鸟嘴", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "专司管理天上飞禽鸟类的亡灵轮回。", "民间地府", "十大阴帅"],
+      ["鱼鳃阴帅", "四大动物阴帅 · 鱼鳃", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "专司管理江海鱼类水族的亡灵轮回。", "民间地府", "十大阴帅"],
+      ["黄蜂阴帅", "四大动物阴帅 · 黄蜂", 7, "幽冥地府", "地府执行司（判官阴帅）", "十殿阎罗", "专司管理地上昆虫蝼蚁的亡灵轮回。", "民间地府", "十大阴帅"],
+
+      // 六、人间基层与民间俗神
+      ["城隍爷", "天下都城隍 / 省府县城隍", 7, "人间俗神", "人间基层与家宅司", "东岳大帝 / 酆都大帝", "一城之冥阳地方总管，分省府县三级，护境审鬼。", "道教 / 国家祀典"],
+      ["土地公与土地婆", "福德正神 / 当坊土地", 8, "人间俗神", "人间基层与家宅司", "当地城隍爷", "最基层神仙，管辖一方水土平安、农作与亡魂报到。", "民间信仰"],
+      ["山神", "各地山林守护神", 8, "人间俗神", "人间基层与家宅司", "五岳大帝 / 城隍", "看守一方山川林木、飞禽走兽与行旅安危。", "民间信仰"],
+      ["灶王爷", "东厨司命定福神君（张单）", 8, "人间俗神", "人间基层与家宅司", "玉皇大帝（直报）", "驻守每户厨房监察全家善恶，腊月二十三上天述职。", "道教 / 民间"],
+      ["门神秦琼尉迟恭", "武门神（秦叔宝、尉迟敬德）", 8, "人间俗神", "人间基层与家宅司", "家宅护法", "贴于大门驱邪避鬼、保佑家宅平安。", "唐代以来民间"],
+      ["床公床母", "床头婆婆 / 护婴家神", 8, "人间俗神", "人间基层与家宅司", "家宅司", "保佑婴幼儿安睡健康成长与夫妻和睦。", "民间信仰"],
+      ["紫姑", "厕神 / 坑三姑娘", 8, "人间俗神", "人间基层与家宅司", "家宅司", "正月十五迎紫姑占卜农桑吉凶与家事。", "《异苑》/ 民间"],
+      ["井神", "井泉童子 / 水井之神", 8, "人间俗神", "人间基层与家宅司", "水官 / 龙王", "保佑饮水甘甜洁净、永不枯竭。", "民间信仰"],
+
+      ["注生娘娘", "送子娘娘 / 授子神", 6, "人间俗神", "民间行业与民生保护司", "西王母 / 玉皇大帝", "掌管人间妇女受孕、保胎安产与婴孩成长。", "民间信仰"],
+      ["临水夫人", "顺天圣母陈靖姑", 6, "人间俗神", "民间行业与民生保护司", "玉皇大帝（历代敕封）", "专司救产护胎、斩蛇除妖、祈雨济世。", "闾山派 / 民间"],
+      ["药王孙思邈", "妙应真人 / 药王爷", 6, "人间俗神", "民间行业与民生保护司", "玉皇大帝 / 神农", "庇佑百姓祛病延年，医家药行祖师。", "道教 / 民间"],
+      ["保生大帝", "大道公吴真人（吴夲）", 6, "人间俗神", "民间行业与民生保护司", "玉皇大帝（宋明敕封）", "闽台著名医药神，悬壶济世保佑健康。", "闽台信仰"],
+      ["华佗仙师", "外科医药祖师", 8, "人间俗神", "民间行业与民生保护司", "药王司", "东汉神医，主佑外科疾痛痊愈。", "民间信仰"],
+      ["鲁班祖师", "公输般 / 百工祖师", 8, "人间俗神", "民间行业与民生保护司", "行业司", "木匠、建筑等百工行业最高祖师。", "行业信仰"],
+      ["仓颉先师", "造字圣人", 8, "人间俗神", "民间行业与民生保护司", "文昌司", "造字先师，为文人印刷业敬奉。", "行业信仰"],
+      ["嫘祖", "先蚕娘娘 / 蚕神", 8, "人间俗神", "民间行业与民生保护司", "轩辕黄帝元妃", "教民养蚕缫丝制衣，丝绸纺织业祖师。", "国家祀典"],
+      ["杜康", "酒神 / 酿酒祖师", 8, "人间俗神", "民间行业与民生保护司", "行业司", "酿酒业祖师，庇佑佳酿醇香。", "行业信仰"],
+      ["陆羽", "茶圣 / 茶神", 8, "人间俗神", "民间行业与民生保护司", "行业司", "著《茶经》，茶农茶商共同奉祀。", "行业信仰"],
+
+      // 七、洞天福地与逍遥散仙
+      ["姜子牙（太公望）", "代天封神主官 / 齐太公", 3, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "执掌封神榜与打神鞭，代天敕封三百六十五路正神，号“太公在此诸神回避”。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["广成子", "九仙山桃源洞 · 十二金仙之首", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "曾为轩辕黄帝之师，执番天印，阐教十二金仙之首。", "《庄子》/ 封神", "昆仑阐教十二金仙与主将"],
+      ["太乙真人", "乾元山金光洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "哪吒之师，以莲花重塑哪吒金身，执九龙神火罩。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["玉鼎真人", "玉泉山金霞洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "二郎神杨戬之师，授八九玄功，智破诛仙阵。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["赤精子", "太华山云霄洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "殷洪之师，执阴阳镜、八卦紫绶仙衣。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["黄龙真人", "二仙山麻姑洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "阐教十二金仙之一，真身黄龙，虽屡战受挫但道心坚定。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["惧留孙", "夹龙山飞云洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "土行孙之师，执捆仙绳，后入西方佛门。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["灵宝大法师", "崆峒山元阳洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "阐教十二金仙之一，执落魂钟、遁龙桩。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["道行天尊", "金庭山玉屋洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "韦护、韩毒龙、薛恶虎之师，执降魔杵。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["清虚道德真君", "青峰山紫阳洞 · 十二金仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "杨任、黄天化之师，执五火七禽扇、攒心钉。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["云中子", "终南山玉柱洞 · 福德真仙", 9, "洞天散仙", "昆仑阐教与封神名仙", "元始天尊", "阐教福德之仙，雷震子之师，擅炼制法宝。", "《封神演义》", "昆仑阐教十二金仙与主将"],
+      ["陆压道君", "西昆仑散仙 / 离火之精", 9, "洞天散仙", "昆仑阐教与封神名仙", "独立先天散仙", "不入阐截二教，执斩仙飞刀与钉头七箭书，神秘莫测。", "《封神演义》", "截教圣母与上古散仙"],
+      ["黎山老母", "骊山老母（古道教至高女仙）", 4, "洞天散仙", "昆仑阐教与封神名仙", "道教古女仙系", "常化身凡人点化众生（如四圣试禅心），传说为樊梨花、白素贞等之师。", "道教 / 《西游记》", "截教圣母与上古散仙"],
+      ["三霄娘娘", "云霄、琼霄、碧霄（感应随世仙姑）", 4, "洞天散仙", "昆仑阐教与封神名仙", "通天教主 / 玉皇大帝", "截教大能，执混元金斗摆九曲黄河阵，后受封感应随世仙姑司产育。", "《封神演义》", "截教圣母与上古散仙"],
+      ["多宝道人", "截教首席大弟子", 9, "洞天散仙", "昆仑阐教与封神名仙", "通天教主", "截教四大弟子之首，代师掌教，演义中传化胡为佛。", "《封神演义》", "截教圣母与上古散仙"],
+      ["无当圣母", "截教四大圣母之一", 9, "洞天散仙", "昆仑阐教与封神名仙", "通天教主", "万仙阵后唯一全身而退并延续截教道统的圣母。", "《封神演义》", "截教圣母与上古散仙"],
+      ["沉香", "劈山救母仙童（刘沉香）", 9, "洞天散仙", "昆仑阐教与封神名仙", "霹雳大仙 / 三圣母之子", "执开山神斧劈开华山救出母亲三圣母，孝道神话代表。", "《宝莲灯》传说", "截教圣母与上古散仙"],
+
+      ["镇元大仙", "与世同君 / 地仙之祖", 9, "洞天散仙", "洞天隐仙与道门宗师", "三清为友（不受天庭管）", "居五庄观守人参果树，地仙之祖。", "《西游记》"],
+      ["菩提祖师", "须菩提祖师（斜月三星洞）", 9, "洞天散仙", "洞天隐仙与道门宗师", "隐世大宗师", "精通佛道儒三家妙法，授孙悟空长生与七十二变。", "《西游记》"],
+      ["王重阳", "重阳全真开化辅极帝君（全真祖师）", 4, "洞天散仙", "洞天隐仙与道门宗师", "东华帝君 / 吕洞宾", "全真道创始人，北五祖之末，收全真七子传道天下。", "道教全真派"],
+      ["丘处机", "长春演道主教真人（全真七子）", 5, "洞天散仙", "洞天隐仙与道门宗师", "王重阳", "全真龙门派祖师，西行劝成吉思汗止杀安民，护持道教。", "道教全真派"],
+      ["张三丰", "通微显化真人 / 武当祖师", 5, "洞天散仙", "洞天隐仙与道门宗师", "真武大帝 / 道门隐仙", "武当内家拳与太极道脉宗师，明代皇帝屡诏敕封。", "道教武当派"],
+      ["陈抟老祖", "希夷先生（睡仙）", 9, "洞天散仙", "洞天隐仙与道门宗师", "华山隐仙", "隐居华山精研易学紫微斗数与睡功养生。", "道教 / 宋史"],
+      ["麻姑", "麻姑献寿仙女", 9, "洞天散仙", "洞天隐仙与道门宗师", "西王母", "三见沧海桑田，酿灵芝酒祝寿，长寿象征。", "《神仙传》"],
+      ["彭祖", "长寿养生祖师", 9, "洞天散仙", "洞天隐仙与道门宗师", "先秦隐仙", "享寿八百岁，导引养生与烹饪鼻祖。", "《列仙传》"],
+
+      ["吕洞宾", "纯阳孚佑帝君 / 吕祖（八仙）", 4, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君 / 汉钟离", "八仙中声望最高者，全真北五祖之一，剑斩妖魔。", "全真道 / 八仙"],
+      ["铁拐李", "李玄（八仙之首）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君 / 太上老君", "背负药葫芦行医济世、扶贫救苦。", "道教八仙"],
+      ["汉钟离", "正阳祖师钟离权（八仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君", "全真北五祖之一，摇芭蕉扇起死回生。", "全真道 / 八仙"],
+      ["张果老", "通玄先生（八仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君", "倒骑白纸驴、手持渔鼓，长寿豁达。", "道教八仙"],
+      ["何仙姑", "何琼（八仙唯一女仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君 / 西王母", "手持荷花，助人解难、佑护家庭。", "道教八仙"],
+      ["蓝采和", "踏歌仙人（八仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君", "手持花篮以歌谣劝世、散财济贫。", "道教八仙"],
+      ["韩湘子", "清虚真人（八仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君 / 吕洞宾", "吹奏玉笛顷刻开花，象征清雅修真。", "道教八仙"],
+      ["曹国舅", "曹景休（八仙）", 9, "洞天散仙", "八仙（蓬莱逍遥仙班）", "东华帝君 / 吕洞宾", "手持玉板，弃贵修道象征清廉自省。", "道教八仙"],
+
+      // 八、西天佛国
+      ["释迦牟尼佛", "如来佛祖 / 娑婆世界教主", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "法界觉者（西天教主）", "坐镇大雷音寺，现世佛祖，常受天庭礼请降妖镇魔。", "汉传佛教 / 西游", "诸天佛祖"],
+      ["燃灯古佛", "过去庄严劫燃灯佛（阐教燃灯道人）", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "三世诸佛（过去佛）", "过去佛，曾为释迦牟尼授记，居诸佛尊长。", "汉传佛教 / 封神", "诸天佛祖"],
+      ["弥勒佛", "当来下生弥勒尊佛 / 布袋和尚", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "三世诸佛（未来佛）", "未来佛，居兜率天内院，民间塑为笑口常开布袋和尚。", "汉传佛教 / 民间", "诸天佛祖"],
+      ["阿弥陀佛", "无量寿佛 / 西方接引道人", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "西方极乐教主", "主掌西方极乐净土，以四十八大愿接引众生。", "净土宗 / 封神", "诸天佛祖"],
+      ["药师佛", "东方药师琉璃光如来", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "东方净琉璃教主", "发十二大愿，拔除身心病苦、消灾延寿。", "汉传佛教", "诸天佛祖"],
+      ["大日如来", "毗卢遮那佛", 2, "西天佛国", "西天灵山 · 诸佛菩萨", "法身佛", "密宗与华严宗最高法身佛，光明遍照十方。", "汉传佛教", "诸天佛祖"],
+
+      ["观世音菩萨", "大慈大悲观世音 / 慈航真人", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "如来佛祖 / 阿弥陀佛", "四大菩萨之首，道场普陀山，三界香火最盛的救苦大士。", "佛道融合", "诸大菩萨"],
+      ["地藏王菩萨", "幽冥教主大愿地藏王", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "如来佛祖（兼理幽冥）", "道场九华山，发愿“地狱不空誓不成佛”，坐镇地府超度亡灵。", "佛道融合地府", "诸大菩萨"],
+      ["文殊菩萨", "大智文殊师利菩萨（文殊广法天尊）", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "如来佛祖", "道场五台山，坐骑青狮，象征般若无上智慧。", "汉传佛教 / 封神", "诸大菩萨"],
+      ["普贤菩萨", "大行普贤菩萨（普贤真人）", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "如来佛祖", "道场峨眉山，坐骑六牙白象，象征广修德行。", "汉传佛教 / 封神", "诸大菩萨"],
+      ["大势至菩萨", "西方三圣 · 大势至菩萨", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "阿弥陀佛", "以智慧光普照一切、摄受念佛众生。", "汉传佛教", "诸大菩萨"],
+      ["准提菩萨", "准提佛母 / 封神准提道人", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "西天佛教尊神", "十八臂准提佛母，演义中为西方二圣之一准提道人。", "汉传佛教 / 封神", "诸大菩萨"],
+      ["灵吉菩萨", "小须弥山灵吉菩萨", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "如来佛祖", "持定风丹与飞龙宝杖，助孙悟空降伏黄风怪与破芭蕉扇。", "《西游记》", "诸大菩萨"],
+      ["毗蓝婆菩萨", "紫云山千花洞毗蓝婆菩萨（昴日鸡之母）", 3, "西天佛国", "西天灵山 · 诸佛菩萨", "西天隐修菩萨", "昴日星官之母，以绣花针轻松收伏百眼魔君。", "《西游记》", "诸大菩萨"],
+      ["善财童子（红孩儿）", "观音座下右胁侍 · 善财童子", 5, "西天佛国", "西天灵山 · 诸佛菩萨", "观世音菩萨", "牛魔王之子，习三昧真火，后皈依南海拜观音为善财童子。", "佛教 / 《西游记》", "诸大菩萨"],
+      ["善财龙女", "观音座下左胁侍 · 捧珠龙女", 5, "西天佛国", "西天灵山 · 诸佛菩萨", "观世音菩萨", "婆竭罗龙王之女，八岁悟道献珠成佛，随侍观世音左右。", "《法华经》/ 民间", "诸大菩萨"],
+
+      ["齐天大圣·孙悟空", "齐天大圣 / 斗战胜佛（花果山美猴王）", 3, "西天佛国", "西游正果与护法罗汉", "玉皇大帝（原封齐天大圣）/ 如来佛祖", "仙石孕育，师从菩提祖师，大闹天宫获封齐天大圣，护唐僧取经封斗战胜佛。", "《西游记》", "西游取经正果"],
+      ["唐三藏（旃檀功德佛）", "金蝉子转世 / 旃檀功德佛（玄奘）", 3, "西天佛国", "西游正果与护法罗汉", "如来佛祖", "历经九九八十一难西天求取真经，功成正果封佛。", "《西游记》", "西游取经正果"],
+      ["小白龙（敖烈）", "八部天龙广力菩萨（西海龙王三太子）", 4, "西天佛国", "西游正果与护法罗汉", "观世音菩萨 / 如来佛祖", "化身白龙马驮负唐僧西行取经，功成化龙封八部天龙广力菩萨。", "《西游记》", "西游取经正果"],
+
+      ["韦驮菩萨", "护法韦驮尊天菩萨（韦护）", 4, "西天佛国", "西游正果与护法罗汉", "如来佛祖", "佛教护法大将，手持降魔杵镇守寺院佛法。", "汉传佛教 / 封神", "护法天王与尊者罗汉"],
+      ["东方持国天王", "提多罗吒（魔礼海）", 4, "西天佛国", "西游正果与护法罗汉", "玉皇大帝 / 如来佛祖", "四大天王之一，持琵琶护东胜神洲，象征“调”。", "佛道融合", "护法天王与尊者罗汉"],
+      ["南方增长天王", "毗琉璃（魔礼青）", 4, "西天佛国", "西游正果与护法罗汉", "玉皇大帝 / 如来佛祖", "四大天王之一，持宝剑护南赡部洲，象征“风”。", "佛道融合", "护法天王与尊者罗汉"],
+      ["西方广目天王", "毗留博叉（魔礼寿）", 4, "西天佛国", "西游正果与护法罗汉", "玉皇大帝 / 如来佛祖", "四大天王之一，缠赤龙护西牛贺洲，象征“顺”。", "佛道融合", "护法天王与尊者罗汉"],
+      ["北方多闻天王", "毗沙门天（魔礼红）", 4, "西天佛国", "西游正果与护法罗汉", "玉皇大帝 / 如来佛祖", "四大天王之首，持宝伞护北俱芦洲，象征“雨”。", "佛道融合", "护法天王与尊者罗汉"],
+      ["阿难尊者与迦叶尊者", "如来佛祖二大胁侍弟子", 4, "西天佛国", "西游正果与护法罗汉", "如来佛祖", "迦叶头陀第一、阿难多闻第一，常侍如来左右传授真经。", "汉传佛教 / 西游", "护法天王与尊者罗汉"],
+      ["降龙罗汉（济公）", "庆友尊者 / 济公活佛（十八罗汉）", 5, "西天佛国", "西游正果与护法罗汉", "如来佛祖", "十八罗汉代表，扶危济困、惩恶扬善、游戏人间。", "佛教 / 民间", "护法天王与尊者罗汉"],
+      ["伏虎罗汉", "宾头卢尊者（十八罗汉）", 5, "西天佛国", "西游正果与护法罗汉", "如来佛祖", "十八罗汉代表，以慈悲定力降伏猛虎护持正法。", "汉传佛教", "护法天王与尊者罗汉"],
+      ["五方揭谛", "金头/银头/波罗/波罗僧/摩诃揭谛", 7, "西天佛国", "西游正果与护法罗汉", "观世音菩萨 / 如来", "佛教五位大力护法金刚神，暗中护法值守。", "佛教 / 西游", "护法天王与尊者罗汉"]
+    ];
+
+    const DEITIES = RAW_DEITIES.map((d, i) => ({
+      id: `d_${i + 1}`,
+      num: i + 1,
+      name: d[0],
+      fullTitle: d[1],
+      rankLevel: d[2],
+      rankCode: RANKS[d[2]].code,
+      rankLabel: RANKS[d[2]].label,
+      realm: d[3],
+      dept: d[4],
+      superior: d[5],
+      duty: d[6],
+      source: d[7],
+      subGroup: d[8] || null
+    }));
+
+    // =========================================================================
+    // 3. BUILD 16-COLUMN BALANCED FULL-EXPANDED HIERARCHY TREE
+    // =========================================================================
+    const COLUMN_GROUPS = [
+      { id: "col_g1", realm: "上古神话", name: "创世与三皇五帝", depts: ["上古创世神域", "三皇五帝（人文始祖）"], rank: 0 },
+      { id: "col_g2", realm: "上古神话", name: "自然与英雄古神", depts: ["上古自然与英雄神"], rank: 4 },
+      { id: "col_c1", realm: "天界中枢", name: "三清·四御·五老仙宗", depts: ["三清境（最高道祖）", "天庭行政中枢（四御/六御）", "五方五老与仙界宗主"], rank: 1 },
+      { id: "col_t1", realm: "天庭诸部", name: "斗部（南北斗·九曜·太岁）", depts: ["斗部 · 北斗南斗九曜", "斗部 · 太岁岁时司"], rank: 3 },
+      { id: "col_t2", realm: "天庭诸部", name: "斗部（二十八宿）", depts: ["斗部 · 二十八宿"], rank: 6 },
+      { id: "col_t3", realm: "天庭诸部", name: "雷部·火部·瘟痘部", depts: ["雷部（刑罚与气象）", "火部（烟火管理）", "瘟部与痘部（疾厄防控）"], rank: 3 },
+      { id: "col_t4", realm: "天庭诸部", name: "三官司与财部", depts: ["三官考校司", "财部（财富与商贸）"], rank: 3 },
+      { id: "col_t5", realm: "天庭诸部", name: "兵马与护法司", depts: ["兵马与护法司"], rank: 3 },
+      { id: "col_t6", realm: "天庭诸部", name: "六丁六甲与四值功曹", depts: ["六丁六甲（护法神将）", "四值功曹（机要信使）"], rank: 6 },
+      { id: "col_t7", realm: "天庭诸部", name: "文教姻缘与四大天师", depts: ["文教、宫廷与姻缘司", "四大天师（通明宫）"], rank: 4 },
+      { id: "col_s1", realm: "山岳水府", name: "四海龙宫与五岳神府", depts: ["水部与四海龙宫", "五岳神府（名山大川）"], rank: 3 },
+      { id: "col_y1", realm: "幽冥地府", name: "酆都·鬼帝·十殿阎罗", depts: ["地府中枢与五方鬼帝", "十殿阎罗（司法审判）"], rank: 3 },
+      { id: "col_y2", realm: "幽冥地府", name: "判官·孟婆·十大阴帅", depts: ["地府执行司（判官阴帅）"], rank: 6 },
+      { id: "col_r1", realm: "人间俗神", name: "地方家宅与行业俗神", depts: ["人间基层与家宅司", "民间行业与民生保护司"], rank: 6 },
+      { id: "col_x1", realm: "洞天散仙", name: "昆仑阐教与封神名仙", depts: ["昆仑阐教与封神名仙"], rank: 3 },
+      { id: "col_x2", realm: "洞天散仙", name: "洞天宗师与八仙", depts: ["洞天隐仙与道门宗师", "八仙（蓬莱逍遥仙班）"], rank: 4 },
+      { id: "col_f1", realm: "西天佛国", name: "诸天佛祖与大菩萨", depts: ["西天灵山 · 诸佛菩萨"], rank: 2 },
+      { id: "col_f2", realm: "西天佛国", name: "西游正果与护法罗汉", depts: ["西游正果与护法罗汉"], rank: 3 }
+    ];
+
+    const REALM_ORDER = [
+      { key: "上古神话", sub: "创世神 · 三皇五帝 · 山海古神", rank: 0 },
+      { key: "天界中枢", sub: "三清道祖 · 玉帝四御 · 五方五老", rank: 1 },
+      { key: "天庭诸部", sub: "斗/雷/火/瘟/财/三官/兵马/文昌", rank: 3 },
+      { key: "山岳水府", sub: "水部四海龙王 · 妈祖 · 五岳大帝", rank: 3 },
+      { key: "幽冥地府", sub: "酆都 · 鬼帝 · 十殿阎罗 · 阴帅", rank: 3 },
+      { key: "人间俗神", sub: "城隍土地 · 家宅六神 · 行业祖师", rank: 7 },
+      { key: "洞天散仙", sub: "地仙之祖 · 八仙 · 隐世高真", rank: 9 },
+      { key: "西天佛国", sub: "诸佛 · 四大菩萨 · 天王罗汉", rank: 2 }
+    ];
+
+    let nodeSeq = 1;
+    function countLeaves(n) {
+      return !n.children.length ? 1 : n.children.reduce((s, c) => s + countLeaves(c), 0);
+    }
+
+    function makeDeityNode(d, depth) {
+      return {
+        id: d.id,
+        kind: "deity",
+        name: d.name,
+        sub: d.duty,
+        rankLevel: d.rankLevel,
+        rankCode: d.rankCode,
+        realm: d.realm,
+        dept: d.dept,
+        deity: d,
+        depth,
+        children: []
+      };
+    }
+
+    function buildDeptNode(deptName, realmKey, depth) {
+      const list = DEITIES.filter(d => d.realm === realmKey && d.dept === deptName);
+      list.sort((a, b) => a.rankLevel - b.rankLevel || a.num - b.num);
+      const head = list[0];
+      const deptNode = {
+        id: `dept_${nodeSeq++}`,
+        kind: "dept",
+        name: deptName,
+        sub: `主管：${head.name}（共${list.length}位）`,
+        realm: realmKey,
+        dept: deptName,
+        rankLevel: head.rankLevel,
+        depth,
+        children: []
+      };
+
+      const hasSubGroups = list.some(d => d.subGroup);
+      if (hasSubGroups) {
+        list.filter(d => !d.subGroup).forEach(d => deptNode.children.push(makeDeityNode(d, depth + 1)));
+        const sgMap = new Map();
+        list.filter(d => d.subGroup).forEach(d => {
+          if (!sgMap.has(d.subGroup)) sgMap.set(d.subGroup, []);
+          sgMap.get(d.subGroup).push(d);
+        });
+        sgMap.forEach((sgList, sgName) => {
+          deptNode.children.push({
+            id: `sg_${nodeSeq++}`,
+            kind: "group",
+            name: sgName,
+            sub: `${sgList.length}位 · 隶属${deptName.split("（")[0]}`,
+            realm: realmKey,
+            dept: deptName,
+            rankLevel: sgList[0].rankLevel,
+            depth: depth + 1,
+            children: sgList.map(d => makeDeityNode(d, depth + 2))
+          });
+        });
+      } else {
+        deptNode.children = list.map(d => makeDeityNode(d, depth + 1));
+      }
+      return deptNode;
+    }
+
+    function buildTree() {
+      const root = {
+        id: "root",
+        kind: "root",
+        name: "中国神话三界完整神仙体系",
+        sub: `全展开无折叠 · 8 大界域 · ${DEITIES.length} 位神仙全景架构`,
+        rankLevel: 1,
+        depth: 0,
+        children: []
+      };
+
+      for (const rMeta of REALM_ORDER) {
+        const rDeities = DEITIES.filter(d => d.realm === rMeta.key);
+        const realmNode = {
+          id: `realm_${rMeta.key}`,
+          kind: "realm",
+          name: rMeta.key,
+          sub: `${rDeities.length}位 · ${rMeta.sub}`,
+          realm: rMeta.key,
+          rankLevel: rMeta.rank,
+          depth: 1,
+          children: []
+        };
+
+        const cols = COLUMN_GROUPS.filter(c => c.realm === rMeta.key);
+        if (cols.length === 1) {
+          cols[0].depts.forEach(dn => realmNode.children.push(buildDeptNode(dn, rMeta.key, 2)));
+          realmNode._stackVertically = true;
+        } else {
+          realmNode._stackVertically = false;
+          cols.forEach(col => {
+            if (col.depts.length === 1) {
+              const dn = buildDeptNode(col.depts[0], rMeta.key, 2);
+              dn._stackVertically = true;
+              realmNode.children.push(dn);
+            } else {
+              const colDepts = col.depts.map(dn => buildDeptNode(dn, rMeta.key, 3));
+              const colCount = colDepts.reduce((acc, x) => acc + countLeaves(x), 0);
+              realmNode.children.push({
+                id: col.id,
+                kind: "branch",
+                name: col.name,
+                sub: `${colCount}位 · ${col.depts.length}个部门`,
+                realm: rMeta.key,
+                rankLevel: col.rank,
+                depth: 2,
+                _stackVertically: true,
+                children: colDepts
+              });
+            }
+          });
+        }
+        root.children.push(realmNode);
+      }
+      return root;
+    }
+
+    const TREE = buildTree();
+    const NODE_MAP = new Map();
+    const NAME_TO_ID = new Map();
+    function indexTree(node, parent = null) {
+      node.parent = parent;
+      node.leafCount = node.children.length === 0 ? 1 : 0;
+      NODE_MAP.set(node.id, node);
+      if (node.kind === "deity") NAME_TO_ID.set(node.name, node.id);
+      for (const c of node.children) {
+        indexTree(c, node);
+        node.leafCount += c.leafCount;
+      }
+    }
+    indexTree(TREE);
+
+    // =========================================================================
+    // 3B. CROSS-DEPARTMENT CHARACTER RELATIONSHIPS
+    // =========================================================================
+    const REL_TYPES = {
+      master: { key: "master", label: "师徒", colorVar: "--rel-master", cls: "", marker: "url(#arr-master)" },
+      kin:    { key: "kin",    label: "亲缘", colorVar: "--rel-kin",    cls: "", marker: "url(#arr-kin)" },
+      rival:  { key: "rival",  label: "宿敌", colorVar: "--rel-rival",  cls: "rel-dashed", marker: "url(#arr-rival)" },
+      bond:   { key: "bond",   label: "结缘", colorVar: "--rel-bond",   cls: "rel-dotted", marker: "url(#arr-bond)" }
+    };
+
+    // [fromName, toName, type, shortLabel]
+    const RAW_RELATIONS = [
+      // 师徒传承
+      ["鸿钧老祖", "元始天尊", "master", "师徒·三清之师"],
+      ["鸿钧老祖", "灵宝天尊（通天教主）", "master", "师徒·三清之师"],
+      ["鸿钧老祖", "道德天尊（太上老君）", "master", "师徒·三清之师"],
+      ["元始天尊", "姜子牙（太公望）", "master", "师徒·执封神榜"],
+      ["元始天尊", "南极仙翁", "master", "师徒"],
+      ["元始天尊", "广成子", "master", "师徒·十二金仙"],
+      ["元始天尊", "太乙真人", "master", "师徒·十二金仙"],
+      ["元始天尊", "玉鼎真人", "master", "师徒·十二金仙"],
+      ["元始天尊", "云中子", "master", "师徒"],
+      ["太乙真人", "哪吒", "master", "师徒·莲花化身"],
+      ["玉鼎真人", "二郎神杨戬", "master", "师徒·八九玄功"],
+      ["云中子", "雷震子", "master", "师徒·赐风雷翅"],
+      ["惧留孙", "土行孙", "master", "师徒"],
+      ["清虚道德真君", "杨任", "master", "师徒"],
+      ["灵宝天尊（通天教主）", "斗姆元君", "master", "师徒·金灵圣母"],
+      ["灵宝天尊（通天教主）", "赵公明", "master", "师徒·截教"],
+      ["灵宝天尊（通天教主）", "三霄娘娘", "master", "师徒·截教"],
+      ["灵宝天尊（通天教主）", "瘟癀昊天大帝", "master", "师徒·吕岳"],
+      ["斗姆元君", "雷祖", "master", "师徒·闻仲之师"],
+      ["菩提祖师", "齐天大圣·孙悟空", "master", "师徒·授七十二变"],
+      ["唐三藏（旃檀功德佛）", "齐天大圣·孙悟空", "master", "西行师徒"],
+      ["唐三藏（旃檀功德佛）", "天蓬元帅（猪八戒）", "master", "西行师徒"],
+      ["唐三藏（旃檀功德佛）", "卷帘大将（沙悟净）", "master", "西行师徒"],
+      ["唐三藏（旃檀功德佛）", "小白龙（敖烈）", "master", "西行师徒"],
+      ["观世音菩萨", "善财童子（红孩儿）", "master", "收归座下"],
+      ["观世音菩萨", "木吒", "master", "座下惠岸行者"],
+      ["萨守坚", "王灵官", "master", "师徒·神霄雷法"],
+      ["广成子", "轩辕黄帝", "master", "问道崆峒"],
+      ["汉钟离", "吕洞宾", "master", "师徒·十试度化"],
+      ["吕洞宾", "王重阳", "master", "道脉传承"],
+      ["王重阳", "丘处机", "master", "师徒·全真七子"],
+
+      // 血缘与姻缘
+      ["伏羲", "女娲", "kin", "兄妹/配偶"],
+      ["帝俊", "羲和", "kin", "夫妻·生十日"],
+      ["帝俊", "常羲", "kin", "夫妻·生十二月"],
+      ["炎帝神农氏", "精卫", "kin", "父女"],
+      ["轩辕黄帝", "嫘祖", "kin", "夫妻"],
+      ["轩辕黄帝", "女魃", "kin", "父女"],
+      ["后羿", "嫦娥", "kin", "夫妻"],
+      ["牛郎", "织女", "kin", "夫妻·鹊桥"],
+      ["托塔李天王", "哪吒", "kin", "父子"],
+      ["托塔李天王", "金吒", "kin", "父子"],
+      ["托塔李天王", "木吒", "kin", "父子"],
+      ["二郎神杨戬", "三圣母（杨婵）", "kin", "兄妹"],
+      ["三圣母（杨婵）", "沉香", "kin", "母子·劈山救母"],
+      ["东海龙王敖广", "敖丙", "kin", "父子"],
+      ["西海龙王敖闰", "小白龙（敖烈）", "kin", "父子"],
+      ["毗蓝婆菩萨", "昴日鸡", "kin", "母子"],
+      ["赵公明", "三霄娘娘", "kin", "兄妹"],
+
+      // 宿敌与降伏
+      ["轩辕黄帝", "蚩尤", "rival", "涿鹿大战"],
+      ["祝融", "共工", "rival", "水火大战"],
+      ["释迦牟尼佛", "齐天大圣·孙悟空", "rival", "压五行山"],
+      ["二郎神杨戬", "齐天大圣·孙悟空", "rival", "花果山斗法"],
+      ["哪吒", "敖丙", "rival", "闹海抽龙筋"],
+      ["姜子牙（太公望）", "申公豹", "rival", "阐截宿敌"],
+      ["魏征判官", "泾河龙王", "rival", "梦斩龙王"],
+
+      // 跨界结缘与协同
+      ["东华帝君", "西王母", "bond", "男女仙宗"],
+      ["东岳大帝", "酆都大帝", "bond", "幽冥协同"],
+      ["地藏王菩萨", "酆都大帝", "bond", "幽冥教化与行政"],
+      ["观世音菩萨", "太乙救苦天尊", "bond", "佛道救苦双尊"],
+      ["轩辕黄帝", "九天玄女", "bond", "授兵法破蚩尤"],
+      ["齐天大圣·孙悟空", "镇元大仙", "bond", "结拜兄弟"],
+      ["齐天大圣·孙悟空", "太白金星", "bond", "招安引荐"],
+      ["妈祖", "千里眼", "bond", "收为左护法"],
+      ["妈祖", "顺风耳", "bond", "收为右护法"]
+    ];
+
+    const RELATIONS = RAW_RELATIONS
+      .map((r, i) => ({
+        id: `rel_${i + 1}`,
+        fromName: r[0],
+        toName: r[1],
+        fromId: NAME_TO_ID.get(r[0]),
+        toId: NAME_TO_ID.get(r[1]),
+        type: r[2],
+        label: r[3]
+      }))
+      .filter(r => r.fromId && r.toId);
+
+    const REL_BY_NODE = new Map();
+    RELATIONS.forEach(r => {
+      if (!REL_BY_NODE.has(r.fromId)) REL_BY_NODE.set(r.fromId, []);
+      if (!REL_BY_NODE.has(r.toId)) REL_BY_NODE.set(r.toId, []);
+      REL_BY_NODE.get(r.fromId).push(r);
+      REL_BY_NODE.get(r.toId).push(r);
+    });
+
+    let relMode = "all"; // "all" | "hover" | "off"
+    let relTypeFilter = "all"; // "all" | "master" | "kin" | "rival" | "bond"
+
+    // =========================================================================
+    // 4. LAYOUT ENGINES (ALWAYS 100% EXPANDED)
+    // =========================================================================
+    let layoutMode = "org";
+    let selectedId = null;
+    let hoveredId = null;
+    let tx = 40, ty = 40, scale = 0.65;
+
+    function computeOrgLayout(root) {
+      const SIZES = {
+        root: [292, 54],
+        realm: [206, 44],
+        branch: [196, 28],
+        dept: [196, 30],
+        group: [186, 22],
+        deity: [192, 30]
+      };
+      const H_GAP = 16, V_GAP = 32, SPINE_INDENT = 14, SPINE_VGAP = 4;
+      const nodes = [], links = [];
+
+      function isVert(n) {
+        if (n.kind === "root") return false;
+        if (n.kind === "realm") return Boolean(n._stackVertically);
+        return true;
+      }
+
+      function measure(n) {
+        const [w, h] = SIZES[n.kind] || [192, 44];
+        n._w = w; n._h = h;
+        const vis = n.children;
+        if (!vis.length) { n._subW = w; n._subH = h; return; }
+        if (isVert(n)) {
+          let maxW = w, sumH = h + 10;
+          vis.forEach((c, i) => {
+            measure(c);
+            maxW = Math.max(maxW, SPINE_INDENT + c._subW);
+            sumH += c._subH + (i > 0 ? (c.kind === "dept" ? 12 : SPINE_VGAP) : 0);
+          });
+          n._subW = maxW; n._subH = sumH;
+        } else {
+          let sumW = 0, maxH = 0;
+          vis.forEach((c, i) => {
+            measure(c);
+            sumW += c._subW + (i > 0 ? H_GAP : 0);
+            maxH = Math.max(maxH, c._subH);
+          });
+          n._subW = Math.max(w, sumW);
+          n._subH = h + V_GAP + maxH;
+        }
+      }
+
+      function place(n, xLeft, yTop) {
+        if (isVert(n)) {
+          n._x = xLeft; n._y = yTop;
+          nodes.push(n);
+          if (n.children.length) {
+            const spineX = xLeft + 6;
+            const startY = yTop + n._h;
+            let curY = startY + 10;
+            n.children.forEach((c, i) => {
+              if (i > 0 && c.kind === "dept") curY += 6;
+              place(c, xLeft + SPINE_INDENT, curY);
+              const cy = c._y + c._h / 2;
+              links.push({ source: n, target: c, path: `M ${spineX} ${startY} L ${spineX} ${cy} L ${c._x} ${cy}` });
+              curY += c._subH + SPINE_VGAP;
+            });
+          }
+        } else {
+          n._x = xLeft + (n._subW - n._w) / 2;
+          n._y = yTop;
+          nodes.push(n);
+          if (n.children.length) {
+            const totalW = n.children.reduce((a, c, i) => a + c._subW + (i > 0 ? H_GAP : 0), 0);
+            let curX = xLeft + (n._subW - totalW) / 2;
+            const childY = yTop + n._h + V_GAP;
+            const sx = n._x + n._w / 2, sy = n._y + n._h, midY = sy + V_GAP / 2;
+            for (const c of n.children) {
+              place(c, curX, childY);
+              const ex = c._x + c._w / 2, ey = c._y;
+              links.push({ source: n, target: c, path: `M ${sx} ${sy} L ${sx} ${midY} L ${ex} ${midY} L ${ex} ${ey}` });
+              curX += c._subW + H_GAP;
+            }
+          }
+        }
+      }
+
+      measure(root);
+      place(root, 0, 0);
+      return { nodes, links };
+    }
+
+    function computeMindLayout(root) {
+      const NW = { root: 230, realm: 196, branch: 192, dept: 204, group: 168, deity: 206 };
+      const NH = { root: 54, realm: 44, branch: 28, dept: 30, group: 22, deity: 30 };
+      const H_GAP = 44, V_GAP = 4;
+      const nodes = [], links = [];
+
+      function measure(n) {
+        n._w = NW[n.kind] || 210;
+        n._h = NH[n.kind] || 44;
+        if (!n.children.length) { n._subH = n._h; return; }
+        let total = 0;
+        n.children.forEach((c, i) => {
+          measure(c);
+          total += c._subH + (i > 0 ? (c.kind === "realm" ? 26 : c.kind === "dept" ? 14 : V_GAP) : 0);
+        });
+        n._subH = Math.max(n._h, total);
+      }
+
+      function place(n, x, yTop) {
+        n._x = x;
+        n._y = yTop + (n._subH - n._h) / 2;
+        nodes.push(n);
+        if (n.children.length) {
+          const totalH = n.children.reduce((a, c, i) => a + c._subH + (i > 0 ? (c.kind === "realm" ? 26 : c.kind === "dept" ? 14 : V_GAP) : 0), 0);
+          let curY = yTop + Math.max(0, (n._subH - totalH) / 2);
+          for (const c of n.children) {
+            place(c, x + n._w + H_GAP, curY);
+            const sx = n._x + n._w, sy = n._y + n._h / 2;
+            const ex = c._x, ey = c._y + c._h / 2, mx = (sx + ex) / 2;
+            links.push({ source: n, target: c, path: `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}` });
+            curY += c._subH + (c.kind === "realm" ? 26 : c.kind === "dept" ? 14 : V_GAP);
+          }
+        }
+      }
+
+      measure(root);
+      place(root, 0, 0);
+      return { nodes, links };
+    }
+
+    // =========================================================================
+    // 5. SVG RENDERING & LINEAGE HIGHLIGHTING
+    // =========================================================================
+    const svg = document.getElementById("diagram-svg");
+    const viewport = document.getElementById("viewport");
+    const layerLinks = document.getElementById("layer-links");
+    const layerNodes = document.getElementById("layer-nodes");
+    const layerRelations = document.getElementById("layer-relations");
+    const layerSpotlight = document.getElementById("layer-spotlight");
+    let currentLayout = { nodes: [], links: [] };
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function trunc(str, max) {
+      return !str ? "" : (str.length > max ? str.slice(0, max - 1) + "…" : str);
+    }
+
+    function renderDiagram(viewInit = "top-readable") {
+      currentLayout = layoutMode === "org" ? computeOrgLayout(TREE) : computeMindLayout(TREE);
+      const { nodes, links } = currentLayout;
+
+      layerLinks.innerHTML = links.map(l =>
+        `<path class="svg-link" data-src="${l.source.id}" data-tgt="${l.target.id}" d="${l.path}" />`
+      ).join("");
+
+      layerNodes.innerHTML = nodes.map(n => {
+        const accent = rankColor(n.rankLevel);
+        const selCls = selectedId === n.id ? "selected" : "";
+
+        // 1) ROOT: Imperial Gold Banner Plaque
+        if (n.kind === "root") {
+          return `
+            <g class="svg-node root-node ${selCls}" data-id="${n.id}" transform="translate(${n._x}, ${n._y})">
+              <rect class="node-box" width="${n._w}" height="${n._h}" rx="10" ry="10" />
+              <rect x="4" y="4" width="${n._w - 8}" height="${n._h - 8}" rx="7" ry="7" fill="none" stroke="var(--primary-fg)" stroke-opacity="0.28" stroke-width="1" />
+              <text x="${n._w / 2}" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="var(--primary-fg)">${esc(n.name)}</text>
+              <text x="${n._w / 2}" y="42" text-anchor="middle" font-size="11.5" fill="var(--primary-fg)" fill-opacity="0.9">${esc(n.sub)}</text>
+            </g>
+          `;
+        }
+
+        // 2) REALM: Bold Solid-Tinted Top Banner with Top Cap Bar
+        if (n.kind === "realm") {
+          return `
+            <g class="svg-node realm-node ${selCls}" data-id="${n.id}" transform="translate(${n._x}, ${n._y})">
+              <rect class="node-box" width="${n._w}" height="${n._h}" rx="9" ry="9"
+                    fill="color-mix(in srgb, ${accent} 18%, var(--surface))" stroke="${accent}" />
+              <rect x="0" y="0" width="${n._w}" height="4" rx="2" fill="${accent}" />
+              <text x="12" y="22" font-size="14" font-weight="800" fill="${accent}">◆ ${esc(n.name)}</text>
+              <rect x="${n._w - 46}" y="9" width="38" height="16" rx="8" fill="${accent}" fill-opacity="0.9" />
+              <text x="${n._w - 27}" y="20.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">${n.leafCount}位</text>
+              <text x="12" y="38" font-size="11" fill="var(--muted)">${esc(trunc(n.sub.replace(/^\d+位\s*·\s*/, ""), 15))}</text>
+            </g>
+          `;
+        }
+
+        // 3) BRANCH / DEPT: Dashed Capsule Category Ribbon (Clearly a Category Tag, NOT a Deity Card!)
+        if (n.kind === "dept" || n.kind === "branch") {
+          const isBranch = n.kind === "branch";
+          const tagChar = isBranch ? "类" : "部";
+          const cleanName = n.name.replace(/（.*?）/g, "");
+          const r = n._h / 2;
+          return `
+            <g class="svg-node ${isBranch ? "branch-node" : "dept-node"} ${selCls}" data-id="${n.id}" transform="translate(${n._x}, ${n._y})">
+              <rect class="node-box" width="${n._w}" height="${n._h}" rx="${r}" ry="${r}" stroke="${accent}" stroke-opacity="0.65" />
+              <circle cx="16" cy="${r}" r="8.5" fill="${accent}" fill-opacity="0.22" />
+              <text x="16" y="${r + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${accent}">${tagChar}</text>
+              <text x="30" y="${r + 4.5}" font-size="12" font-weight="700" fill="var(--fg)">${esc(trunc(cleanName, 10))}</text>
+              <text x="${n._w - 11}" y="${r + 4}" text-anchor="end" font-size="11" font-weight="600" fill="var(--muted)">${n.leafCount}位</text>
+            </g>
+          `;
+        }
+
+        // 4) GROUP: Lightweight Borderless Section Divider Label (e.g. 北斗七星君 / 东方青龙七宿)
+        if (n.kind === "group") {
+          return `
+            <g class="svg-node group-node ${selCls}" data-id="${n.id}" transform="translate(${n._x}, ${n._y})">
+              <rect class="node-box" width="${n._w}" height="${n._h}" rx="5" ry="5" fill="transparent" stroke="transparent" />
+              <line class="group-rule" x1="4" y1="${n._h - 2}" x2="${n._w - 4}" y2="${n._h - 2}" />
+              <text x="6" y="16" font-size="11.5" font-weight="700" fill="${accent}">▸ ${esc(trunc(n.name, 11))}</text>
+              <text x="${n._w - 6}" y="16" text-anchor="end" font-size="10.5" fill="var(--muted)">(${n.leafCount})</text>
+            </g>
+          `;
+        }
+
+        // 5) DEITY: Clean Single-Row Nameplate (Name + Rank Pill ONLY — Details shown in centered hover popup!)
+        const maxTitle = n._w >= 200 ? 11 : 10;
+        const midY = n._h / 2;
+        return `
+          <g class="svg-node deity-node ${selCls}" data-id="${n.id}" transform="translate(${n._x}, ${n._y})">
+            <rect class="node-box" width="${n._w}" height="${n._h}" rx="6" ry="6" />
+            <rect x="0" y="0" width="4" height="${n._h}" rx="2" fill="${accent}" />
+            <text x="11" y="${midY + 4.5}" font-size="13" font-weight="700" fill="var(--fg)">${esc(trunc(n.name, maxTitle))}</text>
+            <rect x="${n._w - 40}" y="${midY - 7.5}" width="34" height="15" rx="7.5"
+                  fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-opacity="0.45" stroke-width="0.8" />
+            <text x="${n._w - 23}" y="${midY + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${accent}">${esc(n.rankCode)}</text>
+          </g>
+        `;
+      }).join("");
+
+      layerNodes.querySelectorAll(".svg-node").forEach(g => {
+        const id = g.dataset.id;
+        const node = NODE_MAP.get(id);
+        g.addEventListener("mouseenter", () => {
+          hoveredId = id;
+          if (node && node.kind === "deity") {
+            showHoverPopup(node);
+            showHoverRelations(id);
+          }
+        });
+        g.addEventListener("mouseleave", () => {
+          hoveredId = null;
+          hideHoverPopup();
+          clearHoverRelations();
+        });
+        g.addEventListener("click", () => {
+          if (!node) return;
+          selectedId = id;
+          updateSelected();
+        });
+      });
+
+      clearHoverRelations();
+      updateSelected();
+      if (viewInit === "fit") fitToScreen();
+      else focusTopReadable();
+    }
+
+    function clearHoverRelations() {
+      layerRelations.innerHTML = "";
+      layerNodes.querySelectorAll(".svg-node.rel-peer").forEach(el => {
+        el.classList.remove("rel-peer");
+        const box = el.querySelector("rect.node-box");
+        if (box) box.style.stroke = "";
+      });
+    }
+
+    function showHoverRelations(nodeId) {
+      clearHoverRelations();
+      const rels = REL_BY_NODE.get(nodeId) || [];
+      if (!rels.length) return;
+
+      let html = "";
+      rels.forEach((r, idx) => {
+        const a = NODE_MAP.get(r.fromId);
+        const b = NODE_MAP.get(r.toId);
+        if (!a || !b || a._x == null || b._x == null) return;
+
+        const rt = REL_TYPES[r.type];
+        const color = `var(${rt.colorVar})`;
+
+        // Connect nearest edges cleanly
+        let sx, sy, ex, ey;
+        const acx = a._x + a._w / 2, acy = a._y + a._h / 2;
+        const bcx = b._x + b._w / 2, bcy = b._y + b._h / 2;
+        if (Math.abs(bcx - acx) > a._w * 0.85) {
+          sx = bcx > acx ? a._x + a._w : a._x;
+          ex = bcx > acx ? b._x : b._x + b._w;
+          sy = acy; ey = bcy;
+        } else {
+          sx = a._x + a._w; ex = b._x + b._w;
+          sy = acy; ey = bcy;
+        }
+
+        const dist = Math.hypot(ex - sx, ey - sy);
+        let cx, cy;
+        if (Math.abs(bcx - acx) <= a._w * 0.85) {
+          cx = Math.max(sx, ex) + Math.min(110, 44 + dist * 0.22);
+          cy = (sy + ey) / 2;
+        } else {
+          const lift = Math.min(145, 34 + dist * 0.14) * (idx % 2 === 0 ? -1 : -0.6);
+          cx = (sx + ex) / 2;
+          cy = (sy + ey) / 2 + lift;
+        }
+
+        const pathD = `M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`;
+        html += `<path class="rel-arc ${rt.cls}" d="${pathD}" stroke="${color}" marker-end="${rt.marker}" />`;
+
+        // Crisp pill label at arc midpoint
+        const mx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
+        const my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+        const tw = Math.max(42, r.label.length * 11 + 14);
+        html += `
+          <g transform="translate(${mx}, ${my})">
+            <rect x="${-tw / 2}" y="-10" width="${tw}" height="20" rx="10" fill="var(--card)" stroke="${color}" stroke-width="1.3" />
+            <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="${color}">${esc(r.label)}</text>
+          </g>
+        `;
+
+        // Highlight connected partner card border in matching relation color (without dimming other cards!)
+        const peerId = r.fromId === nodeId ? r.toId : r.fromId;
+        const peerEl = layerNodes.querySelector(`.svg-node[data-id="${CSS.escape(peerId)}"]`);
+        if (peerEl) {
+          peerEl.classList.add("rel-peer");
+          const box = peerEl.querySelector("rect.node-box");
+          if (box) box.style.stroke = color;
+        }
+      });
+
+      layerRelations.innerHTML = html;
+    }
+
+    function updateSelected() {
+      layerNodes.querySelectorAll(".svg-node").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === selectedId);
+      });
+      renderSpotlight();
+    }
+
+    function renderSpotlight() {
+      if (!selectedId) {
+        layerSpotlight.innerHTML = "";
+        return;
+      }
+      const n = NODE_MAP.get(selectedId);
+      if (!n || n._x == null) {
+        layerSpotlight.innerHTML = "";
+        return;
+      }
+      const pad = 5;
+      const rx = n._x - pad, ry = n._y - pad, rw = n._w + pad * 2, rh = n._h + pad * 2;
+      const pinX = n._x + n._w + 10;
+      const pinY = n._y + n._h / 2;
+
+      layerSpotlight.innerHTML = `
+        <rect class="spot-halo" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="10" ry="10" />
+        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="10" ry="10"
+              fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="6 3" />
+        <g transform="translate(${pinX}, ${pinY})">
+          <g class="spot-pin">
+            <polygon points="0,0 9,-6 9,6" fill="#dc2626" />
+            <rect x="8" y="-12" width="66" height="24" rx="12" fill="#dc2626" />
+            <text x="41" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">在这里</text>
+          </g>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PAN, ZOOM, FIT & FLY-TO
+    // =========================================================================
+    function applyTransform() {
+      viewport.setAttribute("transform", `translate(${tx}, ${ty}) scale(${scale})`);
+      document.getElementById("zoom-readout").textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function getBounds(nodes) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const n of nodes) {
+        minX = Math.min(minX, n._x);
+        minY = Math.min(minY, n._y);
+        maxX = Math.max(maxX, n._x + n._w);
+        maxY = Math.max(maxY, n._y + n._h);
+      }
+      return { minX, minY, maxX, maxY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
+    }
+
+    function fitToScreen() {
+      if (!currentLayout.nodes.length) return;
+      const b = getBounds(currentLayout.nodes);
+      const rect = svg.getBoundingClientRect();
+      const pad = 28;
+      scale = Math.max(0.08, Math.min((rect.width - pad * 2) / b.w, (rect.height - pad * 2) / b.h, 1.0));
+      tx = (rect.width - b.w * scale) / 2 - b.minX * scale;
+      ty = (rect.height - b.h * scale) / 2 - b.minY * scale;
+      applyTransform();
+    }
+
+    function focusTopReadable() {
+      if (!currentLayout.nodes.length) return;
+      const rect = svg.getBoundingClientRect();
+      const root = NODE_MAP.get("root");
+      if (layoutMode === "org") {
+        const b = getBounds(currentLayout.nodes);
+        const fitS = Math.min((rect.width - 40) / b.w, (rect.height - 70) / b.h);
+        scale = Math.max(fitS, 0.56);
+        tx = rect.width / 2 - (root._x + root._w / 2) * scale;
+        ty = 26 - root._y * scale;
+      } else {
+        scale = 0.78;
+        tx = 32 - root._x * scale;
+        ty = rect.height * 0.48 - (root._y + root._h / 2) * scale;
+      }
+      applyTransform();
+    }
+
+    function flyToNode(id) {
+      const n = NODE_MAP.get(id);
+      if (!n) return;
+      selectedId = id;
+      updateSelected();
+      if (n.kind === "deity") showHoverRelations(id);
+      else clearHoverRelations();
+
+      const rect = svg.getBoundingClientRect();
+      if (n.kind === "realm") {
+        const sub = [];
+        const walk = x => { sub.push(x); x.children.forEach(walk); };
+        walk(n);
+        const b = getBounds(sub);
+        scale = Math.max(0.45, Math.min((rect.width - 60) / (b.w + 40), (rect.height - 90) / (b.h + 40), 1.0));
+        tx = (rect.width - b.w * scale) / 2 - b.minX * scale;
+        ty = 26 - b.minY * scale;
+      } else {
+        scale = 1.16;
+        tx = rect.width / 2 - (n._x + n._w / 2) * scale;
+        ty = rect.height / 2 - (n._y + n._h / 2) * scale;
+      }
+      applyTransform();
+    }
+
+    // Drag & Wheel
+    let dragging = false, dX = 0, dY = 0, sTx = 0, sTy = 0, didDrag = false;
+    svg.addEventListener("pointerdown", e => {
+      if (e.target.closest(".svg-node")) return;
+      hideHoverPopup();
+      clearHoverRelations();
+      dragging = true;
+      didDrag = false;
+      svg.classList.add("dragging");
+      dX = e.clientX; dY = e.clientY; sTx = tx; sTy = ty;
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      if (Math.hypot(e.clientX - dX, e.clientY - dY) > 4) didDrag = true;
+      tx = sTx + (e.clientX - dX);
+      ty = sTy + (e.clientY - dY);
+      applyTransform();
+    });
+    svg.addEventListener("pointerup", () => {
+      if (dragging && !didDrag && selectedId) {
+        selectedId = null;
+        updateSelected();
+        clearHoverRelations();
+      }
+      dragging = false;
+      svg.classList.remove("dragging");
+    });
+
+    svg.addEventListener("wheel", e => {
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const next = Math.min(2.4, Math.max(0.08, scale * (e.deltaY < 0 ? 1.13 : 0.88)));
+      tx = mx - (mx - tx) * (next / scale);
+      ty = my - (my - ty) * (next / scale);
+      scale = next;
+      applyTransform();
+    }, { passive: false });
+
+    function zoomCenter(next) {
+      const rect = svg.getBoundingClientRect();
+      next = Math.min(2.4, Math.max(0.08, next));
+      tx = rect.width / 2 - (rect.width / 2 - tx) * (next / scale);
+      ty = rect.height / 2 - (rect.height / 2 - ty) * (next / scale);
+      scale = next;
+      applyTransform();
+    }
+    document.getElementById("btn-zoom-in").addEventListener("click", () => zoomCenter(scale * 1.24));
+    document.getElementById("btn-zoom-out").addEventListener("click", () => zoomCenter(scale * 0.8));
+    document.getElementById("btn-zoom-100").addEventListener("click", () => zoomCenter(1.0));
+    document.getElementById("btn-fit").addEventListener("click", fitToScreen);
+
+    // =========================================================================
+    // 7. RICH LORE ENCYCLOPEDIA & CENTERED HOVER POPUP
+    // [abode(道场/居所), artifact(法宝/坐骑/标志), custom(诞辰/民俗), lore(人物典故与神话传说)]
+    // =========================================================================
+    const DEITY_LORE = {
+      // 上古神话与三皇五帝
+      "盘古": ["混沌宇宙 / 盘古山", "开天斧（盘古斧）", "农历十月十六盘古诞", "天地未分时混沌如鸡子，盘古生于其中一万八千年，醒后挥斧劈开混沌，清轻上浮为天、重浊下沉为地；又顶天立地万八千年防天地合拢。垂死化身万物：左眼为日、右眼为月、呼气成风云、声音为雷霆、筋脉化山川江河。"],
+      "女娲": ["中皇山 / 娲皇宫", "五色补天石、山河社稷图、笙簧", "农历三月十五女娲诞", "见世间荒凉，以黄土仿自身捏人，后挥藤条洒泥点成万民；又遇共工怒触不周山、天塌地陷，乃采五色石炼浆补天、断鳌足以立四极、杀黑龙济冀州、积芦灰止淫水，被尊为华夏创世圣母与婚姻高禖神。"],
+      "伏羲": ["陈都（今河南淮阳）", "先天八卦图、龟甲、瑟", "农历二月初二/三月十八祭伏羲", "人首蛇身，仰观天文、俯察地理、近取诸身、远取诸物，始画八卦以通神明之德；效法蜘蛛结网教民渔猎，定姓氏、制嫁娶礼法，开启华夏礼乐文明之端。"],
+      "昊天上帝": ["紫微垣 / 天坛祭祀", "天道权柄、玉圭", "冬至圜丘祭天大典", "儒家与古代国家正统祭祀中的至高人格化天神，“皇天上帝”是历代天子奉天承运的合法性源头，后在民间信仰中与道教玉皇大帝渐相融通。"],
+      "东皇太一": ["紫宫中天（太一星）", "长剑玉珥、蕙肴兰藉", "楚地最高天神祭祀", "《楚辞·九歌》开篇所祭之至高天神，位居北极太一星，象征宇宙统一与光明秩序，祭祀时“吉日兮辰良，穆将愉兮上皇”，礼仪最为隆重。"],
+      "帝俊": ["天界日月之乡", "常仪、羲和之夫", "商族先祖神话体系", "《山海经》中地位极高的上古天帝，妻羲和生十日、妻常羲生十二月，又赐神弓彤矢予后羿射日除害，子孙开创百工歌舞农耕。"],
+      "有巢氏": ["远古大荒林木间", "构木营巢法", "先民居室始祖", "远古时猛兽横行、人民穴居野处常遭毒虫侵害，有巢氏教民在树上搭木为巢以避害，奠定了华夏建筑与安居文明的第一步。"],
+      "燧人氏": ["燧明国（今河南商丘）", "钻木取火燧木", "华夏火祖圣火祀典", "见鸮鸟啄燧木迸出火花，遂悟钻木取火之法，教民化腥臊为熟食、驱寒照明，被《尸子》《韩非子》奉为三皇之一。"],
+      "炎帝神农氏": ["烈山 / 姜水", "赭鞭、百草囊、耒耜", "农历四月廿六炎帝诞", "为解民疾苦亲尝百草，一日曾遇七十毒，终辨药性著医药之源，相传因误食断肠草而殉；又斫木为耜、揉木为耒，教民耕种五谷、日中为市。"],
+      "轩辕黄帝": ["轩辕之丘 / 昆仑帝都", "轩辕剑、指南车、夔牛鼓", "农历三月初三黄帝故里拜祖", "统合炎黄部落，与九黎蚩尤决战涿鹿，得九天玄女授兵法、应龙助阵及指南车破大雾大胜；命仓颉造字、伶伦作乐、岐伯论医、嫘祖育蚕，后于荆山铸鼎乘龙飞升。"],
+      "少昊": ["穷桑 / 曲阜（东方凤鸟国）", "百鸟仪仗", "西方白帝金德祭祀", "黄帝之子，登基时凤凰来仪，遂以凤鸟、玄鸟、青鸟等百鸟命名百官，治理有方、国泰民安，后世奉为西方金天氏白帝。"],
+      "颛顼": ["帝丘（今河南濮阳）", "玄冥律历", "北方黑帝祭祀", "见远古时期人神杂糅、秩序混乱，乃命南正重司天属神、火正黎司地属民，史称“绝地天通”，确立天人分界与礼法伦常。"],
+      "帝尧": ["平阳（今山西临汾）", "观象授时历法", "民间附会为上元天官", "品德仁厚“其仁如天，其知如神”，命羲和兄弟分赴四方观测星象定出春夏秋冬与闰月；不传位私子而禅让贤者舜，成千古圣君典范。"],
+      "帝舜": ["蒲阪（今山西永济）", "五弦琴（南风歌）", "民间附会为中元地官", "少时屡遭父瞽瞍与弟象陷害仍以大孝感化家人，历山耕田时象为之耕、鸟为之耘；受尧禅让后任用大禹治水、流放四凶、垂拱而治。"],
+      "大禹": ["阳城 / 会稽山", "定海神针（测水铁）、九州鼎、息壤", "民间附会为下元水官", "汲取父亲鲧“堵水”失败教训，改用“疏导”之法，手持耒耜风餐露宿十三年，“三过家门而不入”，终疏通九州江河、铸九鼎定天下。"],
+      "烛龙": ["西北海外钟山", "衔烛照九阴、操控昼夜四季", "先秦创世巨神意象", "《山海经》记载其身长千里、人面蛇身赤色，不食不寝不息，睁眼天下大明、闭眼即为黑夜，吸气为冬、吹气成夏，为时间与光明之古神。"],
+      "羲和": ["东南海外甘渊 / 汤谷扶桑", "六龙日车", "上古日历官先祖", "每日于甘渊沐浴十日，让九日栖于扶桑下枝、一日居上枝，亲自驾驭六龙拉乘的太阳车从东向西巡天，后世亦称太阳为“羲和”。"],
+      "常羲": ["西荒大泽", "玉盆浴月", "上古太阴历法象征", "帝俊之妻，生十二月亮，按月令周期逐一于西荒浴月升空，象征农历一年十二个月的盈亏圆缺。"],
+      "句芒": ["东方扶桑木域", "规（圆规）与双龙", "立春鞭春牛迎句芒", "鸟身人面乘两龙，手持圆规司春生万物；《墨子》载秦穆公仁明，天帝命句芒亲赐其延寿十九年，由此亦具延寿之德。"],
+      "祝融": ["南方衡山祝融峰", "火龙、衡（秤杆）", "火神祭祀", "兽身人面乘两龙，传火种教民照明御寒；与共工大战于不周山大胜，衡山最高峰即以“祝融峰”命名。"],
+      "共工": ["北方水渊", "洪涛巨浪", "上古悲壮反抗神话", "与颛顼（或祝融）争夺帝位失利，一怒之下头触撑天巨柱不周山，导致天柱折、地维绝，天倾西北（日月星辰西移）、地陷东南（江河东流归海）。"],
+      "蚩尤": ["涿鹿古战场", "铜头铁额、五兵（剑铠矛戟大弩）", "秦汉以来军旅祭兵主", "九黎部落大首领，相传有兄弟八十一人，率先冶炼青铜兵器，涿鹿之战作大雾三日难倒黄帝；败亡后因勇武非凡被汉高祖等历代奉为“兵主”战神。"],
+      "后羿": ["青丘 / 穷石", "彤弓素矰（射日神弓）", "上古射日英雄", "尧时十日并出焦禾稼、凶兽横行，后羿张弓连射九日、斩猰貐、凿齿、九婴、大风、封豨、修蛇六害；后向西王母求得不死药，为妻嫦娥所吞奔月。"],
+      "夸父": ["成都载天山", "桃木手杖（化邓林）", "不屈逐日精神象征", "立志追赶太阳，奔至隅谷渴极，先饮尽黄河渭水仍不足，北奔大泽途中渴死，所弃手杖化作绵延数千里的苍翠桃林（邓林），荫庇后世行者。"],
+      "精卫": ["发鸠山 / 东海", "西山木石", "百折不挠文化典故", "炎帝幼女名女娃，游于东海溺亡不返，化为花首白喙赤足之精卫鸟，日复一日衔西山木石投于东海誓要填平大海，成坚韧意志之化身。"],
+      "刑天": ["常羊山", "干（盾）与戚（斧）", "不屈抗争文化典故", "与天帝争神被斩首葬于常羊山，竟仍站立不倒，“以乳为目，以脐为口，操干戚以舞”，陶渊明赞曰“刑天舞干戚，猛志固常在”。"],
+      "大司命": ["九天司命宫", "龙车风旗", "楚辞祭祀寿夭之神", "《楚辞·九歌》尊神，“广开兮天门，纷吾乘兮玄云”，手握世人寿夭大权，行止飘渺威严，感叹人生离合无常。"],
+      "少司命": ["芳洲幽兰之境", "荷衣蕙带、孔雀羽盖", "楚辞子嗣与缘分女神", "《楚辞·九歌》中最温柔深情之神，“悲莫悲兮生别离，乐莫乐兮新相知”，护佑人间幼童成长与美好姻缘。"],
+
+      // 三清与天界中枢
+      "鸿钧老祖": ["紫霄宫（混沌外）", "造化玉碟、太极图/盘古幡/诛仙剑源头", "演义神话最高道祖", "《封神演义》中居于三清之上的至高圣人，“一道传三友”收元始、太上、通天为徒；万仙阵后亲自现身调停三教争端，令三圣服下陨圣丹以平劫数。"],
+      "元始天尊": ["玉清境清微天 / 昆仑玉虚宫", "盘古幡、三宝玉如意、九龙沉香辇", "冬至日圣诞", "道教三清第一位，秉宇宙混沌初开之“元始祖炁”而生，每逢劫运更替便开劫度人；在《封神演义》中为阐教教主，遣姜子牙主持封神大业。"],
+      "灵宝天尊（通天教主）": ["上清境禹余天 / 东海金鳌岛碧游宫", "诛仙四剑（诛/戮/陷/绝）、青萍剑、奎牛", "夏至日圣诞", "道教三清第二位，司灵宝大法、随劫度人；在《封神演义》中化身截教教主通天教主，秉持“有教无类”广收门徒，摆下惊动三界的诛仙阵与万仙阵。"],
+      "道德天尊（太上老君）": ["太清境大赤天 / 三十三重天兜率宫", "太极图、金刚琢、芭蕉扇、八卦炉、青牛", "农历二月十五老君诞", "道教三清第三位，累世化身降世传道，春秋时化为老子出函谷关著《道德经》五千言；《西游记》中炼九转金丹与金箍棒、九齿钉耙，坐骑青牛曾下凡难倒众神。"],
+      "玉皇大帝": ["通明殿 / 凌霄宝殿", "昊天镜、玉玺、九龙御辇", "农历正月初九“天公生”", "道经载其原为光严妙乐国太子，舍弃王位入普明香严山苦修三千二百劫、又历亿劫慈悲救世，终证无上金仙，受三清共推为统御三界十方的天庭最高执政元首。"],
+      "紫微大帝": ["中天紫微宫（北极紫微垣）", "紫微星印、周天星图", "农历十月廿七紫微诞", "四御之一，紫微星乃万星之主，故人间皇宫亦称“紫禁城”；协助玉帝统筹日月星辰运行、节气更迭与帝王运数，并统辖北极四圣护法。"],
+      "南极长生大帝": ["神霄玉清府", "神霄雷印、玉清法旨", "农历五月初一圣诞", "四御之一，亦为神霄派最高主神，执掌天地雷霆号令与众生福寿延年，下辖雷部九天应元雷声普化天尊。"],
+      "勾陈天皇大帝": ["勾陈上宫", "天兵虎符、勾陈法剑", "道教四御祭祀", "四御之一，居紫微垣内勾陈星宫，专司协助玉帝统御南北两极与三界万神，并掌管人间兵革战事与朝代兴替。"],
+      "后土皇地祇": ["承天效法厚德宫 / 山西万荣后土祠", "大地山川印", "农历三月十八后土诞", "“皇天后土”并称，为四御中唯一女神，历代帝王封禅祭天必同时祭地后土，主掌山岳大地、农桑丰稔、万物化育与幽冥根基。"],
+      "太乙救苦天尊": ["东方长乐世界妙严宫", "九头狮子（九灵元圣）、甘露玉瓶、杨柳枝", "农历十一月十一圣诞", "六御之一，大慈大悲寻声救苦，可化身十方救苦天尊深入幽冥地狱超度亡魂；《西游记》中其坐骑九头狮子私逃下凡，令孙悟空亦颇费周折。"],
+      "东华帝君": ["东海蓬莱方诸宫 / 扶桑碧海", "青龙杖、仙籍玉册", "农历二月初六圣诞", "又号木公、东王公，由先天东华至真之炁化生，与西王母一阴一阳，掌管天下男仙名籍考核，亦被道教全真派奉为北五祖之首。"],
+      "西王母": ["昆仑山瑶池仙境", "三千年一熟蟠桃、不死灵药、九凤舆", "农历三月初三蟠桃会 / 七月十八圣诞", "《山海经》早期为豹尾虎齿善啸的昆仑西荒大神，汉唐道教后演变为端庄尊贵的女仙之宗“王母娘娘”；《西游记》中设蟠桃盛会，引出孙悟空偷桃闹天宫经典桥段。"],
+      "天官大帝": ["上元紫微宫", "赐福玉笏、天官赐福卷", "正月十五上元节（元宵）", "三官之首，民间尊称“天官赐福”，每逢正月十五下界校定人间善恶并广赐福荫，传统年画与戏曲开场必演《天官赐福》。"],
+      "地官大帝": ["中元清虚宫", "赦罪玉册", "七月十五中元节", "三官第二，每逢七月十五中元节下界考校人鬼功过，大开赦门宽宥亡魂与生人过失，由此演化出中元放河灯、祭祖超度习俗。"],
+      "水官大帝": ["下元洞阴宫", "解厄宝印", "十月十五下元节", "三官第三，每逢十月十五巡察江海与人间，为善信解除水火刀兵、病痛官非诸般灾厄。"],
+
+      // 斗部与星宿
+      "斗姆元君": ["先天紫光宫 / 斗府", "四首八臂、日月宝轮、龙虎印", "农历九月初九重阳斗姆诞", "道教诸星之母，生养九皇（北斗七星及天皇、紫微二帝）；《封神演义》中为通天教主四大弟子之一金灵圣母，万仙阵力战三大士后受封坎宫斗姆正神。"],
+      "文曲星君": ["北斗第四天权宫", "朱笔、文运册", "科举文化主神", "主掌人间才华文章与科甲功名，民间历代将清官名臣与大文豪如比干、范仲淹、包拯、文天祥、许仕林等附会为文曲星下凡。"],
+      "武曲星君": ["北斗第六开阳宫", "金锏、武财印", "武运与财富并掌", "兼具武勇与财富神格，民间将周武王姬发、狄青、关羽、沈万三等奉为武曲星转世，象征刚毅果敢与功成名就。"],
+      "昴日鸡": ["天庭光明宫", "双冠雄鸡法相、破毒神啼", "二十八宿白虎第四宿", "本相为一只六七尺高的大公鸡，居光明宫司晨报晓；《西游记》中随孙悟空下凡，仅高啼两声便现出克星神威，当场震毙毒倒如来与悟空的琵琶洞蝎子精。"],
+      "奎木狼": ["西方白虎第一宿", "浑铁点钢刀、舍利子玲珑内丹", "二十八宿白虎首宿", "主天府武库文章；《西游记》中因与披香殿侍香玉女相恋，私自下凡宝象国波月洞化为黄袍怪，后被孙悟空找上天庭查明身世收归天界。"],
+      "亢金龙": ["东方青龙第二宿", "独角神龙法相", "二十八宿青龙二宿", "《西游记》小雷音寺一回，孙悟空被黄眉老佛扣在金铙之中无计可施，二十八宿下界相助，正是亢金龙以坚硬无比的龙角钻透金铙救出悟空。"],
+      "值年太岁殷郊": ["天庭太岁部", "番天印、落魂钟、雌雄剑", "正月拜太岁 / 冲犯太岁化解", "《封神演义》中为商纣王长子，被广成子救走修成三头六臂并获赐番天印，因违背誓言受犁锄之厄，死后受封执年岁君太岁之神，统领六十甲子太岁。"],
+      "敖丙": ["东海龙宫 / 天庭华盖宫", "方天画戟、盘龙冰锤", "封神与哪吒闹海典故", "东海龙王敖广三太子，因巡海夜叉李艮被哪吒打死而兴师问罪，反被哪吒以混天绫乾坤圈打死抽筋，引发四海龙王水淹陈塘关与哪吒削骨还父；封神榜受封华盖星君。"],
+      "扫帚星（马氏）": ["斗部星宫", "扫帚星象", "民间“扫帚星”典故来源", "《封神演义》中为姜子牙发妻马氏，因嫌弃姜子牙年老贫穷执意休夫，后见姜子牙富贵羞愧自缢，封神时姜子牙念旧封其为扫帚星，引出“覆水难收”典故。"],
+
+      // 雷火瘟财与兵马护法
+      "雷祖": ["神霄玉清真王府 / 九天雷城", "雌雄双鞭、墨麒麟、额生天眼", "农历六月廿四雷祖诞", "道教雷部最高神；《封神演义》中为商朝三朝托孤太师闻仲，师从金灵圣母，一生忠勇绝伦，绝龙岭死于云中子通天神火柱后受封九天应元雷声普化天尊，督率雷部二十四正神。"],
+      "雷震子": ["终南山玉柱洞 / 天庭", "黄金棍、风雷双翼", "封神肉身成圣七人之一", "西伯侯姬昌燕山雷雨中收养的第一百子，被云中子收徒，误食两枚红杏生出风雷双翅，救父出五关、辅周伐纣立下奇功，最终肉身成圣。"],
+      "土行孙": ["夹龙山飞云洞 / 土府", "捆仙绳、镔铁棍、地行术", "封神典故“矮脚神行”", "惧留孙之徒，身不满四尺却精通日行千里地行术，凭捆仙绳屡擒大将，娶邓婵玉为妻；猛兽崖亡于张奎后受封土府星君。"],
+      "雷公": ["天庭雷府", "雷公凿、连鼓、鸟嘴肉翅", "雷鸣电闪民间劝善典故", "掌行雷击恶；民间相传昔日雷公曾误劈无辜孝妇，玉帝遂配电母持镜先照辨善恶，由此“先闪电后打雷”成为天道明察秋毫的象征。"],
+      "电母": ["天庭雷府", "双面明光金镜", "与雷公并祀", "原为民间孝妇（或金光圣母），受冤后得玉帝怜恤敕封闪电娘娘，每次雷公发雷前必先挥镜放光辨明人间曲直。"],
+      "火德星君": ["南方火府 / 截教火龙岛", "万鸦壶、五龙轮、照天印、赤烟驹", "农历六月廿三火神诞", "《封神演义》中为火龙岛焰中仙罗宣，曾火烧西岐城，被龙吉公主以雾露乾坤网破法、李靖玲珑宝塔打死后，封为南方三炁火德星君，统管人间烟火。"],
+      "瘟癀昊天大帝": ["九龙岛 / 天庭瘟部", "指瘟剑、瘟疫钟、形天印、列瘟印", "驱瘟祈安祭祀", "《封神演义》中为截教九龙岛炼气士吕岳，炼就瘟癀伞与瘟癀阵几乎覆灭西岐全军，终为杨任五火七禽扇所破，死后受封主掌瘟癀昊天大帝。"],
+      "赵公明": ["峨眉山罗浮洞 / 正一玄坛", "三十六颗定海神珠、缚龙索、金鞭、黑虎", "农历正月初五迎财神 / 三月十五圣诞", "道教四大护法元帅与中路武财神；《封神演义》中下山助闻仲以定海珠连败阐教诸仙，后遭陆压以钉头七箭书拜死，姜子牙封其为金龙如意正一龙虎玄坛真君，率四路财神掌天下财帛。"],
+      "比干": ["朝歌太师府 / 文财神庙", "玉笏、聚宝盆", "正月初五迎文财神", "商纣王叔父、忠谏大臣，因直言劝谏被妲己设计剖心，姜子牙曾赐灵符护体，若遇卖无心菜妇人言“人无心即死”方亡；民间感其公正无心、不偏不倚，奉为文财神。"],
+      "范蠡": ["陶地（今山东定陶）", "商算玉圭、元宝", "商圣祭祀", "助越王勾践卧薪尝胆灭吴后，深知“飞鸟尽良弓藏”急流勇退，携西施泛舟五湖、化名陶朱公经商，十九年间三次积资千金而三散贫民，被尊为商圣文财神。"],
+      "和合二仙": ["天台山寒岩 / 苏州寒山寺", "荷花（和）、圆盒（合）", "婚嫁喜庆年画常饰", "原型为唐代诗僧寒山与拾得，相传二人挚友同心、隐逸洒脱，清雍正帝敕封“和圣”“合圣”，民间婚礼与商号常挂其像祈求夫妻百年好合、和气生财。"],
+      "真武大帝": ["湖北武当山紫霄宫 / 金顶", "七星斩妖剑、龟蛇二将、披发跣足", "农历三月初三真武诞", "又称玄天上帝、荡魔天尊，原为净乐国太子，入武当山苦修四十二年，“铁杵磨针”得紫元君点化终功成飞升；明成祖朱棣大力尊奉并敕建武当山宏伟宫观群。"],
+      "天蓬元帅（猪八戒）": ["原天河水师营 / 高老庄 / 灵山", "九齿钉耙（上宝沁金钯）", "西游经典形象", "道教正统中为北极四圣之首、三头六臂威猛法主；《西游记》演绎其因醉酒调戏嫦娥被贬错投猪胎，在高老庄被孙悟空收服，一路挑担降妖，终获封“净坛使者”。"],
+      "关圣帝君": ["山西解州关帝庙 / 洛阳关林", "青龙偃月刀、赤兔马、《春秋》", "农历五月十三单刀会 / 六月廿四圣诞", "三国蜀汉名将关羽，以忠义仁勇著称“千里走单骑”“刮骨疗毒”；宋元明清历代封王晋帝，横跨儒（武圣）、道（三界伏魔大帝/护法元帅）、佛（伽蓝菩萨）与民间武财神。"],
+      "马元帅": ["华光府", "三眼、金砖、风火双轮、火鸦", "农历九月廿八华光诞", "又称马王爷、三眼灵官，额生天眼能辨三界善恶，相传曾三度转世救母大闹阴司与天宫，民间俗语“给你点颜色看看”与“马王爷三只眼”皆源于此。"],
+      "王灵官": ["南天门 / 道观灵官殿", "三眼、金鞭、火轮、赤面虬髯", "农历六月十六圣诞", "原名王善，宋代湘阴人，拜萨守坚为师精研神霄雷法，誓言“三眼能观天下事，一鞭惊醒世间人”，为道教第一护法镇山神将；《西游记》中曾在灵霄殿外独战孙悟空难分胜负。"],
+      "九天玄女": ["九天玄女宫", "天书兵法、素女剑", "农历二月十五圣诞", "上古人头鸟身女神，后演为容貌绝丽的兵法术数女神；黄帝与蚩尤激战涿鹿屡败时，九天玄女降世授《阴符经》、兵书与奇门遁甲，助黄帝大破蚩尤；《水浒传》亦授宋江天书。"],
+      "托塔李天王": ["陈塘关 / 天庭云楼宫", "黄金玲珑宝塔", "佛教毗沙门天与中国名将李靖融合", "原为唐代军神李靖与佛教北方毗沙门天融合而成；《封神演义》中因逼死哪吒结怨，燃灯道人遂赐黄金玲珑宝塔镇服哪吒，父子和解后肉身成圣，统领十万天兵。"],
+      "哪吒": ["陈塘关 / 乾元山金光洞", "火尖枪、乾坤圈、混天绫、风火轮、金砖", "农历九月初九中坛元帅诞", "灵珠子转世，怀胎三年六个月生肉球，七岁闹东海打死巡海夜叉与敖丙，为不累父母“剔骨还父、削肉还母”；太乙真人以莲藕莲花重塑其三头六臂金身，封神后任天庭先锋中坛元帅。"],
+      "二郎神杨戬": ["四川灌江口真君庙", "三尖两刃刀、哮天犬、弹弓、天眼、梅山六圣", "农历六月廿四/廿六圣诞", "玉帝外甥，师从玉鼎真人修成八九玄功（七十三变），曾力劈桃山救母；封神中屡建奇功肉身成圣，《西游记》中“听调不听宣”，在花果山与孙悟空斗法变身旗鼓相当，将其擒拿。"],
+      "太白金星": ["西方启明宫 / 凌霄殿御前", "拂尘、玉旨", "天庭首席外交官", "金星人格化之神，相传姓李名长庚，白发慈颜、温润智慧；《西游记》中两次主动请缨下凡招安孙悟空（先封弼马温、后封齐天大圣），取经路上亦多次化身老者暗中指点迷津。"],
+      "文昌帝君": ["四川梓潼七曲山大庙", "玉如意、桂香禄籍、白骡", "农历二月初三文昌诞（升学祈福）", "由天上文昌六星与四川梓潼神张亚子合流而成，“北孔子、南文昌”，古代书院学宫必供文昌帝君，科举考前士子皆来祈求文思泉涌、金榜题名。"],
+      "魁星爷": ["文昌阁魁星楼", "朱笔、墨斗、独脚踏鳌头", "“魁星点斗，独占鳌头”典故", "鬼面蓝身踢斗之相，取“魁”字拆为“鬼”与“斗”之谐音，右执朱笔点中状元名册，左托墨斗，右脚踩巨鳌头、左脚向后翘起如“魁”字弯钩。"],
+      "南极仙翁": ["南极丹台 / 昆仑玉虚宫", "龙头拐杖、千年寿桃、白鹿", "祝寿年画经典“三星高照”", "由南极老人星演化而来，凸额长头、白须飘飘，手托仙桃笑意慈祥，乃人间长寿康宁之象征；在《封神演义》中为元始天尊座下大弟子，常代师传旨。"],
+      "月老": ["天庭姻缘殿", "姻缘红绳、天下婚姻簿", "农历八月十五月老诞", "出自唐代《续玄怪录》：书生韦固月下遇老人倚布囊翻书，老人称囊中赤绳系住男女双足，“虽仇敌之家、贵贱悬隔、天涯海角，此绳一系终不可逃”，后世尊为天下第一媒神。"],
+      "卷帘大将（沙悟净）": ["原凌霄宝殿 / 流沙河 / 灵山", "降妖宝杖（月宫梭罗仙木）", "西游取经三徒弟", "原任玉帝殿前卷帘侍卫，因蟠桃会上失手打碎琉璃盏被贬流沙河，每七日受飞剑穿胸之苦；经观音点化拜唐僧为师，一路忠厚挑担、任劳任怨，终封“金身罗汉”。"],
+      "织女": ["天河东畔织室", "云锦织机、七彩天梭", "农历七月初七七夕乞巧节", "天帝孙女，巧手织就云霞天衣，下凡与凡人牛郎相爱生子，被王母以金簪划出银河阻隔，感天动地得喜鹊搭桥，每年七夕相会一次，成为中国最浪漫的爱情与女红神话。"],
+      "牛郎": ["天河西畔牵牛宫", "老黄牛（金牛星）、扁担竹筐", "七夕牛郎织女传说", "勤劳善良的放牛少年，得老牛相助与织女结为连理，织女被带回天庭后披牛皮担儿女追至银河，终获准每年七月初七鹊桥重逢。"],
+      "嫦娥": ["太阴广寒宫", "捣药玉兔、桂树", "农历八月十五中秋拜月", "后羿之妻，相传为防蓬蒙抢夺西王母所赐不死药（或误吞双份仙药），身轻飞升奔入月宫，独守清冷广寒宫，衍生“嫦娥应悔偷灵药，碧海青天夜夜心”千古名句。"],
+      "吴刚": ["广寒宫桂林", "伐桂神斧、自愈月桂", "中秋月宫典故", "汉朝西河人，因醉心修仙却屡犯天条，被天帝罚在月宫砍伐高达五百丈的桂树，然而斧起斧落树创随合，永无止境，成为执着与惩罚的经典意象。"],
+      "三圣母（杨婵）": ["西岳华山圣母宫", "宝莲灯（女娲所赐）", "《宝莲灯》经典神话", "二郎神杨戬之妹，心怀慈悲、执宝莲灯护佑人间，与书生刘彦昌相爱生子沉香，触犯天条被兄长压于华山之下，十六年后终为沉香劈山救出。"],
+      "张道陵": ["四川鹤鸣山 / 江西龙虎山", "雌雄斩邪剑、阳平治都功印", "农历正月十五/五月十八天师诞", "东汉沛国人，太学博学之士，弃官入蜀鹤鸣山修道，感太上老君亲授正一盟威之道，创立五斗米道（天师道），开创道教教团历史，位列四大天师之首。"],
+
+      // 山岳水府
+      "东海龙王敖广": ["东海水晶宫", "如意金箍棒（原定海神针）、龙珠", "农历二月初二龙抬头祭龙王", "四海龙王之首，主管东方海洋与中原云雨；《西游记》中孙悟空上门“借”兵器，竟将大禹治水遗留的定海神针铁与披挂一并拿走，气得老龙王直奔凌霄殿告御状。"],
+      "妈祖": ["福建湄洲岛妈祖祖庙", "玉如意、红灯笼、千里眼顺风耳护法", "农历三月廿三妈祖诞（世界非遗）", "原型为北宋福建莆田林默娘，生而聪慧通医理水性，常着红衣持灯在狂风巨浪中救助遇险渔民，二十八岁羽化升天；宋元明清历代敕封至“天上圣母”“天后”，香火遍及全球华人海洋文化圈。"],
+      "泾河龙王": ["泾河龙宫", "行雨令牌", "《西游记》引出唐太宗游地府典故", "因与长安算命先生袁守诚打赌明日降雨时辰与点数，竟私改玉帝雨旨克扣雨量，犯天条被天庭判由唐朝人曹官魏征于午时三刻梦中斩首，由此牵出唐太宗魂游地府与水陆大会取经前传。"],
+      "申公豹": ["东海分水宫", "开天珠、雷公鞭、白额虎", "名言“道友请留步”典故", "《封神演义》中元始天尊门下弟子，嫉妒姜子牙执掌封神榜，誓言“定叫西岐化为血海”，凭三寸不烂之舌游说截教众仙下山阻周，终被元始天尊罚塞北海眼，受封东海分水将军。"],
+      "东岳大帝": ["山东泰山岱庙", "天齐玉印、天下生死善恶簿", "农历三月廿八东岳诞", "五岳之首，“泰山治鬼”信仰自汉代起深入人心，主管天下山川社稷与人类贵贱生死、七十二司善恶考校；《封神演义》中武成王黄飞虎反商归周战死渑池，受封东岳天齐仁圣大帝。"],
+      "碧霞元君": ["泰山极顶碧霞祠", "凤冠霞帔、玉如意", "农历四月十八泰山娘娘庙会", "明清以来华北香火最盛的女神，民间亲切称作“泰山老奶奶”，有“北元君、南妈祖”之誉，司护佑苍生、保胎送子、祛病消灾与商旅平安。"],
+
+      // 幽冥地府与人间俗神
+      "酆都大帝": ["罗酆山 / 重庆丰都鬼城", "北阴鬼玺、六天鬼神令", "道教幽冥最高元首", "据《真灵位业图》，酆都北阴大帝位居罗酆山六宫总领阴司，上承天庭与后土法旨，下统五方鬼帝与十殿阎罗，执掌天下鬼魂生杀赏罚总纲。"],
+      "五殿阎罗王": ["幽冥第五殿森罗宝殿", "森罗玉笏、望乡台", "农历正月初八阎罗诞", "原为印度吠陀神话冥王Yama本土化而来，原掌第一殿，因怜惜屈死冤魂屡放还阳被调任第五殿，专司叫唤大地狱并设望乡台让亡魂回望故土；宋代以后民间以铁面无私的包拯（包青天）为五殿阎罗化身。"],
+      "十殿转轮王": ["幽冥第十殿转轮殿", "六道轮回金桥银桥", "幽冥终审投胎长官", "幽冥十殿最后一关，汇总前九殿判决结果，按善恶业报核定亡魂转生天、人、阿修罗、畜生、饿鬼、地狱六道之富贵贫贱寿夭，送往孟婆亭饮汤投胎。"],
+      "崔判官": ["阴曹地府阴律司", "生死簿、朱红勾魂笔", "《西游记》为唐太宗添寿典故", "原为唐代清官崔珏，昼理阳间事、夜断阴府冤；《西游记》中唐太宗魂游地府，崔判官念魏征书信与太宗仁政，提笔在生死簿“贞观一十三年”一字上添两横改为“三十三年”，为太宗延寿二十载。"],
+      "钟馗": ["地府罚恶司 / 陕西终南山", "青锋斩鬼剑、蝙蝠（赐福）", "端午节挂钟馗像驱邪", "唐代终南山才子，殿试高中却因相貌奇丑被黜，愤撞金阶而亡；唐玄宗梦中见其怒捉窃玉笛小鬼，惊醒病愈，遂诏画圣吴道子绘《钟馗捉鬼图》颁行天下，尊为赐福镇宅驱魔真君。"],
+      "孟婆": ["奈何桥头醧忘台", "孟婆汤（八泪熬制忘情汤）", "轮回忘却前尘典故", "传说原为西汉善心女子，见世人常因前世记忆恩怨纠缠痛苦不已，遂在奈何桥畔熬制采自世间酸甜苦辣的孟婆汤，令每位投胎亡魂一饮而尽、洗净前尘重新开始。"],
+      "白无常谢必安": ["地府勾魂司 / 城隍庙", "哭丧棒、高帽书“一见生财”", "民间“七爷八爷”信义典故", "相传谢必安与范无救原为结义兄弟，同避大雨于南台桥下，谢回家取伞而溪水暴涨，范守信不肯离去溺亡，谢归来痛不欲生自缢桥边；阎王感其忠义，封二人为黑白无常。"],
+      "黑无常范无救": ["地府勾魂司 / 城隍庙", "铁锁链、高帽书“天下太平”", "民间“七爷八爷”信义典故", "身材矮壮面黑，与白无常谢必安形影不离，“无救”寓对作恶多端者绝不宽赦，缉拿恶鬼铁面无情，而对善人则护送安宁。"],
+      "城隍爷": ["各地都城隍庙 / 府县城隍庙", "城隍印、算盘（算人间善恶）", "清明/中元/十月朔三巡会", "最初源自《礼记》“水庸”城墙护城河祭祀，唐宋后人格化为阴间地方行政长官，多由历代忠臣名将（如纪信、文天祥、于谦、杨继盛、陈化成等）升任，护佑一城水旱平安、明断阳间未结之冤。"],
+      "土地公与土地婆": ["各地土地庙 / 村口田头", "拐杖、金元宝", "农历二月初二“龙抬头/土地诞”", "神仙体系最基层的“村长”，虽职级最低却与百姓最亲近；《西游记》中孙悟空每到荒山野岭，金箍棒一敲地面便召出当坊土地问路打探妖怪底细，堪称三界“活地图”。"],
+      "灶王爷": ["家家户户厨房灶台", "善恶记录簿、白马", "农历腊月廿三/廿四“祭灶小年”", "常驻每户灶头监察一家言行善恶，腊月廿三骑马升天向玉帝汇报；民间祭灶必供糖瓜麦芽糖粘住灶王嘴，贴对联“上天言好事，回宫降吉祥”，祈愿新岁平安。"],
+      "门神秦琼尉迟恭": ["千家万户正门", "双锏（秦琼）、竹节钢鞭（尉迟恭）", "春节贴门神驱邪纳福", "《西游记》载泾河龙王被斩后鬼魂夜夜在宫外索命，唐太宗夜不能寐，大将秦叔宝与尉迟敬德披甲执兵彻夜守门果然平安无事，太宗怜其劳苦命画师绘二人威武像贴于宫门，遂成民间春节习俗。"],
+      "药王孙思邈": ["陕西铜川药王山", "《千金要方》、虎撑、药葫芦", "农历四月廿八药王诞", "唐代医学巨匠，享年逾百岁，著《备急千金要方》首倡“大医精诚”，相传曾为龙王治病、为猛虎取喉骨，民间尊为药王爷与医药行业祖师。"],
+      "鲁班祖师": ["鲁班庙", "墨斗、曲尺、刨子、锯子", "建筑木工百工祖师祭", "春秋鲁国巧匠公输般，发明锯子、刨子、墨斗、曲尺、云梯、石磨等无数利民器具，两千多年来被木匠、泥瓦匠、石匠等建筑百工尊为至高祖师。"],
+
+      // 洞天散仙与封神阐截
+      "姜子牙（太公望）": ["昆仑玉虚宫 / 岐山封神台", "打神鞭、封神榜、杏黄旗、四不像", "民间“太公在此，诸神回避”", "三十二岁上昆仑修道四十年，七十二岁下山在渭水磻溪以直钩垂钓遇周文王，辅佐文武二王兴周灭商；最终于封神台代元始天尊敕封三百六十五路正神，自己未居天位却获打神鞭特权，可巡查诸神。"],
+      "太乙真人": ["乾元山金光洞", "九龙神火罩、拂尘、灵珠", "阐教十二金仙之一", "元始天尊座下护短又慈爱的名师，奉旨将灵珠子送往陈塘关托生为哪吒，哪吒自刎后巧用莲花莲藕为其重塑无魂魄之躯、授火尖枪风火轮，屡次护徒化险为夷。"],
+      "玉鼎真人": ["玉泉山金霞洞", "斩仙剑、八九玄功道法", "阐教十二金仙之一", "二郎神杨戬之师，道法高深、足智多谋，不仅教出阐教三代第一战将杨戬，更在诛仙阵中精准算计协助破阵，为阐教智囊代表。"],
+      "陆压道君": ["西昆仑散仙洞府", "斩仙飞刀（葫芦）、钉头七箭书", "封神最神秘散仙", "自称“不在三教中，不在极乐地”，为先天离火之精化形，手托葫芦一句“请宝贝转身”便斩杀赵公明、袁洪、余元等多位强敌，功成后潇洒离去，来历成封神千古之谜。"],
+      "黎山老母": ["陕西骊山老母宫", "龙头拐杖", "农历六月十三圣诞", "道教地位极高的古女仙，《西游记》中曾化身富贵寡妇联手观音、文殊、普贤“四圣试禅心”考验取经师徒，并指点悟空请毗蓝婆菩萨破蜈蚣精；民间戏曲常奉为樊梨花、穆桂英、白素贞之师。"],
+      "三霄娘娘": ["三仙岛", "混元金斗、金蛟剪", "封神与送子产育信仰", "赵公明三位妹妹云霄、琼霄、碧霄，为兄报仇摆下九曲黄河阵，以混元金斗削去阐教十二金仙顶上三花与千年道行，逼得元始与太上老君亲临破阵；死后封为感应随世仙姑正神，执混元金斗司人间产育。"],
+      "镇元大仙": ["西牛贺洲万寿山五庄观", "袖里乾坤、拂尘、万年人参果树", "西游“地仙之祖”典故", "三清是其朋友、四帝是其故人、九曜是其晚辈，观中只供“天地”二字；观内人参果三千年一开花、三千年一结果，闻一闻活三百六十岁，因悟空推倒果树展袖里乾坤生擒师徒，后观音医活果树，与悟空结拜为兄弟。"],
+      "菩提祖师": ["西牛贺洲灵台方寸山斜月三星洞", "三教妙法、大品天仙诀", "西游悟空授业恩师", "通晓佛道儒三家绝学的隐世大宗师，半夜三更暗敲孙悟空头三下传授长生妙诀、七十二变与筋斗云；因预见悟空日后惹祸将其逐出师门并叮嘱“切不可说是我徒弟”，从此隐遁无踪。"],
+      "吕洞宾": ["山西永乐宫 / 岳阳楼", "纯阳青锋剑、拂尘", "农历四月十四吕祖诞", "名岩字洞宾，唐代进士，长安酒肆遇汉钟离“黄粱一梦”悟透荣华虚幻，历经十试度化成仙；“狗咬吕洞宾，不识好人心”“三醉岳阳楼”等典故家喻户晓，被全真道尊为纯阳祖师。"],
+      "铁拐李": ["蓬莱仙岛", "铁拐、药葫芦", "八仙之首", "原名李玄，相貌魁梧，一次元神出游赴老君之约，徒弟误以为其已亡而火化肉身，归来无奈附身路边饿死跛脚乞丐之躯，太上老君赐以金箍束发、铁拐助行，此后常以葫芦良药济世救苦。"],
+      "汉钟离": ["终南山 / 蓬莱", "芭蕉宝扇", "全真北五祖之一", "原名钟离权，东汉大将，战败隐入终南山遇东华帝君得传长生金丹大道；常袒腹摇扇，擅点石成金济贫，以“黄粱梦”与“十试”度化吕洞宾成为道教千古佳话。"],
+      "张果老": ["中条山", "倒骑白纸驴、竹渔鼓", "唐玄宗亲召传奇隐仙", "历史上确有其人，盛唐隐士，相传已活数百岁，骑一白驴日行万里，歇息时竟能将驴折叠如纸收入巾箱，用时喷水复化真驴；倒骑毛驴寓意世人皆往前看、唯仙人回望省身。"],
+      "何仙姑": ["广东增城云母溪", "手持仙荷花", "八仙中唯一女性", "唐代广东女子何琼，十三岁入山遇吕洞宾赐仙桃（或食云母粉），从此身轻如燕、不饥不老、能预知祸福，常往来山谷采果侍奉母亲，后白日飞升成仙。"],
+      "张三丰": ["湖北武当山遇真宫", "太极拂尘、武当太极拳剑", "农历四月初九圣诞", "元末明初道教大宗师，集武当丹道与内家拳法之大成，明太祖朱元璋、明成祖朱棣屡次遣使寻访而不遇，赐号“通微显化真人”，被尊为武当派与太极拳祖师。"],
+
+      // 西天佛国
+      "释迦牟尼佛": ["西天大雷音寺（灵鹫山）", "丈六金身、五指山法印、锦襕袈裟", "农历四月初八浴佛节", "佛教创始人乔达摩·悉达多，菩提树下悟道成佛；在中国神话《西游记》中应玉帝宣诏降伏大闹天宫的孙悟空，以“如来神掌”打赌将其镇压五行山下五百年，又策划东土大乘取经大业。"],
+      "燃灯古佛": ["西天灵山 / 封神灵鹫山元觉洞", "乾坤尺、二十四颗定海珠、琉璃盏", "过去庄严劫古佛", "佛教三世佛之过去佛，曾为前世释迦牟尼授记成佛；在《封神演义》中化为阐教副教主燃灯道人，收赵公明定海珠化二十四诸天，后入西方成为燃灯古佛。"],
+      "弥勒佛": ["兜率天内院 / 浙江奉化雪窦山", "乾坤人种袋、布袋", "农历正月初一弥勒诞", "佛教未来佛，五代后梁明州布袋和尚契此临终留偈“弥勒真弥勒，分身千百亿”，自此汉地皆塑为大肚笑口形象，“大肚能容，容天下难容之事；开口便笑，笑世间可笑之人”；《西游记》中其司磬童子私盗人种袋化为黄眉老佛。"],
+      "阿弥陀佛": ["西方极乐世界", "莲台、无量光明", "农历十一月十七阿弥陀佛诞", "净土宗核心本尊，以四十八大愿庄严西方极乐净土，民间称念“南无阿弥陀佛”深入千家万户；《封神演义》中演为西方二圣之一接引道人。"],
+      "药师佛": ["东方净琉璃世界", "药钵、琉璃宝塔", "农历九月三十药师佛诞", "发十二微妙上愿，专司拔除众生身心病苦、免除横死灾厄、资粮丰足，与释迦牟尼佛、阿弥陀佛合称“横三世佛”。"],
+      "观世音菩萨": ["浙江南海普陀山紫竹林", "羊脂玉净瓶、杨柳枝、紧箍咒", "农历二月十九诞/六月十九成道/九月十九出家", "“家家弥陀佛，户户观世音”，大慈大悲寻声救苦，有三十三化身；《西游记》中总策划取经团队、赐悟空三根救命毫毛、多次亲临收伏红孩儿/黑熊精/灵感大王，在道教与封神中亦融为慈航真人。"],
+      "地藏王菩萨": ["安徽九华山", "九环锡杖、摩尼宝珠、坐骑谛听", "农历七月三十地藏诞", "发无上大愿“众生度尽，方证菩提；地狱未空，誓不成佛”，唐代新罗王子金乔觉渡海来华卓锡九华山苦修七十五载，圆寂肉身不腐，被尊为地藏王应化身，坐镇幽冥超度众生。"],
+      "文殊菩萨": ["山西五台山", "智慧利剑、青莲经卷、青毛狮子", "农历四月初四文殊诞", "大智文殊，诸佛之师，象征破除无明的般若智慧；《西游记》中其坐骑青狮曾下凡乌鸡国与狮驼岭，《封神演义》中对应阐教文殊广法天尊。"],
+      "普贤菩萨": ["四川峨眉山", "如意莲华、六牙白象", "农历二月廿一普贤诞", "大行普贤，发十大愿王，象征将智慧付诸实践的广大德行；《西游记》中其坐骑六牙白象曾在狮驼岭作祟，《封神演义》中对应普贤真人。"],
+      "善财童子（红孩儿）": ["原号山枯松涧火云洞 / 南海普陀山", "丈八火尖枪、三昧真火、五辆小车", "观音座下右胁侍", "牛魔王与铁扇公主之子，在火焰山修行三百年炼成三昧真火，曾将孙悟空熏得几乎丧命；后被观世音菩萨以天罡刀莲台与金箍儿收服，皈依南海成为善财童子。"],
+      "齐天大圣·孙悟空": ["花果山水帘洞 / 齐天大圣府 / 西天灵山", "如意金箍棒（一万三千五百斤）、筋斗云、火眼金睛、七十二变", "中国神话最具反叛与英雄精神的代表", "东胜神洲傲来国仙石孕育而生，渡海拜师菩提祖师学得七十二变与筋斗云；龙宫夺定海神针、地府强销生死簿、偷蟠桃盗仙丹大闹天宫自号“齐天大圣”；五行山下思过五百年后保唐僧西行历八十一难，斩妖除魔终成“斗战胜佛”。"],
+      "唐三藏（旃檀功德佛）": ["长安大慈恩寺 / 灵山", "九环锡杖、锦襕袈裟、紧箍咒", "原型为唐代玄奘大师", "如来二弟子金蝉子因轻慢佛法十世轮回转世，领唐太宗旨意西行十万八千里求取大乘真经，虽肉体凡胎屡遇妖魔诱惑危难，却矢志不渝、慈悲为怀，终功德圆满封旃檀功德佛。"],
+      "小白龙（敖烈）": ["原西海龙宫 / 鹰愁涧 / 灵山化龙池", "白龙马真身、宝剑", "西游沉默功臣", "西海龙王敖闰三太子，因纵火烧毁玉帝所赐明珠触犯天条险遭斩首，得观音救下于鹰愁涧等候取经人，吞吃唐僧凡马后化为白龙马负重西行十万八千里，终跃化龙池封“八部天龙广力菩萨”。"],
+      "四大天王": ["天庭四大天门 / 须弥山四方", "琵琶（调）、青锋剑（风）、赤龙（顺）、宝伞（雨）", "“风调雨顺”护世象征", "佛道融合护法天王，《封神演义》中对应佳梦关魔家四将（魔礼青/红/海/寿），镇守天门护持四洲与佛法寺院，手中四宝合寓“风调雨顺、国泰民安”。"],
+      "降龙罗汉（济公）": ["杭州灵隐寺 / 净慈寺", "破蒲扇、酒葫芦、破僧帽", "南宋传奇活佛典故", "原型为南宋高僧道济，“鞋儿破、帽儿破”，表面疯癫饮酒食肉、不守清规，实则“酒肉穿肠过，佛祖心中留”，屡以神通扶危济困、戏弄贪官恶霸，民间尊为降龙罗汉转世之“济公活佛”。"]
+    };
+
+    // Smart rich fallback for structured ensemble deities (二十八宿 / 六丁六甲 / 十殿阎罗 / 雷部 / 瘟部 / 阴帅 / 十二金仙等)
+    function getDeityExtra(d) {
+      if (DEITY_LORE[d.name]) {
+        const [abode, artifact, custom, lore] = DEITY_LORE[d.name];
+        return { abode, artifact, custom, lore };
+      }
+      // Four Heavenly Kings share rich lore + individualized artifact
+      if (d.name.includes("天王") && d.realm === "西天佛国") {
+        const map = {
+          "东方持国天王": ["东天门 / 须弥山东", "碧玉琵琶（寓“调”）"],
+          "南方增长天王": ["南天门 / 须弥山南", "青光宝剑（寓“风”）"],
+          "西方广目天王": ["西天门 / 须弥山西", "紫金花狐貂 / 赤龙（寓“顺”）"],
+          "北方多闻天王": ["北天门 / 须弥山北", "混元珍珠伞 / 吐宝鼠（寓“雨”）"]
+        };
+        const [ab, art] = map[d.name] || ["天庭天门", "护法法宝"];
+        return { abode: ab, artifact: art, custom: "寺院天王殿“风调雨顺”护世神", lore: DEITY_LORE["四大天王"][3] };
+      }
+      if (d.dept.includes("二十八宿")) {
+        const quad = d.subGroup || "周天星垣";
+        return {
+          abode: `周天星垣 · ${quad}`,
+          artifact: `${d.name.slice(-1)}象星君法相、星辰仪轨`,
+          custom: "中国古代天文历法与星命择吉体系",
+          lore: `隶属${quad}，原为先秦天文学沿黄道划分的二十八组恒星坐标，用以观测日月五星运行；汉唐以后道教将其神格化为天庭值班星君，《封神演义》中多位截教名宿受封二十八宿，《西游记》里常奉玉帝旨意组团下凡助孙悟空降妖。`
+        };
+      }
+      if (d.subGroup === "北斗七星君") {
+        return {
+          abode: `紫微垣 · ${d.fullTitle.match(/（.*?）/)?.[0]?.replace(/[（）]/g, "") || "北斗宫"}`,
+          artifact: "北斗七元金简、消灾延寿印",
+          custom: "道教“礼斗”祈福消灾法会",
+          lore: `道教素有“南斗注生，北斗注死”之说，北斗七星主宰人间生灵寿算与吉凶祸福。古人深信每人降生皆属北斗七星中某一“本命星君”护佑，朝礼本命星君可消灾解厄、延年益寿。`
+        };
+      }
+      if (d.subGroup === "南斗六星君") {
+        return {
+          abode: `南斗六宫 · ${d.fullTitle.split("宫")[0]}宫`,
+          artifact: "注生玉册、赐寿灵符",
+          custom: "《三国演义》管辂借寿典故",
+          lore: `道教“南斗注生”六司真君之一。《搜神记》载青年赵颜命止十九，神算管辂教其携清酒鹿脯赴桑林，恰逢南斗与北斗对弈，南斗受礼后提笔将寿数“十九”倒改为“九十”，遂成千古延寿佳话。`
+        };
+      }
+      if (d.subGroup === "九曜星君") {
+        return {
+          abode: "周天九曜星宫",
+          artifact: "五行/隐曜星辰法轮",
+          custom: "流年值星“顺星”民俗",
+          lore: `九曜由日、月、金木水火土五星再加罗睺、计都二隐星构成，是古代星占与历法核心；老北京及各地旧俗正月初八“顺星节”，家家燃灯祭拜当年值命星君，祈求一年顺遂平安。`
+        };
+      }
+      if (d.dept.includes("六丁六甲")) {
+        const isDing = d.name.startsWith("丁");
+        return {
+          abode: "天庭符箓护法营 / 紫微垣",
+          artifact: isDing ? "六丁阴神玉简、护魂法铃" : "六甲阳神金甲、斩邪神剑",
+          custom: "道教奇门遁甲与符箓召请护法",
+          lore: `六丁六甲由天干“丁、甲”配十二地支而成，六丁为阴神玉女、六甲为阳神玉男，乃真武大帝与道教法师最常召请的贴身护法神将，善行风雷、制鬼神、卫护修行者三魂七魄。`
+        };
+      }
+      if (d.dept.includes("四值功曹")) {
+        return {
+          abode: "凌霄宝殿值日司",
+          artifact: "功过奏表、飞云传信符",
+          custom: "道教斋醮科仪“传奏功曹”",
+          lore: `天庭最勤勉的“机要秘书与信使”，按年、月、日、时轮班全天候执勤，既记录人间善恶功过上呈玉帝，也在《西游记》中与六丁六甲、五方揭谛一同暗中轮值保护唐僧师徒。`
+        };
+      }
+      if (d.dept.includes("十殿阎罗")) {
+        return {
+          abode: `幽冥阴曹 · ${d.name.slice(0, 2)}森罗殿`,
+          artifact: "冥王玉笏、业镜刑具、罪孽案卷",
+          custom: "唐宋《十王经》与《玉历宝钞》因果劝善",
+          lore: `十殿阎罗体系成熟于唐宋时期，融合佛教地狱因果与道教官僚审判，亡魂死后按“七七四十九日”及百日、周年、三年依次过十殿受审，善者超升福地、恶者依罪受刑，最终由十殿转轮王发配六道轮回。`
+        };
+      }
+      if (d.dept.includes("五方鬼帝")) {
+        return {
+          abode: d.fullTitle.match(/（.*?）/)?.[0]?.replace(/[（）]/g, "") || "幽冥五方冥山",
+          artifact: "幽冥鬼印、镇鬼苇索",
+          custom: "早期道教《枕中书》冥界体系",
+          lore: `东晋葛洪《元始上真众仙记》记载的早期道教五方冥界主宰，在十殿阎罗流行之前，天下亡魂按东南西北中五方分治于桃止、罗浮、嶓冢、罗酆、抱犊五山，甚至魏晋名士嵇康亦位列中央鬼帝。`
+        };
+      }
+      if (d.subGroup === "十大阴帅") {
+        return {
+          abode: "幽冥勾魂巡察司",
+          artifact: "勾魂铁链 / 巡游令旗",
+          custom: "地府差役与万物众生平等轮回观",
+          lore: `幽冥阴司基层十大执法冥帅，除巡查阳间善恶与押解人魂的鬼王、日夜游神、黑白无常、牛头马面外，更专设豹尾、鸟嘴、鱼鳃、黄蜂四帅分管兽、禽、鱼、虫亡灵，体现古人万物皆有灵的轮回思想。`
+        };
+      }
+      if (d.dept.includes("雷部")) {
+        return {
+          abode: "九天应元雷城",
+          artifact: "风雷法器、护法天君印",
+          custom: "道教神霄雷法祈雨除妖",
+          lore: `《封神演义》中雷祖闻仲麾下二十四员催云助雨护法天君之一，统称雷部正神，平日驻守雷城，奉天旨配合风伯雨师雷公电母布云行雨、惩治世间大恶与妖邪。`
+        };
+      }
+      if (d.dept.includes("瘟部")) {
+        return {
+          abode: "天庭瘟癀府",
+          artifact: "行瘟/和瘟法器、疫气葫芦",
+          custom: "古代送瘟船、端午驱疫民俗",
+          lore: `《封神演义》中截教吕岳门下弟子，死后随师封入瘟部，分司四方巡察瘟气、劝人行善或收瘟消灾，折射出古人对流行疫病的敬畏以及祈求风调雨顺、瘟疫远去的朴素愿望。`
+        };
+      }
+      if (d.dept.includes("财部")) {
+        return {
+          abode: "正一玄坛财神府",
+          artifact: "聚宝盆、金元宝、招财玉牌",
+          custom: "农历正月初五“接五路财神”",
+          lore: `《封神演义》中跟随玄坛真君赵公明合称“五路财神”的四位正神，分别掌管东、西、南、北四方进宝、纳珍、招财、利市，历来为民间商铺开市与新春迎财必敬之神。`
+        };
+      }
+      if (d.dept.includes("五岳神府")) {
+        return {
+          abode: d.fullTitle.match(/（(.*?)\//)?.[1] ? `${d.fullTitle.match(/（(.*?)\//)[1]}岳庙` : "华夏五岳名山",
+          artifact: "五岳真形图、山岳玉印",
+          custom: "历代帝王封禅与五岳祭祀大典",
+          lore: `中国古代“山岳崇拜”核心，唐代封王、宋元加封大帝，与东岳泰山共镇华夏东南西北中五方地脉；道教将《五岳真形图》视为护身镇宅、入山避险的至宝。`
+        };
+      }
+      if (d.dept.includes("水部与四海龙宫")) {
+        return {
+          abode: `${d.name.slice(0, 2)}龙宫 / 江河水府`,
+          artifact: "行雨玉旨、定水神珠",
+          custom: "旧时天旱祈雨、安澜祭河民俗",
+          lore: `中国传统水利与农耕社会极为敬重的司雨龙神，上听玉帝与水德星君调遣，按时按量兴云布雨以保五谷丰登、江海安澜，擅改雨数或渎职则会受天庭严惩。`
+        };
+      }
+      if (d.dept.includes("昆仑阐教")) {
+        return {
+          abode: d.fullTitle.split("·")[0].trim() || "昆仑山仙洞",
+          artifact: "玉虚镇洞仙宝",
+          custom: "《封神演义》阐教核心仙班",
+          lore: `元始天尊玉虚宫门下高徒，身负大罗金仙修为，因千年红尘杀劫下山辅佐姜子牙伐纣兴周、破截教十绝阵与诛仙阵，门下培养出哪吒、杨戬、雷震子、土行孙等众多传奇战将。`
+        };
+      }
+      if (d.dept.includes("八仙")) {
+        return {
+          abode: "东海蓬莱仙岛",
+          artifact: "暗八仙随身法宝",
+          custom: "“八仙过海，各显神通”与“八仙庆寿”",
+          lore: `八仙分别代表男、女、老、少、富、贵、贫、贱八种人间凡相，皆由凡人得道成仙，不入天庭森严官僚编制而逍遥人间，最著名的典故便是赴王母蟠桃会归途各抛法宝渡东海，引出与龙宫大战的传奇。`
+        };
+      }
+      if (d.dept.includes("民间行业")) {
+        return {
+          abode: "天下百工祠堂 / 祖师殿",
+          artifact: "行业发明器物与祖师牌位",
+          custom: "三百六十行祭祖师爷传统",
+          lore: `中华传统文化尊重劳动与创造，将历代开创医药、农桑、百工、文字、茶酒等技艺的先贤神格化为行业祖师，旧时学徒拜师、商号开张必先祭拜祖师爷以承匠心、祈平安。`
+        };
+      }
+      return {
+        abode: d.realm === "天界中枢" ? "三十三重天仙阙" : d.realm === "西天佛国" ? "西天灵山圣境" : d.realm === "幽冥地府" ? "幽冥阴司" : `${d.dept.split("（")[0]}神府`,
+        artifact: d.realm === "西天佛国" ? "佛门法器、莲座" : "仙家玉笏 / 职司宝印",
+        custom: "传统三教合流信仰与地方庙会祭祀",
+        lore: `作为「${d.dept}」的重要成员，隶属${d.superior}，长期司职${d.duty}在《${d.source.replace(/[《》]/g, "")}》等典籍及民间口耳相传中深入人心，是中国神话庞大三界分工体系不可或缺的一环。`
+      };
+    }
+
+    const hoverPopup = document.getElementById("hover-popup");
+    const hpBar = document.getElementById("hp-bar");
+    const hpContent = document.getElementById("hp-content");
+
+    function showHoverPopup(node) {
+      const d = node.deity;
+      if (!d) return;
+      const accent = rankColor(d.rankLevel);
+      hpBar.style.background = accent;
+      hoverPopup.style.borderColor = accent;
+      const rels = REL_BY_NODE.get(d.id) || [];
+      const extra = getDeityExtra(d);
+
+      hpContent.innerHTML = `
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span class="rank-pill" style="color:${accent};border-color:${accent};background:color-mix(in srgb, ${accent} 14%, transparent)">${esc(d.rankLabel)}</span>
+            <span class="rank-pill" style="color:var(--muted);background:var(--surface)">${esc(d.realm)}</span>
+            <span class="rank-pill" style="color:var(--primary);border-color:color-mix(in srgb, var(--primary) 35%, transparent);background:color-mix(in srgb, var(--primary) 8%, transparent)">${esc(extra.custom)}</span>
+          </div>
+          <h3 class="hp-name">${esc(d.name)}</h3>
+          <p class="hp-title">${esc(d.fullTitle)}</p>
+        </div>
+
+        <div class="hp-grid">
+          <div class="info-box"><div class="info-label">管理部门</div><div class="info-val">${esc(d.dept)}</div></div>
+          <div class="info-box"><div class="info-label">直属上级 / 隶属</div><div class="info-val">${esc(d.superior)}</div></div>
+          <div class="info-box"><div class="info-label">道场 / 居所</div><div class="info-val">${esc(extra.abode)}</div></div>
+          <div class="info-box"><div class="info-label">法宝 / 坐骑 / 标志</div><div class="info-val">${esc(extra.artifact)}</div></div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">核心职掌</div>
+          <div class="info-val" style="font-weight:400;">${esc(d.duty)}</div>
+        </div>
+
+        <div class="lore-box">
+          <div class="info-label" style="color:var(--primary);font-weight:700;">📜 人物典故与神话传说</div>
+          <div class="lore-text">${esc(extra.lore)}</div>
+        </div>
+
+        ${rels.length ? `
+          <div class="info-box">
+            <div class="info-label">跨部门人物关系（${rels.length}条）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">
+              ${rels.slice(0, 8).map(r => {
+                const rt = REL_TYPES[r.type];
+                const other = r.fromId === d.id ? r.toName : r.fromName;
+                return `<span class="rel-chip" style="border-color:var(${rt.colorVar})"><b style="color:var(${rt.colorVar})">${rt.label}</b> ${esc(other)}<span style="color:var(--muted)">(${esc(r.label)})</span></span>`;
+              }).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div style="display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11.5px;padding:0 2px;">
+          <span>典籍 / 体系出处</span>
+          <span style="font-weight:600;color:var(--fg);">${esc(d.source)}</span>
+        </div>
+      `;
+      hoverPopup.classList.add("visible");
+    }
+
+    function hideHoverPopup() {
+      hoverPopup.classList.remove("visible");
+    }
+
+    window._fly = id => flyToNode(id);
+
+    // Mode Toggle
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      document.getElementById("mode-org").classList.toggle("active", mode === "org");
+      document.getElementById("mode-mind").classList.toggle("active", mode === "mind");
+      renderDiagram("top-readable");
+    }
+    document.getElementById("mode-org").addEventListener("click", () => setLayoutMode("org"));
+    document.getElementById("mode-mind").addEventListener("click", () => setLayoutMode("mind"));
+
+    // Theme Toggle (Always defaults to Light Mode on load)
+    const btnLight = document.getElementById("theme-light");
+    const btnDark = document.getElementById("theme-dark");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      btnLight.classList.toggle("active", t === "light");
+      btnDark.classList.toggle("active", t === "dark");
+    }
+    btnLight.addEventListener("click", () => applyTheme("light"));
+    btnDark.addEventListener("click", () => applyTheme("dark"));
+    applyTheme("light");
+
+    // Realm Jump Bar
+    const realmBar = document.getElementById("realm-jump-bar");
+    realmBar.innerHTML = REALM_ORDER.map(r => `<button class="btn btn-sm" data-jump="realm_${r.key}">${r.key}</button>`).join("");
+    realmBar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => flyToNode(b.dataset.jump)));
+
+    // Legend
+    const legendItems = document.getElementById("legend-items");
+    legendItems.innerHTML = RANKS.map(r =>
+      `<span class="legend-chip"><span class="legend-swatch" style="background:var(${r.colorVar})"></span>${r.code}</span>`
+    ).join("");
+    let legendOpen = true;
+    document.getElementById("btn-toggle-legend").addEventListener("click", e => {
+      legendOpen = !legendOpen;
+      legendItems.classList.toggle("hidden", !legendOpen);
+      e.target.textContent = legendOpen ? "收起" : "色标";
+    });
+
+    // Search (Smart ranking + Enter to locate immediately with spotlight)
+    const searchInput = document.getElementById("search-input");
+    const searchDrop = document.getElementById("search-dropdown");
+    let lastMatches = [];
+
+    function findMatches(q) {
+      const scored = [];
+      NODE_MAP.forEach(n => {
+        if (n.kind === "root") return;
+        const nm = n.name.toLowerCase();
+        let score = 0;
+        if (nm === q) score = 100;
+        else if (nm.includes(q)) score = n.kind === "deity" ? 80 : 60;
+        else if (n.kind === "deity" && n.deity.fullTitle.toLowerCase().includes(q)) score = 50;
+        else {
+          const hay = n.kind === "deity"
+            ? `${n.dept} ${n.deity.duty} ${n.rankCode}`.toLowerCase()
+            : n.sub.toLowerCase();
+          if (hay.includes(q)) score = 20;
+        }
+        if (score > 0) scored.push({ node: n, score });
+      });
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map(x => x.node);
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        lastMatches = [];
+        searchDrop.classList.remove("open");
+        return;
+      }
+      lastMatches = findMatches(q);
+      if (!lastMatches.length) {
+        searchDrop.innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);font-size:12px;">未找到匹配节点</div>`;
+      } else {
+        searchDrop.innerHTML = lastMatches.slice(0, 20).map(n => `
+          <button class="search-item" data-pick="${n.id}">
+            <div style="min-width:0;">
+              <div style="font-weight:600;">${esc(n.name)}</div>
+              <div class="search-sub">${esc(n.dept || n.sub)}</div>
+            </div>
+            <span style="flex-shrink:0;font-weight:700;color:${rankColor(n.rankLevel)}">${n.kind === "deity" ? n.rankCode : "部门"}</span>
+          </button>
+        `).join("");
+        searchDrop.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          searchDrop.classList.remove("open");
+          flyToNode(b.dataset.pick);
+        }));
+      }
+      searchDrop.classList.add("open");
+    });
+
+    searchInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && lastMatches.length > 0) {
+        e.preventDefault();
+        searchDrop.classList.remove("open");
+        flyToNode(lastMatches[0].id);
+      } else if (e.key === "Escape") {
+        searchDrop.classList.remove("open");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrap")) searchDrop.classList.remove("open");
+    });
+
+    // Master Table Modal
+    const tableModal = document.getElementById("table-modal");
+    const tblRealm = document.getElementById("tbl-realm");
+    const tblRank = document.getElementById("tbl-rank");
+    const tblSearch = document.getElementById("tbl-search");
+    REALM_ORDER.forEach(r => tblRealm.add(new Option(r.key, r.key)));
+    RANKS.forEach(r => tblRank.add(new Option(r.label, r.level)));
+
+    function renderTableModal() {
+      const q = tblSearch.value.trim().toLowerCase();
+      const rv = tblRealm.value, lv = tblRank.value;
+      const list = DEITIES.filter(d => {
+        if (rv && d.realm !== rv) return false;
+        if (lv !== "" && String(d.rankLevel) !== lv) return false;
+        if (q && !`${d.name} ${d.fullTitle} ${d.dept} ${d.superior} ${d.duty} ${d.source}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("table-count").textContent = `共 ${list.length} / ${DEITIES.length} 位`;
+      document.getElementById("tbl-body").innerHTML = list.map(d => `
+        <tr>
+          <td style="font-weight:600;white-space:nowrap;">${esc(d.name)}</td>
+          <td style="white-space:nowrap;"><span class="rank-pill" style="color:${rankColor(d.rankLevel)};border-color:${rankColor(d.rankLevel)}">${d.rankCode}</span></td>
+          <td style="white-space:nowrap;">${esc(d.dept)}</td>
+          <td style="white-space:nowrap;color:var(--muted);">${esc(d.superior)}</td>
+          <td><div style="font-weight:600;">${esc(d.fullTitle)}</div><div style="color:var(--muted);margin-top:2px;">${esc(d.duty)}</div></td>
+          <td style="white-space:nowrap;color:var(--muted);">${esc(d.source)}</td>
+          <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="window._jumpFromTable('${d.id}')">图上定位</button></td>
+        </tr>
+      `).join("");
+    }
+    window._jumpFromTable = id => { tableModal.classList.remove("open"); flyToNode(id); };
+    document.getElementById("btn-table-modal").addEventListener("click", () => { renderTableModal(); tableModal.classList.add("open"); });
+    document.getElementById("tbl-close").addEventListener("click", () => tableModal.classList.remove("open"));
+    tableModal.addEventListener("click", e => { if (e.target === tableModal) tableModal.classList.remove("open"); });
+    [tblSearch, tblRealm, tblRank].forEach(el => el.addEventListener("input", renderTableModal));
+
+    // Export High-Res Vector SVG
+    document.getElementById("btn-export-svg").addEventListener("click", () => {
+      if (!currentLayout.nodes.length) return;
+      const b = getBounds(currentLayout.nodes);
+      const pad = 40;
+      const w = Math.ceil(b.w + pad * 2), h = Math.ceil(b.h + pad * 2);
+      const cs = getComputedStyle(document.documentElement);
+      const v = name => cs.getPropertyValue(name).trim() || "#888";
+      const vars = [
+        "--bg", "--surface", "--card", "--border", "--link-line", "--fg", "--muted",
+        "--primary", "--primary-fg",
+        "--rank-0", "--rank-1", "--rank-2", "--rank-3", "--rank-4",
+        "--rank-5", "--rank-6", "--rank-7", "--rank-8", "--rank-9"
+      ];
+      let inner = `<g transform="translate(${pad - b.minX}, ${pad - b.minY})">${layerLinks.innerHTML}${layerNodes.innerHTML}</g>`;
+      vars.forEach(k => { inner = inner.split(`var(${k})`).join(v(k)); });
+
+      const svgDoc = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:${v('--bg')};font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">
+  <style>
+    .svg-link { fill: none; stroke: ${v('--link-line')}; stroke-width: 1.5; }
+    .svg-node.deity-node rect.node-box { fill: ${v('--card')}; stroke: ${v('--border')}; stroke-width: 1.25; }
+    .svg-node.root-node rect.node-box { fill: ${v('--primary')}; stroke: ${v('--primary')}; }
+    .svg-node.realm-node rect.node-box { fill: ${v('--surface')}; stroke-width: 1.8; }
+    .svg-node.dept-node rect.node-box, .svg-node.branch-node rect.node-box { fill: ${v('--surface')}; stroke-dasharray: 4 3; stroke-width: 1.2; }
+    .svg-node.group-node line.group-rule { stroke: ${v('--border')}; stroke-dasharray: 2 2; stroke-width: 1.2; }
+  </style>
+  ${inner}
+</svg>`;
+      const blob = new Blob([svgDoc], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `中国神话完整神仙体系图_全展开_${layoutMode === "org" ? "纵向结构图" : "横向树状图"}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Export CSV
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const headers = ["序号", "神仙名称", "尊号全称", "职级", "所属界域", "管理部门", "直属上级", "核心职掌", "典籍出处"];
+      const rows = DEITIES.map(d => [d.num, d.name, d.fullTitle, d.rankLabel, d.realm, d.dept, d.superior, d.duty, d.source]
+        .map(x => `"${String(x).replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "中国神话完整神仙体系名录.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Boot
+    document.getElementById("badge-count").textContent = `全展开 · ${DEITIES.length} 位神仙`;
+    setLayoutMode("org");
+    window.addEventListener("resize", () => applyTransform());
+  </script>
+</body>
+</html>
