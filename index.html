@@ -796,7 +796,7 @@
         height: 27px;
         padding: 2px 5px;
         font-size: 11px;
-        max-width: 96px;
+        max-width: 108px;
       }
       .more-toggle { display: inline-flex; }
       .export-group {
@@ -930,8 +930,10 @@
       }
     }
 
-    /* Very narrow phones (≤370px): wrap the search to its own row and tighten controls */
-    @media (max-width: 370px) {
+    /* Narrow screens: give the search box its own row so it never gets squeezed
+       (at 390px it used to collapse to ~14px), and keep the language box wide
+       enough to show the full language name. */
+    @media (max-width: 520px) {
       .actions {
         flex-wrap: wrap;
         row-gap: 6px;
@@ -940,18 +942,28 @@
         flex: 1 1 100%;
         order: -1;
       }
+    }
+    @media (max-width: 400px) {
       .actions > .btn {
         padding: 4px 7px;
         font-size: 11px;
       }
       .actions .seg-btn {
-        padding: 4px 6px;
+        padding: 4px 5px;
         font-size: 11px;
       }
       .lang-select {
-        max-width: 74px;
+        max-width: 104px;
         padding: 2px 4px;
         font-size: 11px;
+      }
+    }
+    /* Ultra narrow (≤340px): language box gets its own row so the name stays readable */
+    @media (max-width: 340px) {
+      .actions .lang-select {
+        flex: 1 1 100%;
+        max-width: 150px;
+        margin-left: auto;
       }
     }
   </style>
