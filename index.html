@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>中国神话完整神仙体系图 · 三界职级与部门全景</title>
   <meta name="description" content="完整收录 334 位中国神话神仙的交互式体系图：盘古女娲、三清四御、天庭八部、二十八宿、酆都十殿阎罗、西天诸佛与西游全员，标注每位神仙的名字、职级品阶、管理部门、直属上级、道场法宝与人物典故。" />
   <meta name="keywords" content="中国神话,神仙体系,神仙谱系,神谱,三清四御,天庭八部,二十八宿,十殿阎罗,封神演义,西游记,道教神系,品阶,职级" />
@@ -92,12 +92,14 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       background: var(--bg);
       color: var(--fg);
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .app {
@@ -523,6 +525,54 @@
       overflow: hidden;
     }
     .hover-popup.visible { display: block; }
+    .hp-close {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .hover-popup.mobile-sheet {
+      position: fixed;
+      left: 0 !important;
+      right: 0 !important;
+      top: auto !important;
+      bottom: 0 !important;
+      width: 100%;
+      max-width: 100%;
+      max-height: 64dvh;
+      border-radius: 16px 16px 0 0;
+      border-bottom: none;
+      pointer-events: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 45;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.28);
+    }
+    .hover-popup.mobile-sheet .hp-close {
+      display: inline-flex;
+    }
+    .hover-popup.mobile-sheet .hp-content {
+      padding: 14px 16px 18px;
+    }
+    .hover-popup.mobile-sheet .rel-chip[data-fly-id] {
+      cursor: pointer;
+    }
+    .hover-popup.mobile-sheet .rel-chip[data-fly-id]:active {
+      opacity: 0.75;
+    }
     .hp-bar { height: 5px; width: 100%; }
     .hp-content {
       padding: 14px 18px 15px;
@@ -663,12 +713,163 @@
     }
     tbody tr:hover { background: var(--card-hover); }
 
+    .legend-title-mobile { display: none; }
+    .more-wrap { position: relative; display: inline-flex; }
+    .more-toggle { display: none; }
+    .export-group { display: inline-flex; align-items: center; gap: 6px; }
+
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-    @media (max-width: 640px) {
-      .search-input { width: 155px; }
+    @media (max-width: 768px) {
+      .header {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .header-row {
+        gap: 6px 8px;
+      }
+      .brand {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .brand h1 {
+        font-size: 14px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+      }
       .badge { display: none; }
+      .brand .seg-group { flex-shrink: 0; }
+      .seg-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .actions {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .search-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+      .search-input {
+        width: 100%;
+        font-size: 13px;
+        padding: 6px 26px 6px 10px;
+      }
+      .search-dropdown {
+        width: min(340px, calc(100vw - 20px));
+        max-height: 50dvh;
+      }
+      .actions > .btn,
+      .actions > .seg-group,
+      .more-wrap {
+        flex-shrink: 0;
+      }
+      .more-toggle { display: inline-flex; }
+      .export-group {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 5px);
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px;
+        box-shadow: var(--shadow);
+        z-index: 55;
+        min-width: 120px;
+      }
+      .export-group.open { display: flex; }
+      .jump-bar {
+        width: 100%;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .jump-bar::-webkit-scrollbar { display: none; }
+      .jump-label { display: none; }
+      .zoom-group {
+        position: fixed;
+        right: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 25;
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 4px 6px;
+        box-shadow: var(--shadow);
+      }
+      .zoom-group .zoom-readout {
+        width: 38px;
+        font-size: 11px;
+      }
+      #btn-zoom-100 { display: none; }
+      .legend {
+        left: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        padding: 6px 10px;
+        max-width: calc(100vw - 185px);
+      }
+      .legend-title-desktop { display: none; }
+      .legend-title-mobile { display: inline; }
+      .legend-items {
+        gap: 5px 8px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hp-grid { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: 8px; }
+      .modal { max-height: 92dvh; border-radius: 12px; }
+      .modal-head { padding: 10px 12px; gap: 8px; }
+      .modal-head h2 { font-size: 15px; }
+      .modal-filters { width: 100%; }
+      #tbl-search { width: 100% !important; flex: 1 1 100%; font-size: 13px; }
+      #tbl-realm, #tbl-rank { flex: 1; min-width: 0; font-size: 12px; }
+      .table-scroll table,
+      .table-scroll tbody,
+      .table-scroll tr,
+      .table-scroll td { display: block; width: 100%; }
+      .table-scroll thead { display: none; }
+      .table-scroll tbody tr {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-soft);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+      }
+      .table-scroll tbody td {
+        padding: 0;
+        border-bottom: none;
+        width: auto;
+      }
+      .table-scroll tbody td:nth-child(1) { order: 1; font-size: 14px; }
+      .table-scroll tbody td:nth-child(2) { order: 2; }
+      .table-scroll tbody td:nth-child(7) { order: 3; margin-left: auto; }
+      .table-scroll tbody td:nth-child(3),
+      .table-scroll tbody td:nth-child(4),
+      .table-scroll tbody td:nth-child(6) {
+        order: 4;
+        font-size: 11.5px;
+        color: var(--muted);
+        white-space: normal !important;
+      }
+      .table-scroll tbody td:nth-child(5) {
+        order: 5;
+        width: 100%;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -695,8 +896,13 @@
           </div>
 
           <button id="btn-table-modal" class="btn">名录总表</button>
-          <button id="btn-export-svg" class="btn">导出SVG全图</button>
-          <button id="btn-export-csv" class="btn">导出CSV</button>
+          <div class="more-wrap">
+            <button id="btn-more-actions" class="btn more-toggle" type="button">导出 ▾</button>
+            <div id="export-group" class="export-group">
+              <button id="btn-export-svg" class="btn">导出SVG全图</button>
+              <button id="btn-export-csv" class="btn">导出CSV</button>
+            </div>
+          </div>
           <div class="seg-group" title="切换浅色/深色显示模式">
             <button id="theme-light" class="seg-btn active">☀ 浅色</button>
             <button id="theme-dark" class="seg-btn">☾ 深色</button>
@@ -747,7 +953,8 @@
       <!-- Rank Color Legend -->
       <div class="legend">
         <div class="legend-head">
-          <span>图例：◆ 界域 ｜ ⬭ 虚线胶囊=部门 ｜ ▸ 细线=子分组 ｜ ▮ 实框=神仙（悬浮显示详情与关系线）</span>
+          <span class="legend-title-desktop">图例：◆ 界域 ｜ ⬭ 虚线胶囊=部门 ｜ ▸ 细线=子分组 ｜ ▮ 实框=神仙（悬浮显示详情与关系线）</span>
+          <span class="legend-title-mobile">图例色标</span>
           <button id="btn-toggle-legend" class="legend-toggle">收起</button>
         </div>
         <div id="legend-items" class="legend-items"></div>
@@ -756,6 +963,7 @@
       <!-- Centered Hover Detail Popup -->
       <div id="hover-popup" class="hover-popup" role="tooltip">
         <div id="hp-bar" class="hp-bar"></div>
+        <button id="hp-close" class="hp-close" type="button" aria-label="关闭详情">✕</button>
         <div id="hp-content" class="hp-content"></div>
       </div>
     </main>
@@ -1743,26 +1951,24 @@
         const id = g.dataset.id;
         const node = NODE_MAP.get(id);
         g.addEventListener("mouseenter", e => {
+          if (isMobileSheetOpen() || window.matchMedia("(hover: none)").matches) return;
           hoveredId = id;
           if (node && node.kind === "deity") {
-            showHoverPopup(node, e, g);
+            showHoverPopup(node, e, g, false);
             showHoverRelations(id);
           }
         });
         g.addEventListener("mousemove", e => {
+          if (isMobileSheetOpen() || window.matchMedia("(hover: none)").matches) return;
           if (hoveredId === id && node && node.kind === "deity") {
             positionHoverPopup(e, g);
           }
         });
         g.addEventListener("mouseleave", () => {
+          if (isMobileSheetOpen() || window.matchMedia("(hover: none)").matches) return;
           hoveredId = null;
           hideHoverPopup();
           clearHoverRelations();
-        });
-        g.addEventListener("click", () => {
-          if (!node) return;
-          selectedId = id;
-          updateSelected();
         });
       });
 
@@ -1930,13 +2136,18 @@
       applyTransform();
     }
 
-    function flyToNode(id) {
+    function flyToNode(id, openSheet = false) {
       const n = NODE_MAP.get(id);
       if (!n) return;
       selectedId = id;
       updateSelected();
-      if (n.kind === "deity") showHoverRelations(id);
-      else clearHoverRelations();
+      if (n.kind === "deity") {
+        showHoverRelations(id);
+        if (openSheet) showHoverPopup(n, null, null, true);
+      } else {
+        clearHoverRelations();
+        if (isMobileSheetOpen()) hideHoverPopup();
+      }
 
       const rect = svg.getBoundingClientRect();
       if (n.kind === "realm") {
@@ -1944,45 +2155,126 @@
         const walk = x => { sub.push(x); x.children.forEach(walk); };
         walk(n);
         const b = getBounds(sub);
-        scale = Math.max(0.45, Math.min((rect.width - 60) / (b.w + 40), (rect.height - 90) / (b.h + 40), 1.0));
+        scale = Math.max(0.45, Math.min((rect.width - 40) / (b.w + 30), (rect.height - 80) / (b.h + 40), 1.0));
         tx = (rect.width - b.w * scale) / 2 - b.minX * scale;
         ty = 26 - b.minY * scale;
       } else {
-        scale = 1.16;
-        tx = rect.width / 2 - (n._x + n._w / 2) * scale;
-        ty = rect.height / 2 - (n._y + n._h / 2) * scale;
+        const isNarrow = rect.width <= 640;
+        scale = isNarrow ? Math.min(1.02, (rect.width - 48) / (n._w + 68)) : 1.16;
+        tx = rect.width / 2 - (n._x + n._w / 2 + (isNarrow ? 20 : 0)) * scale;
+        ty = (isMobileSheetOpen() ? rect.height * 0.28 : rect.height / 2) - (n._y + n._h / 2) * scale;
       }
       applyTransform();
     }
 
-    // Drag & Wheel
-    let dragging = false, dX = 0, dY = 0, sTx = 0, sTy = 0, didDrag = false;
+    // Pan, Pinch-to-Zoom, Tap & Wheel
+    const activePointers = new Map();
+    let dragStart = null, pinchStart = null, didDrag = false;
+
+    function getPinchMetrics() {
+      const pts = Array.from(activePointers.values());
+      const rect = svg.getBoundingClientRect();
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.max(10, Math.hypot(dx, dy)),
+        midX: (pts[0].x + pts[1].x) / 2 - rect.left,
+        midY: (pts[0].y + pts[1].y) / 2 - rect.top
+      };
+    }
+
     svg.addEventListener("pointerdown", e => {
-      if (e.target.closest(".svg-node")) return;
-      hideHoverPopup();
-      clearHoverRelations();
-      dragging = true;
-      didDrag = false;
-      svg.classList.add("dragging");
-      dX = e.clientX; dY = e.clientY; sTx = tx; sTy = ty;
-      svg.setPointerCapture(e.pointerId);
-    });
-    svg.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      if (Math.hypot(e.clientX - dX, e.clientY - dY) > 4) didDrag = true;
-      tx = sTx + (e.clientX - dX);
-      ty = sTy + (e.clientY - dY);
-      applyTransform();
-    });
-    svg.addEventListener("pointerup", () => {
-      if (dragging && !didDrag && selectedId) {
-        selectedId = null;
-        updateSelected();
-        clearHoverRelations();
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (activePointers.size === 1) {
+        dragStart = {
+          x: e.clientX,
+          y: e.clientY,
+          tx,
+          ty,
+          pointerType: e.pointerType,
+          nodeEl: e.target.closest(".svg-node")
+        };
+        didDrag = false;
+        pinchStart = null;
+      } else if (activePointers.size === 2) {
+        didDrag = true;
+        dragStart = null;
+        svg.classList.remove("dragging");
+        const m = getPinchMetrics();
+        pinchStart = { dist: m.dist, midX: m.midX, midY: m.midY, tx, ty, scale };
       }
-      dragging = false;
-      svg.classList.remove("dragging");
     });
+
+    svg.addEventListener("pointermove", e => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2 && pinchStart) {
+        const m = getPinchMetrics();
+        const next = Math.min(2.4, Math.max(0.08, pinchStart.scale * (m.dist / pinchStart.dist)));
+        const wx = (pinchStart.midX - pinchStart.tx) / pinchStart.scale;
+        const wy = (pinchStart.midY - pinchStart.ty) / pinchStart.scale;
+        tx = m.midX - wx * next;
+        ty = m.midY - wy * next;
+        scale = next;
+        applyTransform();
+        return;
+      }
+
+      if (activePointers.size === 1 && dragStart) {
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        if (!didDrag && Math.hypot(dx, dy) > 5) {
+          didDrag = true;
+          svg.classList.add("dragging");
+          if (!isMobileSheetOpen()) hideHoverPopup();
+        }
+        if (didDrag) {
+          tx = dragStart.tx + dx;
+          ty = dragStart.ty + dy;
+          applyTransform();
+        }
+      }
+    });
+
+    function endPointer(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStart = null;
+      if (activePointers.size === 0) {
+        svg.classList.remove("dragging");
+        if (!didDrag && dragStart) {
+          if (dragStart.nodeEl) {
+            const id = dragStart.nodeEl.dataset.id;
+            const node = NODE_MAP.get(id);
+            if (node) {
+              selectedId = id;
+              updateSelected();
+              const useSheet = dragStart.pointerType === "touch" || window.innerWidth <= 768;
+              if (node.kind === "deity") {
+                showHoverRelations(id);
+                if (useSheet) showHoverPopup(node, e, dragStart.nodeEl, true);
+              } else {
+                clearHoverRelations();
+                if (isMobileSheetOpen()) hideHoverPopup();
+              }
+            }
+          } else {
+            if (selectedId) {
+              selectedId = null;
+              updateSelected();
+              clearHoverRelations();
+            }
+            hideHoverPopup();
+          }
+        }
+        dragStart = null;
+      }
+    }
+    svg.addEventListener("pointerup", endPointer);
+    svg.addEventListener("pointercancel", endPointer);
 
     svg.addEventListener("wheel", e => {
       e.preventDefault();
@@ -2334,6 +2626,11 @@
     const hoverPopup = document.getElementById("hover-popup");
     const hpBar = document.getElementById("hp-bar");
     const hpContent = document.getElementById("hp-content");
+    const hpCloseBtn = document.getElementById("hp-close");
+
+    function isMobileSheetOpen() {
+      return hoverPopup.classList.contains("visible") && hoverPopup.classList.contains("mobile-sheet");
+    }
 
     function positionHoverPopup(e, nodeEl) {
       if (!e || !stageEl || !hoverPopup.classList.contains("visible")) return;
@@ -2395,7 +2692,7 @@
       hoverPopup.style.top = `${Math.round(chosen.y)}px`;
     }
 
-    function showHoverPopup(node, e, nodeEl) {
+    function showHoverPopup(node, e, nodeEl, asSheet = false) {
       const d = node.deity;
       if (!d) return;
       const accent = rankColor(d.rankLevel);
@@ -2406,7 +2703,7 @@
 
       hpContent.innerHTML = `
         <div>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding-right:${asSheet ? "32px" : "0"};">
             <span class="rank-pill" style="color:${accent};border-color:${accent};background:color-mix(in srgb, ${accent} 14%, transparent)">${esc(d.rankLabel)}</span>
             <span class="rank-pill" style="color:var(--muted);background:var(--surface)">${esc(d.realm)}</span>
             <span class="rank-pill" style="color:var(--primary);border-color:color-mix(in srgb, var(--primary) 35%, transparent);background:color-mix(in srgb, var(--primary) 8%, transparent)">${esc(extra.custom)}</span>
@@ -2438,8 +2735,9 @@
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">
               ${rels.slice(0, 8).map(r => {
                 const rt = REL_TYPES[r.type];
+                const otherId = r.fromId === d.id ? r.toId : r.fromId;
                 const other = r.fromId === d.id ? r.toName : r.fromName;
-                return `<span class="rel-chip" style="border-color:var(${rt.colorVar})"><b style="color:var(${rt.colorVar})">${rt.label}</b> ${esc(other)}<span style="color:var(--muted)">(${esc(r.label)})</span></span>`;
+                return `<span class="rel-chip" ${asSheet ? `data-fly-id="${esc(otherId)}"` : ""} style="border-color:var(${rt.colorVar})"><b style="color:var(${rt.colorVar})">${rt.label}</b> ${esc(other)}<span style="color:var(--muted)">(${esc(r.label)})</span></span>`;
               }).join("")}
             </div>
           </div>
@@ -2450,13 +2748,25 @@
           <span style="font-weight:600;color:var(--fg);">${esc(d.source)}</span>
         </div>
       `;
+      hoverPopup.classList.toggle("mobile-sheet", asSheet);
       hoverPopup.classList.add("visible");
-      positionHoverPopup(e, nodeEl);
+      if (asSheet) {
+        hoverPopup.scrollTop = 0;
+        hpContent.querySelectorAll(".rel-chip[data-fly-id]").forEach(chip => {
+          chip.addEventListener("click", () => flyToNode(chip.dataset.flyId, true));
+        });
+      } else {
+        positionHoverPopup(e, nodeEl);
+      }
     }
 
     function hideHoverPopup() {
-      hoverPopup.classList.remove("visible");
+      hoverPopup.classList.remove("visible", "mobile-sheet");
     }
+    hpCloseBtn.addEventListener("click", () => {
+      hideHoverPopup();
+      clearHoverRelations();
+    });
 
     window._fly = id => flyToNode(id);
 
@@ -2487,16 +2797,30 @@
     realmBar.innerHTML = REALM_ORDER.map(r => `<button class="btn btn-sm" data-jump="realm_${r.key}">${r.key}</button>`).join("");
     realmBar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => flyToNode(b.dataset.jump)));
 
-    // Legend
+    // Legend (collapsed by default on mobile to keep canvas spacious)
     const legendItems = document.getElementById("legend-items");
+    const btnToggleLegend = document.getElementById("btn-toggle-legend");
     legendItems.innerHTML = RANKS.map(r =>
       `<span class="legend-chip"><span class="legend-swatch" style="background:var(${r.colorVar})"></span>${r.code}</span>`
     ).join("");
-    let legendOpen = true;
-    document.getElementById("btn-toggle-legend").addEventListener("click", e => {
+    let legendOpen = window.innerWidth > 768;
+    legendItems.classList.toggle("hidden", !legendOpen);
+    btnToggleLegend.textContent = legendOpen ? "收起" : "色标";
+    btnToggleLegend.addEventListener("click", e => {
       legendOpen = !legendOpen;
       legendItems.classList.toggle("hidden", !legendOpen);
       e.target.textContent = legendOpen ? "收起" : "色标";
+    });
+
+    // Mobile Export Popover
+    const btnMoreActions = document.getElementById("btn-more-actions");
+    const exportGroup = document.getElementById("export-group");
+    btnMoreActions.addEventListener("click", e => {
+      e.stopPropagation();
+      exportGroup.classList.toggle("open");
+    });
+    exportGroup.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => exportGroup.classList.remove("open"));
     });
 
     // Search (Smart ranking + Enter to locate immediately with spotlight)
@@ -2564,6 +2888,7 @@
     });
     document.addEventListener("click", e => {
       if (!e.target.closest(".search-wrap")) searchDrop.classList.remove("open");
+      if (!e.target.closest(".more-wrap")) exportGroup.classList.remove("open");
     });
 
     // Master Table Modal
