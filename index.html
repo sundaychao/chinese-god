@@ -505,16 +505,15 @@
       display: inline-block;
     }
 
-    /* Centered Hover Detail Popup (Non-blocking, disappears on mouseleave) */
+    /* Cursor-Top-Left Hover Detail Popup (Non-blocking, never covers hovered card) */
     .hover-popup {
       display: none;
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      left: 0;
+      top: 0;
       width: 470px;
-      max-width: calc(100vw - 28px);
-      max-height: calc(100vh - 130px);
+      max-width: calc(100% - 20px);
+      max-height: calc(100% - 20px);
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 15px;
@@ -1743,11 +1742,16 @@
       layerNodes.querySelectorAll(".svg-node").forEach(g => {
         const id = g.dataset.id;
         const node = NODE_MAP.get(id);
-        g.addEventListener("mouseenter", () => {
+        g.addEventListener("mouseenter", e => {
           hoveredId = id;
           if (node && node.kind === "deity") {
-            showHoverPopup(node);
+            showHoverPopup(node, e, g);
             showHoverRelations(id);
+          }
+        });
+        g.addEventListener("mousemove", e => {
+          if (hoveredId === id && node && node.kind === "deity") {
+            positionHoverPopup(e, g);
           }
         });
         g.addEventListener("mouseleave", () => {
@@ -1989,6 +1993,10 @@
       ty = my - (my - ty) * (next / scale);
       scale = next;
       applyTransform();
+      if (hoveredId) {
+        const hoveredEl = layerNodes.querySelector(`.svg-node[data-id="${CSS.escape(hoveredId)}"]`);
+        if (hoveredEl) positionHoverPopup(e, hoveredEl);
+      }
     }, { passive: false });
 
     function zoomCenter(next) {
@@ -2322,11 +2330,72 @@
       };
     }
 
+    const stageEl = document.querySelector(".stage");
     const hoverPopup = document.getElementById("hover-popup");
     const hpBar = document.getElementById("hp-bar");
     const hpContent = document.getElementById("hp-content");
 
-    function showHoverPopup(node) {
+    function positionHoverPopup(e, nodeEl) {
+      if (!e || !stageEl || !hoverPopup.classList.contains("visible")) return;
+      const sr = stageEl.getBoundingClientRect();
+      const W = sr.width;
+      const H = sr.height;
+      const pw = hoverPopup.offsetWidth;
+      const ph = hoverPopup.offsetHeight;
+      const mx = e.clientX - sr.left;
+      const my = e.clientY - sr.top;
+      const pad = 10;
+      const gap = 14;
+
+      let card = { left: mx, top: my, right: mx, bottom: my };
+      if (nodeEl) {
+        const cr = nodeEl.getBoundingClientRect();
+        card = {
+          left: cr.left - sr.left,
+          top: cr.top - sr.top,
+          right: cr.right - sr.left,
+          bottom: cr.bottom - sr.top
+        };
+      }
+
+      const clampX = x => Math.max(pad, Math.min(W - pw - pad, x));
+      const clampY = y => Math.max(pad, Math.min(H - ph - pad, y));
+      const inBounds = (x, y) => x >= pad && y >= pad && x + pw <= W - pad && y + ph <= H - pad;
+      const clearsCard = (x, y) => (
+        x + pw + 6 <= card.left ||
+        x - 6 >= card.right ||
+        y + ph + 6 <= card.top ||
+        y - 6 >= card.bottom
+      );
+
+      // Prefer top-left of mouse pointer while guaranteeing no overlap with the deity plaque
+      const candidates = [
+        // 1. Strictly top-left of cursor and clear above the card
+        { x: mx - pw - gap, y: Math.min(my - gap, card.top - 8) - ph },
+        // 2. Left of both cursor and card, shifted down only as needed to fit vertically
+        { x: Math.min(mx - gap, card.left - 10) - pw, y: clampY(my - ph - gap) },
+        // 3. Above both cursor and card, shifted right only as needed to fit horizontally
+        { x: clampX(mx - pw - gap), y: Math.min(my - gap, card.top - 8) - ph },
+        // 4. Right of card (when hovered card is near top-left edge)
+        { x: Math.max(mx + gap, card.right + 10), y: clampY(my - ph - gap) },
+        // 5. Below card (fallback when near top edge with no horizontal room)
+        { x: clampX(mx - pw - gap), y: Math.max(my + gap, card.bottom + 10) }
+      ];
+
+      let chosen = candidates.find(c => inBounds(c.x, c.y) && clearsCard(c.x, c.y));
+      if (!chosen) {
+        chosen = candidates.find(c => clearsCard(clampX(c.x), clampY(c.y)));
+        if (chosen) chosen = { x: clampX(chosen.x), y: clampY(chosen.y) };
+      }
+      if (!chosen) {
+        chosen = { x: clampX(mx - pw - gap), y: clampY(my - ph - gap) };
+      }
+
+      hoverPopup.style.left = `${Math.round(chosen.x)}px`;
+      hoverPopup.style.top = `${Math.round(chosen.y)}px`;
+    }
+
+    function showHoverPopup(node, e, nodeEl) {
       const d = node.deity;
       if (!d) return;
       const accent = rankColor(d.rankLevel);
@@ -2382,6 +2451,7 @@
         </div>
       `;
       hoverPopup.classList.add("visible");
+      positionHoverPopup(e, nodeEl);
     }
 
     function hideHoverPopup() {
