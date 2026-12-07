@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B9H7DYGX2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-5B9H7DYGX2");
+  </script>
   <title>中国神仙体系图</title>
   <meta name="description" content="完整收录 334 位中国神话神仙的交互式体系图：盘古女娲、三清四御、天庭八部、二十八宿、酆都十殿阎罗、西天诸佛与西游全员，标注每位神仙的名字、职级品阶、管理部门、直属上级、道场法宝与人物典故。" />
   <meta name="keywords" content="中国神话,神仙体系,神仙谱系,神谱,三清四御,天庭八部,二十八宿,十殿阎罗,封神演义,西游记,道教神系,品阶,职级" />
@@ -3391,7 +3399,12 @@
         renderDiagram("top-readable");
       }
     }
-    langSelect.addEventListener("change", () => applyLanguage(langSelect.value, true));
+    langSelect.addEventListener("change", () => {
+      applyLanguage(langSelect.value, true);
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "lang_switch", { language: langSelect.value });
+      }
+    });
 
     // Boot (Auto-detect browser language; defaults to Light Mode)
     applyLanguage(detectBrowserLanguage(), false);

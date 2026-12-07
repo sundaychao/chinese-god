@@ -29,6 +29,7 @@
 - 线上域名：`gods.sundaychaos.com`，由仓库根目录 `CNAME` 文件声明。
 - Cloudflare DNS 记录：`gods` → `sundaychao.github.io`，**必须为 DNS only（灰云）**，开启橙云会阻断 GitHub 的证书签发。
 - 同目录包含 `robots.txt` 与 `sitemap.xml`，提交至 Google Search Console 即可收录。
+- 访问统计：Google Analytics 4，衡量 ID `G-5B9H7DYGX2`（独立媒体资源「中国神仙体系图」，不与 island-ecomic 共用）。代码位于 `index.html` 的 `<head>` 内；语言切换时额外上报 `lang_switch` 事件（参数 `language`）。
 
 更新流程：
 
