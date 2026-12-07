@@ -1,5 +1,8 @@
 # 中国神话完整神仙体系图（Chinese Mythology Pantheon）
 
+> 在线访问：**https://gods.sundaychaos.com/**（GitHub Pages + Cloudflare DNS）
+> 仓库备用地址：https://sundaychao.github.io/chinese-god/
+
 单文件零依赖的交互式网页应用，完整呈现融汇**上古神话、道教正统神谱、《封神演义》、《西游记》、汉传佛教本土化神系与民间信仰**的中国神仙三界组织架构图。
 
 ## 核心内容
@@ -18,3 +21,18 @@
 4. **悬浮即显详情与关系**：鼠标悬浮任意神仙牌子，其余牌子不变灰，同时在画布中央浮现详尽档案典故框，并仅画出该神仙专属的跨部门关系连线；鼠标移开即隐。
 5. **强高亮搜索定位**：支持姓名/尊号/部门检索，按回车或点击即居中放大并以金底红框 + 脉冲光环 +「在这里」标签突出定位。
 6. **名录总表与导出**：支持完整检索筛选表、一键导出高清矢量 SVG 全图与 CSV 名录。
+
+## 部署说明
+
+纯静态站点，无构建步骤，GitHub Pages 直接托管 `main` 分支根目录（legacy 构建）。
+
+- 线上域名：`gods.sundaychaos.com`，由仓库根目录 `CNAME` 文件声明。
+- Cloudflare DNS 记录：`gods` → `sundaychao.github.io`，**必须为 DNS only（灰云）**，开启橙云会阻断 GitHub 的证书签发。
+- 同目录包含 `robots.txt` 与 `sitemap.xml`，提交至 Google Search Console 即可收录。
+
+更新流程：
+
+```bash
+git add -A && git commit -m "更新说明"
+git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push
+```
