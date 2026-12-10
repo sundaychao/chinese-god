@@ -15,6 +15,12 @@
   <meta name="description" content="完整收录 334 位中国神话神仙的交互式体系图：盘古女娲、三清四御、天庭八部、二十八宿、酆都十殿阎罗、西天诸佛与西游全员，标注每位神仙的名字、职级品阶、管理部门、直属上级、道场法宝与人物典故。" />
   <meta name="keywords" content="中国神话,神仙体系,神仙谱系,神谱,三清四御,天庭八部,二十八宿,十殿阎罗,封神演义,西游记,道教神系,品阶,职级" />
   <link rel="canonical" href="https://gods.sundaychaos.com/" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"https://gods.sundaychaos.com/#website","url":"https://gods.sundaychaos.com/","name":"中国神仙体系图","alternateName":"Chinese Pantheon Chart","inLanguage":["zh-CN","en","ja","ko","es","fr"],"description":"收录 334 位中国神话具名神仙的交互式体系图，标注每位神仙的职级品阶、隶属部门、直属上级、道场法宝与人物典故。"},
+    {"@type":"WebPage","@id":"https://gods.sundaychaos.com/#webpage","url":"https://gods.sundaychaos.com/","name":"中国神仙体系图 · 三界职级与部门全景","isPartOf":{"@id":"https://gods.sundaychaos.com/#website"},"inLanguage":"zh-CN","about":{"@type":"Thing","name":"中国神话神谱","sameAs":"https://zh.wikipedia.org/wiki/中国神话"},"significantLink":"https://gods.sundaychaos.com/deities/"}
+  ]}
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="中国神仙体系图" />
   <meta property="og:description" content="334 位具名神仙 · 8 大界域 · 18 列全展开结构 · 10 级品阶，悬浮即可查看职掌、道场法宝与人物典故。" />
@@ -966,6 +972,35 @@
         margin-left: auto;
       }
     }
+
+    /* Crawlable text links to the static directory page */
+    .site-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 0 0;
+      min-width: 0;
+    }
+    .site-sub a {
+      color: var(--primary);
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .site-sub a:hover { text-decoration: underline; }
+    .site-sub .dot { color: var(--border); flex: 0 0 auto; }
+    .site-sub .hint {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .site-sub { font-size: 11px; gap: 3px 6px; }
+    }
   </style>
 </head>
 <body>
@@ -1026,6 +1061,12 @@
           <button id="btn-zoom-100" class="btn btn-sm" title="100%清晰视图">1:1清晰</button>
           <button id="btn-fit" class="btn btn-sm" title="全景适应画布">全景总览</button>
         </div>
+      </div>
+
+      <div class="site-sub">
+        <a href="/deities/">文字版神仙名录</a>
+        <span class="dot">·</span>
+        <span class="hint">334 位神仙按界域与部门逐条列出，含品阶、直属上级、职掌与典籍出处</span>
       </div>
     </header>
 
